@@ -782,6 +782,14 @@ a.ccard:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); color: 
   .nav__has-sub > a { padding-right: 24px !important; }
   .nav__has-sub > a::before { right: 10px; }
 }
+/* Französisch/Italienisch haben längere Menüwörter: kompakt bis 1450 px, sonst rutscht der Warenkorb aus dem Bild */
+@media (min-width: 1321px) and (max-width: 1450px) {
+  html:lang(fr) .logo__ch, html:lang(it) .logo__ch { display: none; }
+  html:lang(fr) .header__inner, html:lang(it) .header__inner { gap: 14px; }
+  html:lang(fr) .nav__list > li > a, html:lang(it) .nav__list > li > a { padding: 10px 10px; }
+  html:lang(fr) .nav__has-sub > a, html:lang(it) .nav__has-sub > a { padding-right: 24px !important; }
+  html:lang(fr) .nav__has-sub > a::before, html:lang(it) .nav__has-sub > a::before { right: 10px; }
+}
 @media (max-width: 1180px) { .topbar__item--hide-md { display: none; } }
 /* Bis 1180 px: Menü hinter dem Burger-Knopf (wie auf dem Handy), damit nichts gequetscht wird */
 @media (max-width: 1180px) {
