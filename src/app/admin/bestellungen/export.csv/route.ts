@@ -1,6 +1,7 @@
 import { currentAdmin } from '@/lib/auth';
 import { query } from '@/lib/db';
 import { statusLabel } from '@/lib/format';
+import { channelLabel, regionLabel, type OrderAttribution, type Touch } from '@/lib/attribution-shared';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,18 +14,23 @@ export async function GET() {
     SELECT o.*, (SELECT string_agg(i.qty || ' x ' || i.name, ', ' ORDER BY i.id) FROM order_items i WHERE i.order_id = o.id) AS artikel
     FROM orders o ORDER BY o.id DESC`);
   const head = ['Bestellnummer', 'Datum', 'Status', 'Anrede', 'Vorname', 'Nachname', 'Firma', 'Strasse', 'PLZ', 'Ort', 'E-Mail', 'Telefon',
-    'Artikel', 'Zwischensumme', 'Versand', 'Total', 'MWST', 'Bezahlt am', 'Versendet am', 'Sendungsnummer', 'Bemerkung'];
+    'Artikel', 'Zwischensumme', 'Versand', 'Total', 'MWST', 'Bezahlt am', 'Versendet am', 'Sendungsnummer', 'Bemerkung',
+    'Quelle (letzte)', 'Quelle (erste)', 'utm_source', 'utm_medium', 'utm_campaign', 'Verweis', 'Einstiegsseite', 'Klick-ID', 'Besuche bis Bestellung', 'Erster Besuch', 'Gerät', 'Region'];
   const cell = (v: unknown) => {
     let s = String(v ?? '');
     if (/^[=+\-@]/.test(s)) s = "'" + s; // Formel-Injection in Excel verhindern
     return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const money = (r: number) => (Number(r) / 100).toFixed(2);
-  const lines = rows.map((o) =>
-    [o.number, fmtDate(o.created_at), statusLabel(o.status), o.salutation, o.first_name, o.last_name, o.company, o.street, o.zip, o.city,
+  const lines = rows.map((o) => {
+    const a = ((typeof o.attribution === 'string' ? JSON.parse(o.attribution) : o.attribution) ?? {}) as OrderAttribution;
+    const l: Partial<Touch> = a.last ?? {};
+    return [o.number, fmtDate(o.created_at), statusLabel(o.status), o.salutation, o.first_name, o.last_name, o.company, o.street, o.zip, o.city,
       o.email, o.phone, o.artikel, money(o.subtotal), money(o.shipping), money(o.total), money(o.vat_amount), fmtDate(o.paid_at),
-      fmtDate(o.shipped_at), o.tracking, o.note].map(cell).join(';'),
-  );
+      fmtDate(o.shipped_at), o.tracking, o.note,
+      channelLabel(o.channel), channelLabel(o.channel_first), l.src, l.med, l.cmp, l.ref, l.land, l.click, a.visits, a.first ? fmtDate(new Date(a.first.t)) : '',
+      [a.device, a.os, a.browser].filter(Boolean).join(' / '), regionLabel(a.country, a.region, a.city)].map(cell).join(';');
+  });
   const csv = '﻿' + [head.join(';'), ...lines].join('\r\n');
   const date = new Date().toISOString().slice(0, 10);
   return new Response(csv, {

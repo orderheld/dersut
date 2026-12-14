@@ -6,6 +6,7 @@ import { PrintSelected } from '@/components/admin/PrintSelected';
 import { RowLink } from '@/components/admin/RowLink';
 import { chf, dateCh, statusLabel } from '@/lib/format';
 import { listOrders, orderCounts } from '@/lib/orders';
+import { channelLabel } from '@/lib/attribution-shared';
 import { bulkAction, quickPaidAction } from './actions';
 
 const TABS: [string, string][] = [
@@ -85,6 +86,7 @@ export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard
                       {o.created_at.getTime() > dayAgo && o.status !== 'cancelled' && <span className="is-new">NEU</span>}
                       {o.is_test && <span className="badge badge--test">TEST</span>}
                       <span className="pay">{o.payment_method === 'online' ? 'Online bezahlt' : 'Vorauskasse'}</span>
+                      {o.channel && <span className="pay pay--src" title="Herkunft (letzte Quelle)">via {channelLabel(o.channel)}</span>}
                     </td>
                     <td className="muted c-date">{dateCh(o.created_at, true)}</td>
                     <td className="c-cust"><strong>{o.first_name} {o.last_name}</strong><br /><span className="muted">{o.company ? `${o.company} · ` : ''}{o.zip} {o.city}</span></td>

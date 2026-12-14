@@ -18,6 +18,7 @@ export function SideNav({ counts }: { counts: Counts }) {
   const items = [
     { href: '/admin', label: 'Zu erledigen', icon: 'clock', active: is('/admin', true), badge: counts.todo },
     { href: '/admin/bestellungen', label: 'Alle Bestellungen', icon: 'box', active: is('/admin/bestellungen') },
+    { href: '/admin/quellen', label: 'Herkunft', icon: 'pin', active: is('/admin/quellen') },
     { href: '/admin/produkte', label: 'Produkte', icon: 'bean', active: is('/admin/produkte') },
     { href: '/admin/nachrichten', label: 'Nachrichten', icon: 'mail', active: is('/admin/nachrichten'), badge: counts.messages },
     { href: '/admin/shop', label: 'Firma & Shop', icon: 'flag', active: is('/admin/shop') },
@@ -44,7 +45,7 @@ export function TabBar({ counts }: { counts: Counts }) {
     { href: '/admin/produkte', label: 'Produkte', icon: 'bean', active: is('/admin/produkte') },
     { href: '/admin/nachrichten', label: 'Nachrichten', icon: 'mail', active: is('/admin/nachrichten'), badge: counts.messages },
   ];
-  const more = is('/admin/shop') || is('/admin/konto');
+  const more = is('/admin/shop') || is('/admin/konto') || is('/admin/quellen');
   const close = () => {
     const t = document.getElementById('navtoggle') as HTMLInputElement | null;
     if (t) t.checked = false;

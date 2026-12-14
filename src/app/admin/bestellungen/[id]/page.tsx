@@ -9,6 +9,7 @@ import { config } from '@/lib/config';
 import { chf, dateCh, ibanFormat, statusLabel, trackingUrl } from '@/lib/format';
 import { LOCALE_NAMES, lp } from '@/lib/i18n';
 import { getLogs, getOrder } from '@/lib/orders';
+import { channelLabel, classify, durationLabel, regionLabel, touchDetail, type Touch } from '@/lib/attribution-shared';
 import { dueDate, paymentMessage } from '@/lib/orders-shared';
 import { deleteOrderAction, noteAction, orderStatusAction, resendMailAction, trackingAction } from '../../actions';
 
@@ -166,6 +167,46 @@ export default async function OrderDetail({ params, searchParams }: Props) {
             </p>
             <CopyButton text={addr} className="btn btn--ghost btn--sm" label="Adresse kopieren" />
             {o.note && <div className="note"><strong>Bemerkung des Kunden</strong><br /><span style={{ whiteSpace: 'pre-line' }}>{o.note}</span></div>}
+          </section>
+
+          <section className="card" id="herkunft">
+            <h2>Herkunft</h2>
+            {(() => {
+              const a = o.attribution ?? {};
+              if (!o.channel && !a.device) return <p className="muted">Keine Angaben: Die Bestellung ist vor dem Start der Herkunfts-Erfassung eingegangen.</p>;
+              const T = ({ t, label }: { t?: Touch; label: string }) => (
+                <>
+                  <dt>{label}</dt>
+                  <dd>{t ? <><strong>{channelLabel(classify(t))}</strong><br /><span className="muted small">{dateCh(new Date(t.t), true)}{touchDetail(t) ? ` · ${touchDetail(t)}` : ''}{t.land ? ` · Einstieg ${t.land}` : ''}</span></> : <span className="muted">unbekannt (im Browser blockiert)</span>}</dd>
+                </>
+              );
+              const region = regionLabel(a.country, a.region, a.city);
+              return (
+                <>
+                  <p className="srcbadge">{channelLabel(o.channel)}</p>
+                  <dl className="kv kv--src">
+                    <T t={a.last} label="Letzte Quelle" />
+                    {a.first && a.first.t !== a.last?.t && <T t={a.first} label="Erste Quelle" />}
+                    {a.first && <><dt>Bis zur Bestellung</dt><dd>{durationLabel(o.created_at.getTime() - a.first.t)}{a.visits ? ` · ${a.visits} ${a.visits === 1 ? 'Besuch' : 'Besuche'}` : ''}{a.pages ? ` · ${a.pages} Seiten im letzten Besuch` : ''}</dd></>}
+                    {(a.last?.clickId || a.first?.clickId) && <><dt>Klick-ID</dt><dd className="small break">{(a.last?.clickId ? a.last : a.first)!.click}: {(a.last?.clickId ?? a.first?.clickId)}</dd></>}
+                    <dt>Gerät</dt><dd>{[a.device, a.os, a.browser].filter(Boolean).join(' · ') || '–'}{a.screen ? <span className="muted small"> · Bildschirm {a.screen}</span> : null}</dd>
+                    <dt>Region</dt><dd>{region || '–'} <span className="muted small">(ungefähr)</span></dd>
+                    <dt>Sprache</dt><dd>Shop {LOCALE_NAMES[o.lang] ?? o.lang}{a.browserLang ? ` · Browser ${a.browserLang}` : a.acceptLang ? ` · Browser ${a.acceptLang.split(',')[0]}` : ''}</dd>
+                  </dl>
+                  {a.touches && a.touches.length > 1 && (
+                    <details className="more">
+                      <summary>Alle {a.touches.length} Besuche ansehen</summary>
+                      <ol className="journey">
+                        {a.touches.map((t, i) => (
+                          <li key={i}><strong>{channelLabel(classify(t))}</strong> <span className="muted small">{dateCh(new Date(t.t), true)}{touchDetail(t) ? ` · ${touchDetail(t)}` : ''}{t.land ? ` · ${t.land}` : ''}</span></li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
+                  <p className="small"><Link href="/admin/quellen">Alle Quellen auswerten →</Link></p>
+                </>
+              );
+            })()}
           </section>
 
           <section className="card">

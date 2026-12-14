@@ -6,6 +6,7 @@ import { getDict } from '@/i18n';
 import { lp, type Locale } from '@/lib/i18n';
 import { Field } from './Field';
 import { Icon } from './Icon';
+import { SourceField } from './SourceTracker';
 import './shop.css';
 
 /** Hinweise zur Zahlungsart: Online klar als «jetzt bezahlen», Vorauskasse rot mit Empfehlung für Online */
@@ -81,6 +82,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
       {hasErrors && <div className="alert alert--err" role="alert">{e._ ?? t.checkFields}</div>}
       <form action={action} className="shopgrid" noValidate ref={formRef}>
         <input type="hidden" name="lang" value={lang} />
+        <SourceField />
         <div className="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <div>
           <div className="form-card">
