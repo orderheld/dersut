@@ -530,3 +530,8 @@ details.card[open] > summary::before { content: "− "; }
   .table--products .c-thumb img { width: 44px; height: 44px; }
   .table--products tr { grid-template-columns: 52px 1fr auto; }
 }
+
+/* Auswertung */
+.bars__cell { width: 50%; }
+.bars__bar { display: block; height: 10px; border-radius: 5px; background: var(--navy); }
+@media screen and (max-width: 720px) { .bars__cell { width: 30%; } }

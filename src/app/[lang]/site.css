@@ -1153,3 +1153,23 @@ body.promo-on .toast { bottom: calc(var(--promo-h, 72px) + 16px); }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .footer__grid > .footer__brand, .footer__grid > div:last-child { grid-column: 1 / -1; }
 }
+
+/* Saisonaler Hinweis (Weihnachten) in der Leiste oben, src/content/season.ts */
+.topbar__item--season { color: var(--gold-300); font-weight: 600; }
+.topbar__item--season:hover { color: #fff; }
+.topbar__item--season .topbar__long { text-decoration: underline; text-decoration-color: rgba(214, 197, 150, .45); text-underline-offset: 3px; }
+.topbar__short { display: none; }
+@media (max-width: 1100px) {
+  .topbar__item--season .topbar__long { display: none; }
+  .topbar__item--season .topbar__short { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* Handy: Produkte schneller sichtbar. Kürzerer Header, Geschichte und Vorteile stehen weiter unten bzw. in der Leiste oben. */
+@media (max-width: 640px) {
+  .hero__inner { padding-top: 28px; padding-bottom: 40px; }
+  .hero__kicker { margin-bottom: 16px; }
+  .hero__title { margin-bottom: 18px; }
+  .hero__lead { margin-bottom: 26px; line-height: 1.6; }
+  .hero__cta { margin-bottom: 0; }
+  .hero__story, .hero__proof { display: none; }
+}
