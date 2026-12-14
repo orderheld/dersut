@@ -531,6 +531,11 @@ details.card[open] > summary::before { content: "− "; }
   .table--products tr { grid-template-columns: 52px 1fr auto; }
 }
 
+/* Auswertung */
+.bars__cell { width: 50%; }
+.bars__bar { display: block; height: 10px; border-radius: 5px; background: var(--navy); }
+@media screen and (max-width: 720px) { .bars__cell { width: 30%; } }
+
 /* Herkunft der Bestellungen (/admin/quellen und Bestellung) */
 .srcbox { padding-bottom: 4px; margin-bottom: 20px; }
 .srcbox h2 { padding: 18px 20px 0; margin-bottom: 8px; }

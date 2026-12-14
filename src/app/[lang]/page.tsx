@@ -13,6 +13,7 @@ import { getDict } from '@/i18n';
 import { brand, cutoutImage, productImage, type BrandKey } from '@/lib/brand';
 import { Medal } from '@/components/Medal';
 import { AWARD_TEXT, latestMedal } from '@/content/awards';
+import { seasonFor } from '@/content/season';
 
 /** Siegel im Startseiten-Header: zwei Goldmedaillen 2025 */
 const HERO_AWARD: Record<Locale, { event: string; title: string; blends: string; cert: string; aria: string }> = {
@@ -418,12 +419,12 @@ export default async function Home({ params }: Props) {
             </a>
           )}
           <div className="hero__text">
-          <p className="hero__kicker"><span className="rule" /> {t.heroKicker}</p>
+          <p className="hero__kicker"><span className="rule" /> {seasonFor(lang)?.kicker ?? t.heroKicker}</p>
           <h1 className="hero__title">{HERO_TITLE[lang][0]}<br /><em>{HERO_TITLE[lang][1]}</em></h1>
           <p className="hero__lead">{t.heroLead}</p>
           <div className="hero__cta">
             <Link className="btn btn--gold btn--lg" href={lp(lang, '/shop')}>{t.heroShop} <Icon name="arrow" /></Link>
-            <Link className="btn btn--outline-light btn--lg" href={lp(lang, '/geschichte')}>{t.heroStory}</Link>
+            <Link className="btn btn--outline-light btn--lg hero__story" href={lp(lang, '/geschichte')}>{t.heroStory}</Link>
           </div>
           <ul className="hero__proof">
             <li><Icon name="award" /> {t.proof[0]}</li>
@@ -435,14 +436,6 @@ export default async function Home({ params }: Props) {
         <div className="hero__since" aria-hidden="true">Dal 1947</div>
       </section>
 
-      <section className="figures">
-        <div className="wrap figures__grid">
-          <div className="figure"><span className="figure__num">1947</span><span className="figure__txt">{t.figures[0]}</span></div>
-          <div className="figure"><span className="figure__num">4’000<sup>+</sup></span><span className="figure__txt">{t.figures[1]}</span></div>
-          <div className="figure"><span className="figure__num">80&nbsp;%</span><span className="figure__txt">{t.figures[2]}</span></div>
-          <div className="figure"><span className="figure__num">14</span><span className="figure__txt">{t.figures[3]}</span></div>
-        </div>
-      </section>
 
       <section className="section">
         <div className="wrap">
@@ -453,6 +446,15 @@ export default async function Home({ params }: Props) {
           </header>
           <div className="pgrid">{products.map((p) => <ProductCard key={p.id} p={p} lang={lang} />)}</div>
           <B2BHint lang={lang} />
+        </div>
+      </section>
+
+      <section className="figures">
+        <div className="wrap figures__grid">
+          <div className="figure"><span className="figure__num">1947</span><span className="figure__txt">{t.figures[0]}</span></div>
+          <div className="figure"><span className="figure__num">4’000<sup>+</sup></span><span className="figure__txt">{t.figures[1]}</span></div>
+          <div className="figure"><span className="figure__num">80&nbsp;%</span><span className="figure__txt">{t.figures[2]}</span></div>
+          <div className="figure"><span className="figure__num">14</span><span className="figure__txt">{t.figures[3]}</span></div>
         </div>
       </section>
 

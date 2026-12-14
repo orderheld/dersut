@@ -21,6 +21,7 @@ export function SideNav({ counts }: { counts: Counts }) {
     { href: '/admin/quellen', label: 'Herkunft', icon: 'pin', active: is('/admin/quellen') },
     { href: '/admin/produkte', label: 'Produkte', icon: 'bean', active: is('/admin/produkte') },
     { href: '/admin/nachrichten', label: 'Nachrichten', icon: 'mail', active: is('/admin/nachrichten'), badge: counts.messages },
+    { href: '/admin/auswertung', label: 'Auswertung', icon: 'award', active: is('/admin/auswertung') },
     { href: '/admin/shop', label: 'Firma & Shop', icon: 'flag', active: is('/admin/shop') },
     { href: '/admin/konto', label: 'Einstellungen', icon: 'lock', active: is('/admin/konto') },
   ];
@@ -45,7 +46,7 @@ export function TabBar({ counts }: { counts: Counts }) {
     { href: '/admin/produkte', label: 'Produkte', icon: 'bean', active: is('/admin/produkte') },
     { href: '/admin/nachrichten', label: 'Nachrichten', icon: 'mail', active: is('/admin/nachrichten'), badge: counts.messages },
   ];
-  const more = is('/admin/shop') || is('/admin/konto') || is('/admin/quellen');
+  const more = is('/admin/shop') || is('/admin/konto') || is('/admin/auswertung') || is('/admin/quellen');
   const close = () => {
     const t = document.getElementById('navtoggle') as HTMLInputElement | null;
     if (t) t.checked = false;
