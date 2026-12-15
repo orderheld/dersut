@@ -11,6 +11,7 @@ import { getProducts } from '@/lib/products';
 import { chf } from '@/lib/format';
 import Link from 'next/link';
 import { B2BHint } from '@/components/B2BHint';
+import { GiftBand } from '@/components/GiftBand';
 import { Icon } from '@/components/Icon';
 import { ARTICLES } from '@/content/ratgeber';
 import { absolute, breadcrumbLd, jsonLd, pageMeta } from '@/lib/seo';
@@ -130,6 +131,7 @@ export default async function Shop({ params }: Props) {
           <B2BHint lang={lang} />
         </div>
       </section>
+      <GiftBand lang={lang} products={products} showAll={false} />
       <section className="section section--cream">
         <div className="wrap shop-guide">
           <div>
