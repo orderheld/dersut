@@ -141,6 +141,42 @@ export const SCHEMA = [
        ALTER TABLE products ADD CONSTRAINT products_stock_nonneg CHECK (stock IS NULL OR stock >= 0) NOT VALID;
      END IF;
    END $$`,
+  // Herkunft der Bestellungen (Quelle, Kampagne, Gerät, Region) und anonyme Besuche pro Quelle, ohne IP-Adressen
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS attribution JSONB NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS channel TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS channel_first TEXT NOT NULL DEFAULT ''`,
+  `CREATE TABLE IF NOT EXISTS visits (
+    id BIGSERIAL PRIMARY KEY,
+    sid TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    last_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    channel TEXT NOT NULL DEFAULT 'direct',
+    source TEXT NOT NULL DEFAULT '',
+    medium TEXT NOT NULL DEFAULT '',
+    campaign TEXT NOT NULL DEFAULT '',
+    content TEXT NOT NULL DEFAULT '',
+    term TEXT NOT NULL DEFAULT '',
+    referrer TEXT NOT NULL DEFAULT '',
+    landing TEXT NOT NULL DEFAULT '',
+    last_path TEXT NOT NULL DEFAULT '',
+    click TEXT NOT NULL DEFAULT '',
+    device TEXT NOT NULL DEFAULT '',
+    os TEXT NOT NULL DEFAULT '',
+    browser TEXT NOT NULL DEFAULT '',
+    lang TEXT NOT NULL DEFAULT '',
+    browser_lang TEXT NOT NULL DEFAULT '',
+    country TEXT NOT NULL DEFAULT '',
+    region TEXT NOT NULL DEFAULT '',
+    city TEXT NOT NULL DEFAULT '',
+    visit_no INTEGER NOT NULL DEFAULT 1,
+    pages INTEGER NOT NULL DEFAULT 1,
+    saw_product BOOLEAN NOT NULL DEFAULT false,
+    saw_cart BOOLEAN NOT NULL DEFAULT false,
+    saw_checkout BOOLEAN NOT NULL DEFAULT false,
+    order_id INTEGER REFERENCES orders(id) ON DELETE SET NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_visits_created ON visits(created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at)`,
 ];
 
 export const SEED_PRODUCTS = [

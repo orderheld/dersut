@@ -12,6 +12,8 @@ import { getProduct } from '@/lib/products';
 import { query } from '@/lib/db';
 import { notifyAdmins } from '@/lib/push';
 import { clientIp } from '@/lib/auth';
+import { headers } from 'next/headers';
+import { buildOrderAttribution, linkVisitToOrder } from '@/lib/attribution';
 import { spamReason } from '@/lib/spam';
 import { getDict } from '@/i18n';
 import { asLocale, lp } from '@/lib/i18n';
@@ -82,7 +84,9 @@ export async function checkoutAction(_prev: CheckoutState, fd: FormData): Promis
   const online = onlinePayment() && str(fd, 'payment') === 'online';
   let order;
   try {
-    order = await createOrder(input, cart, lang, online ? 'online' : 'prepay');
+    const src = buildOrderAttribution(String(fd.get('attr') ?? ''), await headers());
+    order = await createOrder(input, cart, lang, online ? 'online' : 'prepay', src);
+    if (src.sid) await linkVisitToOrder(src.sid, order.id);
   } catch (e) {
     return { errors: { _: e instanceof Error ? e.message : getDict(lang).checkout.saveFailed }, values: input };
   }

@@ -6,6 +6,7 @@ import { Header, type HeaderLabels } from '@/components/Header';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { PromoBar } from '@/components/PromoBar';
+import { SourceTracker } from '@/components/SourceTracker';
 import { PROMO, phoneLinks } from '@/content/promo';
 import { RATGEBER_PAGE } from '@/content/ratgeber';
 import { seasonFor } from '@/content/season';
@@ -149,6 +150,7 @@ export default async function SiteLayout({ children, params }: Props) {
         <Header lang={lang} labels={labels} />
 
         <main id="main">{children}</main>
+        <SourceTracker lang={lang} />
 
         <section className="assurance" aria-label={t.a11y.benefits}>
           <div className="wrap assurance__grid">
