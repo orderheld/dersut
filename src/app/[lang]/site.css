@@ -841,10 +841,6 @@ a.ccard:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); color: 
   .cartlink { width: 42px; height: 42px; }
 }
 
-/* Mobile: Kaufleiste bleibt auf der Produktseite erreichbar */
-@media (max-width: 960px) {
-  .pd__info .buybox { position: sticky; bottom: 0; z-index: 30; background: var(--paper); padding: 10px 0; margin-bottom: 8px; }
-}
 .price { white-space: nowrap; }
 .pd__assure a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1232,3 +1228,91 @@ body.promo-on .toast { bottom: calc(var(--promo-h, 72px) + 16px); }
 .pd__gift { display: grid; gap: 4px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid rgba(176, 138, 51, .45); border-left: 3px solid #b08a33; background: #fbf7ec; border-radius: var(--radius); font-size: 14px; color: var(--text); }
 .pd__gift strong { display: flex; align-items: center; gap: 8px; color: var(--navy); font-size: 15px; }
 .pd__gift .icon { width: 18px; height: 18px; color: #b08a33; }
+
+/* ---------- Handy-Optimierung 2026-12 ---------- */
+
+/* Produktseite: feste Kaufleiste unten, sobald die Kaufbox aus dem Bild ist (AddToCart) */
+.buybar { display: none; }
+@media (max-width: 960px) {
+  .buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: 14px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(0, 17, 42, .14); transform: translateY(110%); transition: transform .35s var(--ease); }
+  .buybar.is-in { transform: none; }
+  .buybar__info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+  .buybar__name { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar__price { font-size: 24px; }
+  .buybar__btn { flex: none; min-height: 48px; padding: 12px 18px; font-size: 13.5px; letter-spacing: .06em; }
+  .buybar__btn .icon { width: 16px; height: 16px; }
+  body.buybar-on { padding-bottom: 76px; }
+  body.buybar-on .toast, body.buybar-on .toast.is-in { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .buybar { transition: none; } }
+@media print { .buybar { display: none !important; } }
+
+/* Startseite am Handy: Knopf «Zum Onlineshop» direkt unter dem Titel, damit er ohne Scrollen sichtbar ist */
+@media (max-width: 640px) {
+  .hero__text { display: flex; flex-direction: column; }
+  .hero__kicker { order: 1; }
+  .hero__title { order: 2; }
+  .hero__cta { order: 3; margin-bottom: 22px; }
+  .hero__lead { order: 4; margin-bottom: 0; font-size: 16px; }
+  .hero__cta .btn { width: 100%; justify-content: center; }
+}
+
+/* Produktkarten am Handy: Bild links, Text rechts. Alle vier Sorten sind so schneller erreichbar. */
+@media (max-width: 560px) {
+  .pgrid, .pgroup .pgrid { gap: 14px; }
+  .pcard { flex-direction: row; }
+  .pcard__media, .pcard__media.is-pack { flex: 0 0 41%; aspect-ratio: auto; min-height: 236px; }
+  .pcard__media.is-pack .pcard__img { position: absolute; inset: 0; padding: 22% 12% 12%; }
+  .pcard__badge { display: none; }
+  .pcard .medal--card { width: 46px; height: 46px; top: 6px; right: 6px; }
+  .pcard__gift { bottom: 10px; font-size: 10.5px; letter-spacing: .1em; padding: 5px 9px 5px 10px; }
+  .pcard__gift .icon { width: 12px; height: 12px; }
+  .pcard__body { min-width: 0; padding: 16px 14px 14px; border-top: 0; border-left: 3px solid var(--accent); }
+  .pcard__body .eyebrow { font-size: 10.5px; letter-spacing: .14em; margin-bottom: 4px; }
+  .pcard__title { font-size: 22px; margin-bottom: 4px; }
+  .pcard__notes { font-size: 13.5px; line-height: 1.45; }
+  .pcard .intensity { margin: 6px 0 2px; }
+  .pcard__foot { padding-top: 10px; margin-top: 10px; gap: 10px; }
+  .pcard__foot .price { font-size: 24px; }
+  .pcard__foot .btn { min-height: 44px; padding: 10px 8px; font-size: 12px; letter-spacing: .06em; gap: 6px; }
+  .pcard__foot .btn .icon { width: 15px; height: 15px; }
+}
+
+/* Grössere Tippflächen am Handy: Footer-Links, Geschmacksfilter, Menge im Warenkorb */
+@media (max-width: 640px) {
+  .footer li { margin-bottom: 2px; }
+  .footer li a { display: inline-block; padding: 7px 0; }
+  .catnav--sub .catnav__chip { min-height: 40px; }
+  .cart-table .qty { min-height: 42px; }
+  .giftcard__ribbon { font-size: 10.5px; }
+}
+
+/* Kleine Handys (bis 380 px, z. B. iPhone SE, ältere Android-Geräte) */
+@media (max-width: 380px) {
+  .pcard__media, .pcard__media.is-pack { flex-basis: 38%; }
+  .pcard__body { padding: 14px 12px 12px; }
+  .pcard__title { font-size: 20px; }
+  .pcard .intensity__label { display: none; }
+  .pcard__gift { letter-spacing: .04em; padding: 5px 7px 5px 8px; gap: 4px; }
+  .pcard__foot .price { font-size: 22px; }
+  .pcard__foot .btn { white-space: normal; line-height: 1.2; font-size: 11.5px; letter-spacing: .04em; padding: 8px 6px; }
+  .pcard__foot .btn .icon { display: none; }
+  .promo__inner { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .promo__actions { gap: 6px; min-width: 0; }
+  .promo__btn { min-width: 0; padding: 10px 6px; font-size: 12.5px; letter-spacing: .03em; }
+  .promo__call { width: 42px; }
+  .promo__close { width: 32px; margin-right: 0; }
+  .buybar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+  .buybar__price { font-size: 21px; }
+  .buybar__btn { padding: 12px 12px; font-size: 12.5px; letter-spacing: .04em; }
+  .giftcard .awardcard__media { flex-basis: 38%; }
+  .giftcard .awardcard__body { padding: 12px; }
+  .giftcard .awardcard__body strong { font-size: 19px; }
+  .giftcard__foot .btn { white-space: normal; line-height: 1.2; font-size: 11.5px; letter-spacing: .04em; padding: 8px 6px; }
+  .giftcard__foot .btn .icon { display: none; }
+}
+@media (max-width: 350px) {
+  .header__inner { gap: 6px; }
+  .logo__img { height: 24px; }
+  .cartlink { width: 38px; height: 38px; }
+}
