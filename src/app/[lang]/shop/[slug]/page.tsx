@@ -189,7 +189,7 @@ export default async function ProductPage({ params }: Props) {
                   <span>{[medal ? gift.perks[0] : gift.perks[1], gift.perks[2], season.deadline].filter(Boolean).join(' · ')}</span>
                 </div>
               )}
-              <AddToCart productId={p.id} soldOut={soldOut} lang={lang} detailed />
+              <AddToCart productId={p.id} soldOut={soldOut} lang={lang} detailed name={p.name} price={chf(p.price)} />
               {!soldOut && p.price < config.shop.freeShippingFrom && (
                 <p className="pd__freetip"><Icon name="truck" /> {tp.freeTip(Math.ceil(config.shop.freeShippingFrom / p.price))}</p>
               )}
