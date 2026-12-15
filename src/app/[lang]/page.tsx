@@ -14,6 +14,7 @@ import { brand, cutoutImage, productImage, type BrandKey } from '@/lib/brand';
 import { Medal } from '@/components/Medal';
 import { AWARD_TEXT, latestMedal } from '@/content/awards';
 import { seasonFor } from '@/content/season';
+import { GiftBand } from '@/components/GiftBand';
 
 /** Siegel im Startseiten-Header: zwei Goldmedaillen 2025 */
 const HERO_AWARD: Record<Locale, { event: string; title: string; blends: string; cert: string; aria: string }> = {
@@ -391,6 +392,7 @@ export default async function Home({ params }: Props) {
   const products = await getProducts(true, lang);
   const winners = products.filter((p) => latestMedal(p.slug));
   const at = AWARD_TEXT[lang];
+  const season = seasonFor(lang, new Date(), online);
   const siteLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -401,7 +403,7 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([siteLd, faqLd(faq.items)])} />
-      <section className="hero">
+      <section className={`hero${season ? ' hero--season' : ''}`}>
         <div className="hero__media"><Img src={brand('hero_1')} alt={t.heroAlt} className="hero__img" eager /></div>
         <div className="wrap hero__inner">
           {winners.length > 0 && (
@@ -419,7 +421,7 @@ export default async function Home({ params }: Props) {
             </a>
           )}
           <div className="hero__text">
-          <p className="hero__kicker"><span className="rule" /> {seasonFor(lang)?.kicker ?? t.heroKicker}</p>
+          <p className="hero__kicker"><span className="rule" /> {season?.kicker ?? t.heroKicker}</p>
           <h1 className="hero__title">{HERO_TITLE[lang][0]}<br /><em>{HERO_TITLE[lang][1]}</em></h1>
           <p className="hero__lead">{t.heroLead}</p>
           <div className="hero__cta">
@@ -449,6 +451,8 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      {season && <GiftBand lang={lang} products={products} id="gold-2025" />}
+
       <section className="figures">
         <div className="wrap figures__grid">
           <div className="figure"><span className="figure__num">1947</span><span className="figure__txt">{t.figures[0]}</span></div>
@@ -458,7 +462,7 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      {winners.length > 0 && (
+      {winners.length > 0 && !season && (
         <section className="awardband" id="gold-2025">
           <div className="wrap awardband__inner">
             <div className="awardband__text">

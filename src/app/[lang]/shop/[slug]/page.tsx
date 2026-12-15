@@ -19,6 +19,8 @@ import { absImage, absolute, jsonLd, pageMeta, returnPolicyLd } from '@/lib/seo'
 import { ARTICLES, RATGEBER_PAGE } from '@/content/ratgeber';
 import { AWARD_TEXT, HOUSE_SLUGS, HOUSE_TEXT, awardsOf, latestMedal } from '@/content/awards';
 import { HouseSeal, Medal } from '@/components/Medal';
+import { GIFT_TEXT, seasonFor } from '@/content/season';
+import { shipText } from '@/lib/shipping-text';
 
 const AROMA: Record<string, string> = { de: 'Aromen', fr: 'Arômes', it: 'Aromi', en: 'Aromas' };
 const AWARDS_LINK: Record<string, string> = { de: 'Alle Zertifizierungen & Auszeichnungen', fr: 'Toutes les certifications & distinctions', it: 'Tutte le certificazioni e i premi', en: 'All certifications & awards' };
@@ -69,6 +71,8 @@ export default async function ProductPage({ params }: Props) {
   const awards = awardsOf(p.slug);
   const medal = latestMedal(p.slug);
   const at = AWARD_TEXT[lang];
+  const season = seasonFor(lang, new Date(), online);
+  const gift = season ? shipText(GIFT_TEXT[lang]) : null;
   const aromas = p.notes.split(/,\s*/).filter(Boolean);
 
   const ld = [
@@ -179,6 +183,12 @@ export default async function ProductPage({ params }: Props) {
                   {[1, 2, 3, 4, 5].map((i) => <span key={i} className={`intensity__dot${i <= p.intensity ? ' is-on' : ''}`} />)}
                 </div>
               </div>
+              {gift && season && !soldOut && (
+                <div className="pd__gift">
+                  <strong><Icon name="gift" /> {medal ? gift.tip : season.kicker}</strong>
+                  <span>{[medal ? gift.perks[0] : gift.perks[1], gift.perks[2], season.deadline].filter(Boolean).join(' · ')}</span>
+                </div>
+              )}
               <AddToCart productId={p.id} soldOut={soldOut} lang={lang} detailed />
               {!soldOut && p.price < config.shop.freeShippingFrom && (
                 <p className="pd__freetip"><Icon name="truck" /> {tp.freeTip(Math.ceil(config.shop.freeShippingFrom / p.price))}</p>

@@ -51,5 +51,53 @@ export function seasonFor(lang: Locale, now = new Date(), online = true) {
     long: afterCutoff ? t.kicker : online ? t.long(d) : t.short(d),
     short: afterCutoff ? t.kicker : t.short(d),
     kicker: t.kicker,
+    /** Bestell-Stichtag als Satz, nach dem Stichtag leer */
+    deadline: afterCutoff ? '' : GIFT_TEXT[lang].deadline(d),
   };
 }
+
+/** Geschenk-Texte für Startseite, Shop und Produktseiten. Nur echte Vorteile, keine Rabatte oder Streichpreise. */
+type GiftText = { eyebrow: string; title: string; lead: string; perks: [string, string, string]; ribbon: string; deadline: (d: string) => string; all: string; tip: string };
+
+export const GIFT_TEXT: Record<Locale, GiftText> = {
+  de: {
+    eyebrow: 'Geschenkidee zu Weihnachten',
+    title: 'Zweimal Gold zum Verschenken',
+    lead: 'Preisgekrönter Espresso aus Conegliano: ein Geschenk, das jeden Morgen Freude macht.',
+    perks: ['Gold Medal 2025', 'Original aus Italien', 'Gratisversand ab {free}'],
+    ribbon: 'Geschenktipp',
+    deadline: (d) => `Bis ${d} bestellen, rechtzeitig unter dem Baum.`,
+    all: 'Alle Sorten ansehen',
+    tip: 'Geschenktipp zu Weihnachten',
+  },
+  fr: {
+    eyebrow: 'Idée cadeau pour Noël',
+    title: 'Deux fois l’or à offrir',
+    lead: 'Un espresso primé de Conegliano : un cadeau qui fait plaisir chaque matin.',
+    perks: ['Gold Medal 2025', 'Original d’Italie', 'Livraison offerte dès {free}'],
+    ribbon: 'Idée cadeau',
+    deadline: (d) => `Commandez d’ici le ${d}, livré à temps pour Noël.`,
+    all: 'Voir tous les cafés',
+    tip: 'Idée cadeau pour Noël',
+  },
+  it: {
+    eyebrow: 'Idea regalo per Natale',
+    title: 'Due volte oro da regalare',
+    lead: 'Espresso premiato da Conegliano: un regalo che fa piacere ogni mattina.',
+    perks: ['Gold Medal 2025', 'Originale dall’Italia', 'Spedizione gratuita da {free}'],
+    ribbon: 'Idea regalo',
+    deadline: (d) => `Ordinate entro il ${d}, arriva in tempo per Natale.`,
+    all: 'Tutte le miscele',
+    tip: 'Idea regalo per Natale',
+  },
+  en: {
+    eyebrow: 'Christmas gift idea',
+    title: 'Two golds to give',
+    lead: 'Award-winning espresso from Conegliano: a gift that brings joy every morning.',
+    perks: ['Gold Medal 2025', 'Original from Italy', 'Free shipping from {free}'],
+    ribbon: 'Gift tip',
+    deadline: (d) => `Order by ${d} to arrive in time for Christmas.`,
+    all: 'See all blends',
+    tip: 'Christmas gift tip',
+  },
+};
