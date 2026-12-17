@@ -1378,3 +1378,8 @@ body.promo-on .toast { bottom: calc(var(--promo-h, 72px) + 16px); }
   .segment__icon { grid-row: span 3; margin: 0; }
   .segment em { margin-top: 4px; }
 }
+
+/* Kasse: Land fest auf Schweiz */
+.f input.f__fixed { background: var(--paper); color: var(--muted); cursor: default; }
+.f input.f__fixed:focus { box-shadow: none; border-color: var(--line); }
+.f__hint { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; }

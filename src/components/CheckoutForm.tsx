@@ -7,6 +7,7 @@ import { getDict } from '@/i18n';
 import { lp, type Locale } from '@/lib/i18n';
 import { Field } from './Field';
 import { Icon } from './Icon';
+import { PlaceFields } from './PlaceFields';
 import { SourceField } from './SourceTracker';
 import './shop.css';
 
@@ -42,10 +43,6 @@ const PAY: Record<Locale, { recommended: string; onlineNow: string; prepayWarn: 
   },
 };
 
-/** Ortschaften je Postleitzahl (amtliches Verzeichnis, Quelle: swisstopo), wird erst beim Tippen der PLZ geladen */
-let plzData: Promise<Record<string, string[]>> | null = null;
-const loadPlz = () => (plzData ??= fetch('/plz.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) as Promise<Record<string, string[]>>);
-
 export function CheckoutForm({ summary, initial, lang, online = false }: { summary: ReactNode; initial: Record<string, string>; lang: Locale; online?: boolean }) {
   const t = getDict(lang).checkout;
   const [state, action, pending] = useActionState<CheckoutState, FormData>(checkoutAction, { errors: {}, values: initial });
@@ -54,34 +51,9 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
   const hasErrors = Object.keys(e).length > 0;
   const formRef = useRef<HTMLFormElement>(null);
   const [method, setMethod] = useState(online ? 'online' : 'prepay');
-  // PLZ eingeben → Ort wird automatisch ergänzt (spart Tipparbeit auf dem Handy)
-  const cityRef = useRef<HTMLInputElement>(null);
-  const autoCity = useRef('');
-  const [cities, setCities] = useState<string[]>([]);
-  const onZip = async (zip: string) => {
-    if (!/^\d{4}$/.test(zip)) return setCities([]);
-    const list = (await loadPlz())[zip] ?? [];
-    setCities(list);
-    const city = cityRef.current;
-    if (city && list[0] && (!city.value.trim() || city.value === autoCity.current)) {
-      city.value = list[0];
-      autoCity.current = list[0];
-    }
-  };
   // Abweichende Lieferadresse (Geschenk): Ort ebenfalls aus der PLZ ergänzen
   const D = DELIVERY[lang];
   const [shipOther, setShipOther] = useState(!!v('ship_other'));
-  const shipCityRef = useRef<HTMLInputElement>(null);
-  const shipAutoCity = useRef('');
-  const onShipZip = async (zip: string) => {
-    if (!/^\d{4}$/.test(zip)) return;
-    const first = ((await loadPlz())[zip] ?? [])[0];
-    const city = shipCityRef.current;
-    if (city && first && (!city.value.trim() || city.value === shipAutoCity.current)) {
-      city.value = first;
-      shipAutoCity.current = first;
-    }
-  };
   // Nach einem Fehler zum ersten markierten Feld springen (wichtig auf dem Handy)
   useEffect(() => {
     if (!hasErrors) return;
@@ -116,13 +88,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
               <Field name="street" label={t.street} error={e.street}>
                 <input id="street" name="street" defaultValue={v('street')} required autoComplete="address-line1" autoCapitalize="words" enterKeyHint="next" />
               </Field>
-              <Field name="zip" label={t.zip} span={2} error={e.zip}>
-                <input id="zip" name="zip" defaultValue={v('zip')} required inputMode="numeric" maxLength={4} autoComplete="postal-code" pattern="[0-9]*" enterKeyHint="next" onFocus={() => void loadPlz()} onChange={(ev) => void onZip(ev.target.value.trim())} />
-              </Field>
-              <Field name="city" label={t.city} span={4} error={e.city}>
-                <input id="city" name="city" ref={cityRef} defaultValue={v('city')} required autoComplete="address-level2" autoCapitalize="words" enterKeyHint="next" list={cities.length > 1 ? 'city-list' : undefined} />
-              </Field>
-              {cities.length > 1 && <datalist id="city-list">{cities.map((c) => <option key={c} value={c} />)}</datalist>}
+              <PlaceFields lang={lang} zipLabel={t.zip} cityLabel={t.city} zip0={v('zip')} city0={v('city')} errZip={e.zip} errCity={e.city} />
               <Field name="email" label={t.email} span={3} error={e.email}>
                 <input id="email" type="email" name="email" defaultValue={v('email')} required autoComplete="email" inputMode="email" autoCapitalize="off" spellCheck={false} enterKeyHint="next" />
               </Field>
@@ -148,12 +114,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
                   <Field name="ship_street" label={t.street} error={e.ship_street}>
                     <input id="ship_street" name="ship_street" defaultValue={v('ship_street')} required autoComplete="shipping address-line1" autoCapitalize="words" enterKeyHint="next" />
                   </Field>
-                  <Field name="ship_zip" label={t.zip} span={2} error={e.ship_zip}>
-                    <input id="ship_zip" name="ship_zip" defaultValue={v('ship_zip')} required inputMode="numeric" maxLength={4} autoComplete="shipping postal-code" pattern="[0-9]*" enterKeyHint="next" onFocus={() => void loadPlz()} onChange={(ev) => void onShipZip(ev.target.value.trim())} />
-                  </Field>
-                  <Field name="ship_city" label={t.city} span={4} error={e.ship_city}>
-                    <input id="ship_city" name="ship_city" ref={shipCityRef} defaultValue={v('ship_city')} required autoComplete="shipping address-level2" autoCapitalize="words" enterKeyHint="next" />
-                  </Field>
+                  <PlaceFields lang={lang} prefix="ship_" shipping zipLabel={t.zip} cityLabel={t.city} zip0={v('ship_zip')} city0={v('ship_city')} errZip={e.ship_zip} errCity={e.ship_city} />
                 </div>
               </div>
             )}

@@ -7,6 +7,8 @@ import { getProduct } from './products';
 import { statusLabel } from './format';
 import { getDict } from '@/i18n';
 import { DELIVERY } from '@/content/delivery';
+import { PLACE } from '@/content/place';
+import { matchPlace, placesFor } from './plz';
 import type { Locale } from './i18n';
 import type { OrderAttribution } from './attribution-shared';
 import type { ShipTo } from './orders-shared';
@@ -87,6 +89,23 @@ export type CheckoutInput = {
   ship_city?: string;
 };
 
+/**
+ * PLZ und Ort mit dem Verzeichnis der Schweizerischen Post abgleichen (nur Schweiz). Passt alles,
+ * wird der Ort in der amtlichen Schreibweise übernommen (z. B. «aesch» -> «Aesch BL»).
+ */
+function checkPlace(input: CheckoutInput, prefix: '' | 'ship_', errors: Record<string, string>, lang: Locale) {
+  const zk = `${prefix}zip` as 'zip' | 'ship_zip';
+  const ck = `${prefix}city` as 'city' | 'ship_city';
+  if (errors[zk]) return;
+  const zip = String(input[zk] ?? '').trim();
+  const places = placesFor(zip);
+  if (!/^\d{4}$/.test(zip) || !places.length) { errors[zk] = PLACE[lang].unknownZip; return; }
+  if (errors[ck]) return;
+  const city = matchPlace(zip, String(input[ck] ?? ''));
+  if (city) input[ck] = city;
+  else errors[ck] = PLACE[lang].wrongCity(zip, places);
+}
+
 export function validateCheckout(input: CheckoutInput, lang: Locale = 'de'): Record<string, string> {
   const t = getDict(lang);
   const v = t.validation;
@@ -98,14 +117,14 @@ export function validateCheckout(input: CheckoutInput, lang: Locale = 'de'): Rec
     if (!input[k as keyof CheckoutInput]?.trim()) errors[k] = v.missing(label);
   }
   if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) errors.email = v.email;
-  if (!errors.zip && !/^[1-9]\d{3}$/.test(input.zip)) errors.zip = v.zip;
+  checkPlace(input, '', errors, lang);
   if (!input.agb) errors.agb = v.agb;
   if (input.ship_other) {
     const shipReq: Record<string, string> = { ship_name: DELIVERY[lang].name, ship_street: t.checkout.street, ship_zip: t.checkout.zip, ship_city: t.checkout.city };
     for (const [k, label] of Object.entries(shipReq)) {
       if (!String(input[k as keyof CheckoutInput] ?? '').trim()) errors[k] = v.missing(label);
     }
-    if (!errors.ship_zip && !/^[1-9]\d{3}$/.test(String(input.ship_zip).trim())) errors.ship_zip = v.zip;
+    checkPlace(input, 'ship_', errors, lang);
   }
   for (const [k, val] of Object.entries(input)) {
     if (String(val ?? '').length > (k === 'note' ? 1000 : 120)) errors[k] = v.tooLong;
