@@ -53,3 +53,11 @@
 .paynote--warn { background: #fbecec; border: 2px solid var(--err); color: #6e1717; }
 .paynote--warn strong { color: var(--err); }
 .paynote--warn .btn { justify-self: start; margin-top: 4px; }
+
+/* Abweichende Lieferadresse (Geschenk) in der Kasse */
+.shipother { margin-top: 20px; padding: 14px 16px; border: 1px solid rgba(176, 138, 51, .45); border-radius: var(--radius); background: #fbf7ec; cursor: pointer; align-items: center; }
+.shipother span { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--navy); }
+.shipother .icon { width: 18px; height: 18px; color: #b08a33; flex: none; }
+.shipto { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.shipto h3 { font-family: var(--serif, inherit); font-size: 22px; font-weight: 500; margin: 0 0 4px; color: var(--navy); }
+.shipto p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }

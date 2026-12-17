@@ -8,7 +8,8 @@ import { config, onlinePayment } from '@/lib/config';
 import { syncOnlinePayment } from '@/lib/payment';
 import { chf, dateCh, ibanFormat, statusLabel, trackingUrl } from '@/lib/format';
 import { getOrderByNumberToken } from '@/lib/orders';
-import { dueDate, paymentMessage } from '@/lib/orders-shared';
+import { deliveryLines, dueDate, paymentMessage } from '@/lib/orders-shared';
+import { DELIVERY } from '@/content/delivery';
 import { swissQrSvg } from '@/lib/swissqr';
 import { getDict } from '@/i18n';
 import { de } from '@/i18n/de';
@@ -126,12 +127,20 @@ export default async function Bestellung({ params, searchParams }: Props) {
 
         <div className="shopgrid">
           <div className="form-card">
-            <h2>{d.address}</h2>
+            <h2>{o.ship_to ? DELIVERY[lang].billing : d.address}</h2>
             <p style={{ color: 'var(--text)', marginTop: 14 }}>
               {o.company && <>{o.company}<br /></>}
               {`${o.salutation === 'Divers' ? '' : T.checkout.salutations[de.checkout.salutations.indexOf(o.salutation)] ?? o.salutation} ${o.first_name} ${o.last_name}`.trim()}<br />
               {o.street}<br />{o.zip} {o.city}<br />{T.common.country}
             </p>
+            {o.ship_to && (
+              <>
+                <h2>{DELIVERY[lang].shipTo}</h2>
+                <p style={{ color: 'var(--text)', marginTop: 14 }}>
+                  {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}{T.common.country}
+                </p>
+              </>
+            )}
             <p style={{ margin: 0 }}>
               {d.questions}{' '}
               <a href={`mailto:${config.email.orders}?subject=${encodeURIComponent(d.paymentMessage(o.number))}`}>{config.email.orders}</a>.

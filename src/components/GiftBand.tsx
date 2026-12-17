@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { AWARD_TEXT, latestMedal } from '@/content/awards';
-import { GIFT_TEXT, seasonFor } from '@/content/season';
+import { GIFT_TEXT, cutoffEnd, seasonFor } from '@/content/season';
+import { Countdown } from './Countdown';
+import { SnowOrnament } from './SnowOrnament';
+import { Snowfall } from './Snowfall';
 import { cutoutImage, productImage } from '@/lib/brand';
 import { onlinePayment } from '@/lib/config';
 import { chf } from '@/lib/format';
@@ -25,9 +28,12 @@ export function GiftBand({ lang, products, id, showAll = true }: { lang: Locale;
   return (
     <section className="giftband" id={id} aria-labelledby="giftband-title">
       <div className="giftband__stars" aria-hidden="true" />
+      <Snowfall density={0.8} />
+      <span className="giftband__frame" aria-hidden="true" />
       <div className="wrap giftband__inner">
         <div className="giftband__text">
-          <p className="eyebrow eyebrow--gold"><Icon name="gift" /> {g.eyebrow}</p>
+          <SnowOrnament />
+          <p className="eyebrow eyebrow--gold">{g.eyebrow}</p>
           <h2 className="h2" id="giftband-title">{g.title}</h2>
           <p className="lead">{g.lead}</p>
           <ul className="giftband__perks">
@@ -35,7 +41,8 @@ export function GiftBand({ lang, products, id, showAll = true }: { lang: Locale;
             <li><Icon name="shield" /> {g.perks[1]}</li>
             <li><Icon name="truck" /> {g.perks[2]}</li>
           </ul>
-          {season.deadline && <p className="giftband__deadline"><Icon name="clock" /> {season.deadline}</p>}
+          {season.deadline && <p className="giftband__deadline"><Icon name="gift" /> {season.deadline}</p>}
+          {season.deadline && <Countdown until={cutoffEnd()} lang={lang} />}
           {showAll && <Link className="link-arrow link-arrow--light" href={lp(lang, '/shop')}>{g.all} <Icon name="arrow" /></Link>}
         </div>
         <div className="awardband__products">

@@ -483,7 +483,7 @@ export const B2B_FORM: Record<Locale, {
   de: {
     company: 'Betrieb / Firma',
     type: 'Art des Betriebs',
-    types: [['Restaurant', 'Restaurant / Pizzeria'], ['Bar / Café', 'Bar / Café'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Bäckerei / Take-away'], ['Catering', 'Catering / Events'], ['Büro / Firma', 'Büro / Firma'], ['Praxis / Kanzlei', 'Praxis / Kanzlei'], ['Andere', 'Andere']],
+    types: [['Restaurant', 'Restaurant / Pizzeria'], ['Bar / Café', 'Bar / Café'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Bäckerei / Take-away'], ['Catering', 'Catering / Events'], ['Büro / Firma', 'Büro / Firma'], ['Praxis / Kanzlei', 'Praxis / Kanzlei'], ['Detailhandel', 'Detailhandel / Laden'], ['Andere', 'Andere']],
     contact: 'Ansprechperson',
     email: 'E-Mail',
     phone: 'Telefon',
@@ -502,7 +502,7 @@ export const B2B_FORM: Record<Locale, {
   fr: {
     company: 'Établissement / entreprise',
     type: 'Type d’établissement',
-    types: [['Restaurant', 'Restaurant / pizzeria'], ['Bar / Café', 'Bar / café'], ['Hotel', 'Hôtel'], ['Bäckerei / Take-away', 'Boulangerie / take-away'], ['Catering', 'Traiteur / événements'], ['Büro / Firma', 'Bureau / entreprise'], ['Praxis / Kanzlei', 'Cabinet / étude'], ['Andere', 'Autre']],
+    types: [['Restaurant', 'Restaurant / pizzeria'], ['Bar / Café', 'Bar / café'], ['Hotel', 'Hôtel'], ['Bäckerei / Take-away', 'Boulangerie / take-away'], ['Catering', 'Traiteur / événements'], ['Büro / Firma', 'Bureau / entreprise'], ['Praxis / Kanzlei', 'Cabinet / étude'], ['Detailhandel', 'Commerce de détail / magasin'], ['Andere', 'Autre']],
     contact: 'Personne de contact',
     email: 'E-mail',
     phone: 'Téléphone',
@@ -521,7 +521,7 @@ export const B2B_FORM: Record<Locale, {
   it: {
     company: 'Locale / azienda',
     type: 'Tipo di attività',
-    types: [['Restaurant', 'Ristorante / pizzeria'], ['Bar / Café', 'Bar / caffè'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Panetteria / take-away'], ['Catering', 'Catering / eventi'], ['Büro / Firma', 'Ufficio / azienda'], ['Praxis / Kanzlei', 'Studio medico / legale'], ['Andere', 'Altro']],
+    types: [['Restaurant', 'Ristorante / pizzeria'], ['Bar / Café', 'Bar / caffè'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Panetteria / take-away'], ['Catering', 'Catering / eventi'], ['Büro / Firma', 'Ufficio / azienda'], ['Praxis / Kanzlei', 'Studio medico / legale'], ['Detailhandel', 'Commercio al dettaglio / negozio'], ['Andere', 'Altro']],
     contact: 'Persona di contatto',
     email: 'E-mail',
     phone: 'Telefono',
@@ -540,7 +540,7 @@ export const B2B_FORM: Record<Locale, {
   en: {
     company: 'Business / company',
     type: 'Type of business',
-    types: [['Restaurant', 'Restaurant / pizzeria'], ['Bar / Café', 'Bar / café'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Bakery / take-away'], ['Catering', 'Catering / events'], ['Büro / Firma', 'Office / company'], ['Praxis / Kanzlei', 'Practice / law firm'], ['Andere', 'Other']],
+    types: [['Restaurant', 'Restaurant / pizzeria'], ['Bar / Café', 'Bar / café'], ['Hotel', 'Hotel'], ['Bäckerei / Take-away', 'Bakery / take-away'], ['Catering', 'Catering / events'], ['Büro / Firma', 'Office / company'], ['Praxis / Kanzlei', 'Practice / law firm'], ['Detailhandel', 'Retail / shop'], ['Andere', 'Other']],
     contact: 'Contact person',
     email: 'E-mail',
     phone: 'Phone',

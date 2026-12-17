@@ -5,6 +5,8 @@ import type { Order } from './orders';
 import { dueDate, paymentMessage } from './orders-shared';
 import { deliverMail, sendMail, type MailResult } from './mail';
 import { getDict } from '@/i18n';
+import { DELIVERY } from '@/content/delivery';
+import { billingLines, deliveryLines } from './orders-shared';
 import { lp, type Locale } from './i18n';
 
 const esc = (s: string | number) =>
@@ -103,11 +105,14 @@ ${o.discount ? `<tr><td></td><td style="padding:10px 0;color:#a3142a">${esc(m.di
 <tr><td></td><td colspan="2" align="right" style="font-size:12px;color:${MUTED}">${esc(m.inclVat(o.vat_rate, chf(o.vat_amount)))}</td></tr></table>`;
 }
 
-const addressHtml = (o: Order) =>
-  [o.company, `${o.first_name} ${o.last_name}`, o.street, `${o.zip} ${o.city}`].filter(Boolean).map((l) => esc(l)).join('<br>');
+const linesHtml = (lines: string[]) => lines.map((l) => esc(l)).join('<br>');
+const addrP = (html: string) => `<p style="margin:0 0 18px;font-size:14px;line-height:21px;color:${INK}">${html}</p>`;
 
+/** Lieferadresse; bei einem Geschenk an eine andere Adresse zusätzlich die Rechnungsadresse */
 function address(o: Order, lang: Locale): string {
-  return `${h2(esc(getDict(lang).mail.address))}<p style="margin:0 0 18px;font-size:14px;line-height:21px;color:${INK}">${addressHtml(o)}</p>`;
+  if (!o.ship_to) return `${h2(esc(getDict(lang).mail.address))}${addrP(linesHtml(billingLines(o)))}`;
+  const D = DELIVERY[lang];
+  return `${h2(esc(D.shipTo))}${addrP(linesHtml(deliveryLines(o)))}${h2(esc(D.billing))}${addrP(linesHtml(billingLines(o)))}`;
 }
 
 /** Eckdaten der Bestellung (Nummer, Datum, Zahlungsart). */
@@ -212,8 +217,9 @@ ${facts([
   ], true)}
 ${button(absUrl(`admin/bestellungen/${o.id}`), 'Im Admin öffnen')}
 ${h2('Artikel')}${items(o, 'de')}
-${h2('Kunde und Lieferadresse')}
-<p style="margin:0 0 18px;font-size:14px;line-height:21px;color:${INK}">${addressHtml(o)}<br><a href="mailto:${esc(o.email)}" style="color:${NAVY}">${esc(o.email)}</a>${o.phone ? ` &middot; <a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}" style="color:${NAVY}">${esc(o.phone)}</a>` : ''}</p>
+${h2(o.ship_to ? 'Kunde (Rechnung)' : 'Kunde und Lieferadresse')}
+<p style="margin:0 0 18px;font-size:14px;line-height:21px;color:${INK}">${linesHtml(billingLines(o))}<br><a href="mailto:${esc(o.email)}" style="color:${NAVY}">${esc(o.email)}</a>${o.phone ? ` &middot; <a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}" style="color:${NAVY}">${esc(o.phone)}</a>` : ''}</p>
+${o.ship_to ? `${h2('Geschenk: Lieferung an')}${addrP(linesHtml(deliveryLines(o)))}` : ''}
 ${o.note ? `${h2('Bemerkung des Kunden')}${quote(nl2br(o.note))}` : ''}`, { label: 'Neue Bestellung', preheader: `${o.number} · ${chf(o.total)} · ${o.first_name} ${o.last_name}` });
 }
 
