@@ -3,7 +3,9 @@
 //
 //   1. https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_4326.csv.zip
 //      herunterladen und entpacken
-//   2. node scripts/plz-update.mjs pfad/zu/AMTOVZ_CSV_WGS84.csv
+//   2. Postfach-, Firmen- und Sonder-PLZ der Post (z. B. 3002 Bern, 8021 Zürich) fehlen dort. Sie kommen aus
+//      GeoNames (Quelle Post): https://download.geonames.org/export/zip/CH.zip herunterladen und entpacken
+//   3. node scripts/plz-update.mjs pfad/zu/AMTOVZ_CSV_WGS84.csv pfad/zu/CH.txt
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const file = process.argv[2];
@@ -22,6 +24,26 @@ for (const l of lines) {
   if (!/^\d{4}$/.test(zip) || !name) continue;
   const list = (places[zip] ??= []);
   if (!list.includes(name)) list.push(name);
+}
+// Sonder-PLZ ergänzen. Namen wie «Bern PostFinance», «Genève 71 CS CP» oder «Aarau 1» auf den Ort kürzen.
+const gnFile = process.argv[3];
+if (gnFile) {
+  const known = new Set(Object.values(places).flat());
+  const ortOf = (raw) => {
+    const words = raw.replace(/\s+\d+(\s.*)?$/, '').split(/\s+/);
+    for (let n = words.length; n > 0; n--) { const c = words.slice(0, n).join(' '); if (known.has(c)) return c; }
+    return words[0];
+  };
+  const extra = {};
+  for (const l of readFileSync(gnFile, 'utf8').split(/\r?\n/)) {
+    const f = l.split('\t');
+    if (f[0] !== 'CH' || !/^\d{4}$/.test(f[1]) || !f[4] || places[f[1]]) continue;
+    const list = (extra[f[1]] ??= []);
+    const name = ortOf(f[2].trim());
+    if (name && !list.includes(name)) list.push(name);
+  }
+  Object.assign(places, extra);
+  console.log(`${Object.keys(extra).length} Postfach-/Sonder-PLZ ergänzt`);
 }
 const out = {};
 for (const zip of Object.keys(places).sort()) out[zip] = places[zip];
