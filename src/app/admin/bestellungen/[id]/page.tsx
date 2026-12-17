@@ -28,6 +28,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
   const { ok, mail } = await searchParams;
   const logs = await getLogs(o.id);
   const msg = paymentMessage(o);
+  const fail = o.status === 'open' && o.payment_method === 'online' ? o.pay_issue : '';
   const addr = deliveryLines(o).join('\n');
 
   const StatusForm = ({ status, children }: { status: string; children: React.ReactNode }) => (
@@ -43,12 +44,18 @@ export default async function OrderDetail({ params, searchParams }: Props) {
       <header className="pagehead">
         <div>
           <Link className="back" href="/admin/bestellungen">← Alle Bestellungen</Link>
-          <h1>Bestellung {o.number} <span className={`badge badge--${o.status}`}>{statusLabel(o.status)}</span>{o.is_test && <> <span className="badge badge--test">TEST (Testcode)</span></>}</h1>
+          <h1>Bestellung {o.number} {fail ? <span className="badge badge--payfail">{fail === 'failed' ? 'Zahlung fehlgeschlagen' : 'Zahlung abgebrochen'}</span> : <span className={`badge badge--${o.status}`}>{statusLabel(o.status)}</span>}{o.is_test && <> <span className="badge badge--test">TEST (Testcode)</span></>}</h1>
           <p className="muted">Eingegangen am {dateCh(o.created_at, true)} · {o.payment_method === 'online' ? `Online-Zahlung (Payrexx)${o.payrexx_gateway_id ? `, Zahlungslink ${o.payrexx_gateway_id}` : ''}` : <>Vorauskasse · zahlbar bis {dateCh(dueDate(o))}</>}</p>
         </div>
         <a className="btn btn--ghost" href={lp(o.lang, `/bestellung/${o.number}?t=${o.token}`)} target="_blank" rel="noopener">Kundenansicht ↗</a>
       </header>
       <Flash ok={ok} mail={mail} />
+      {fail && (
+        <div className="payfail-alert payfail-alert--static" role="alert">
+          <strong>{fail === 'failed' ? 'Online-Zahlung fehlgeschlagen' : 'Online-Zahlung abgebrochen'}{o.pay_issue_at ? ` · ${dateCh(o.pay_issue_at, true)}` : ''}</strong>
+          <span>Payrexx hat keine Zahlung bestätigt. Die Bestellung ist nicht bezahlt, bitte nicht versenden. Die Kundschaft kann über ihren Bestelllink erneut bezahlen; sobald das klappt, wird die Bestellung automatisch auf «Bezahlt» gesetzt.</span>
+        </div>
+      )}
 
       <ol className="steps">
         <li className="is-done">Bestellt<small>{dateCh(o.created_at)}</small></li>
@@ -56,7 +63,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
           <li className="is-now">Storniert<small>{dateCh(o.cancelled_at)}</small></li>
         ) : (
           <>
-            <li className={o.paid_at ? 'is-done' : 'is-now'}>Bezahlt<small>{o.paid_at ? dateCh(o.paid_at) : 'ausstehend'}</small></li>
+            <li className={o.paid_at ? 'is-done' : fail ? 'is-now is-fail' : 'is-now'}>Bezahlt<small>{o.paid_at ? dateCh(o.paid_at) : fail ? (fail === 'failed' ? 'fehlgeschlagen' : 'abgebrochen') : 'ausstehend'}</small></li>
             <li className={o.shipped_at ? 'is-done' : o.paid_at ? 'is-now' : ''}>Versendet<small>{o.shipped_at ? dateCh(o.shipped_at) : 'offen'}</small></li>
           </>
         )}
@@ -68,7 +75,11 @@ export default async function OrderDetail({ params, searchParams }: Props) {
             <h2>Nächster Schritt</h2>
             {o.status === 'open' && (
               <>
-                <p>Warten auf Zahlung von <strong>{chf(o.total)}</strong> mit der Mitteilung <strong>«{msg}»</strong>. Sobald der Betrag auf dem Konto ist:</p>
+                {o.payment_method === 'online' ? (
+                  <p>{fail ? <>Die Online-Zahlung von <strong>{chf(o.total)}</strong> ist nicht zustande gekommen.</> : <>Warten auf die Online-Zahlung von <strong>{chf(o.total)}</strong> über Payrexx.</>} Bestätigt Payrexx die Zahlung, wird die Bestellung automatisch auf «Bezahlt» gesetzt. Nur falls Sie das Geld anders erhalten haben:</p>
+                ) : (
+                  <p>Warten auf Zahlung von <strong>{chf(o.total)}</strong> mit der Mitteilung <strong>«{msg}»</strong>. Sobald der Betrag auf dem Konto ist:</p>
+                )}
                 <StatusForm status="paid">
                   <label className="inline"><input type="checkbox" name="notify" value="1" defaultChecked /> Kunden per E-Mail über den Zahlungseingang informieren</label>
                   <ConfirmButton className="btn btn--paid btn--lg" confirm="Zahlung als eingegangen markieren?" mail={o.email}>✓ Als bezahlt markieren</ConfirmButton>

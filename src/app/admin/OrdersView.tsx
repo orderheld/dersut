@@ -12,6 +12,7 @@ import { bulkAction, quickPaidAction } from './actions';
 const TABS: [string, string][] = [
   ['todo', 'Zu erledigen'],
   ['open', 'Zahlung ausstehend'],
+  ['payfail', 'Zahlung fehlgeschlagen'],
   ['paid', 'Bezahlt · zu versenden'],
   ['shipped', 'Versendet'],
   ['cancelled', 'Storniert'],
@@ -21,7 +22,7 @@ const TABS: [string, string][] = [
 export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard: boolean; status: string; q: string; ok?: string; mail?: string }) {
   const base = dashboard ? '/admin' : '/admin/bestellungen';
   const [orders, counts] = await Promise.all([listOrders(status, q), orderCounts()]);
-  const tabCount = (k: string) => (k === 'todo' ? counts.open + counts.paid : k in counts && k !== 'shipped' && k !== 'cancelled' ? counts[k as 'open' | 'paid'] : 0);
+  const tabCount = (k: string) => (k === 'todo' ? counts.open + counts.paid : k === 'payfail' ? counts.payfail : k in counts && k !== 'shipped' && k !== 'cancelled' ? counts[k as 'open' | 'paid'] : 0);
   const dayAgo = Date.now() - 24 * 3600 * 1000;
   const here = `${base}?status=${status}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
 
@@ -43,6 +44,13 @@ export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard
         </ol>
       )}
 
+      {counts.payfail > 0 && status !== 'payfail' && (
+        <Link className="payfail-alert" href={`${base}?status=payfail`}>
+          <strong>{counts.payfail === 1 ? '1 Online-Zahlung ist fehlgeschlagen' : `${counts.payfail} Online-Zahlungen sind fehlgeschlagen`}</strong>
+          <span>Die Ware ist nicht bezahlt. Bitte nicht versenden. Anzeigen →</span>
+        </Link>
+      )}
+
       <div className="stats">
         <Link className="stat stat--open" href={`${base}?status=open`}><span>Zahlung ausstehend</span><strong>{counts.open}</strong><small>{chf(counts.openSum)} offen</small></Link>
         <Link className="stat stat--paid" href={`${base}?status=paid`}><span>Bezahlt · zu versenden</span><strong>{counts.paid}</strong><small>bereit für die Post</small></Link>
@@ -52,8 +60,8 @@ export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard
 
       <div className="toolbar">
         <nav className="tabs">
-          {TABS.map(([k, label]) => (
-            <Link key={k} href={`${base}?status=${k}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className={status === k ? 'is-active' : ''}>
+          {TABS.filter(([k]) => k !== 'payfail' || counts.payfail > 0 || status === k).map(([k, label]) => (
+            <Link key={k} href={`${base}?status=${k}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className={`${status === k ? 'is-active' : ''}${k === 'payfail' ? ' tab--fail' : ''}`}>
               {label}{tabCount(k) ? <b>{tabCount(k)}</b> : null}
             </Link>
           ))}
@@ -78,21 +86,23 @@ export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard
                 </tr>
               </thead>
               <tbody>
-                {orders.map((o) => (
-                  <RowLink key={o.id} href={`/admin/bestellungen/${o.id}`} className={`st st--${o.status}`}>
+                {orders.map((o) => {
+                  const fail = o.status === 'open' && o.payment_method === 'online' && o.pay_issue ? o.pay_issue : '';
+                  return (
+                  <RowLink key={o.id} href={`/admin/bestellungen/${o.id}`} className={`st st--${o.status}${fail ? ' st--payfail' : ''}`}>
                     <td className="w-check c-check"><input type="checkbox" name="ids" value={o.id} aria-label="Auswählen" /></td>
                     <td className="c-no">
                       <Link className="ordlink" href={`/admin/bestellungen/${o.id}`}>{o.number}</Link>
                       {o.created_at.getTime() > dayAgo && o.status !== 'cancelled' && <span className="is-new">NEU</span>}
                       {o.is_test && <span className="badge badge--test">TEST</span>}
-                      <span className="pay">{o.payment_method === 'online' ? 'Online bezahlt' : 'Vorauskasse'}</span>
+                      <span className="pay">{o.payment_method === 'online' ? (o.status === 'open' ? 'Online-Zahlung' : o.status === 'cancelled' ? 'Online-Zahlung' : 'Online bezahlt') : 'Vorauskasse'}</span>
                       {o.channel && <span className="pay pay--src" title="Herkunft (letzte Quelle)">via {channelLabel(o.channel)}</span>}
                     </td>
                     <td className="muted c-date">{dateCh(o.created_at, true)}</td>
                     <td className="c-cust"><strong>{o.first_name} {o.last_name}</strong><br /><span className="muted">{o.company ? `${o.company} · ` : ''}{o.zip} {o.city}</span></td>
                     <td className="muted c-items">{o.item_count} Stk.</td>
                     <td className="num c-total"><strong>{chf(o.total)}</strong></td>
-                    <td className="c-status"><span className={`badge badge--${o.status}`}>{statusLabel(o.status)}</span></td>
+                    <td className="c-status">{fail ? <span className="badge badge--payfail">{fail === 'failed' ? 'Zahlung fehlgeschlagen' : 'Zahlung abgebrochen'}</span> : <span className={`badge badge--${o.status}`}>{statusLabel(o.status)}</span>}</td>
                     <td className="num c-act">
                       {o.status === 'open' && (
                         <ConfirmButton
@@ -108,7 +118,8 @@ export async function OrdersView({ dashboard, status, q, ok, mail }: { dashboard
                       {o.status === 'paid' && <Link className="btn btn--sm btn--ship" href={`/admin/bestellungen/${o.id}#versand`}>Versenden →</Link>}
                     </td>
                   </RowLink>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

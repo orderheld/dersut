@@ -103,6 +103,9 @@ export const SCHEMA = [
   // Zahlungsart: 'prepay' (Vorauskasse) oder 'online' (Payrexx)
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'prepay'`,
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS payrexx_gateway_id BIGINT`,
+  // Online-Zahlung gescheitert: '' (kein Problem), 'failed' (abgelehnt/Fehler) oder 'cancelled' (abgebrochen)
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS pay_issue TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS pay_issue_at TIMESTAMPTZ`,
   // Spamschutz Kontaktformular: Absender-IP (für Rate-Limit) und Spam-Markierung mit Grund
   `ALTER TABLE messages ADD COLUMN IF NOT EXISTS ip TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE messages ADD COLUMN IF NOT EXISTS spam TEXT NOT NULL DEFAULT ''`,
