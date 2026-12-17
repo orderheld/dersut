@@ -6,6 +6,7 @@
 //   2. Postfach-, Firmen- und Sonder-PLZ der Post (z. B. 3002 Bern, 8021 Zürich) fehlen dort. Sie kommen aus
 //      GeoNames (Quelle Post): https://download.geonames.org/export/zip/CH.zip herunterladen und entpacken
 //   3. node scripts/plz-update.mjs pfad/zu/AMTOVZ_CSV_WGS84.csv pfad/zu/CH.txt
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const file = process.argv[2];
@@ -47,5 +48,9 @@ if (gnFile) {
 }
 const out = {};
 for (const zip of Object.keys(places).sort()) out[zip] = places[zip];
-writeFileSync(new URL('../src/data/plz.json', import.meta.url), JSON.stringify(out));
+const json = JSON.stringify(out);
+writeFileSync(new URL('../src/data/plz.json', import.meta.url), json);
+// Version für die URL /plz.json?v=…: Browser laden nach jeder Aktualisierung sicher die neue Liste
+const version = createHash('sha1').update(json).digest('hex').slice(0, 10);
+writeFileSync(new URL('../src/data/plz-version.ts', import.meta.url), `export const PLZ_VERSION = '${version}';\n`);
 console.log(`${Object.keys(out).length} PLZ geschrieben`);

@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { PLACE } from '@/content/place';
+import { PLZ_VERSION } from '@/data/plz-version';
 import type { Locale } from '@/lib/i18n';
 import { Field } from './Field';
 
 /** PLZ -> Ortschaften (Verzeichnis der Schweizerischen Post, nur Schweiz), wird erst beim Tippen der PLZ geladen */
 let plzData: Promise<Record<string, string[]>> | null = null;
-const loadPlz = () => (plzData ??= fetch('/plz.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) as Promise<Record<string, string[]>>);
+const loadPlz = () => (plzData ??= fetch(`/plz.json?v=${PLZ_VERSION}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) as Promise<Record<string, string[]>>);
 
 /**
  * PLZ, Ort und Land in der Kasse. Nach der PLZ wird der Ort aus dem Post-Verzeichnis gewählt,
