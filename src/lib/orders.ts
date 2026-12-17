@@ -52,6 +52,9 @@ export type Order = {
   lang: Locale;
   payment_method: PaymentMethod;
   payrexx_gateway_id: number | null;
+  /** Letzte Online-Zahlung gescheitert ('failed') oder abgebrochen ('cancelled'), sonst ''. */
+  pay_issue: PayIssue;
+  pay_issue_at: Date | null;
   discount: number;
   is_test: boolean;
   attribution: OrderAttribution;
@@ -61,6 +64,7 @@ export type Order = {
 };
 
 export type PaymentMethod = 'prepay' | 'online';
+export type PayIssue = '' | 'failed' | 'cancelled';
 
 export type CheckoutInput = {
   salutation: string;
@@ -106,6 +110,8 @@ function normalize(o: any): Order {
     lang: o.lang || 'de',
     payment_method: o.payment_method === 'online' ? 'online' : 'prepay',
     payrexx_gateway_id: o.payrexx_gateway_id ? Number(o.payrexx_gateway_id) : null,
+    pay_issue: o.pay_issue === 'failed' || o.pay_issue === 'cancelled' ? o.pay_issue : '',
+    pay_issue_at: o.pay_issue_at ? new Date(o.pay_issue_at) : null,
     discount: Number(o.discount ?? 0),
     is_test: Boolean(o.is_test),
     attribution: (typeof o.attribution === 'string' ? JSON.parse(o.attribution) : o.attribution) ?? {},
@@ -198,7 +204,21 @@ export async function setPaymentMethod(id: number, method: PaymentMethod, gatewa
 
 /** Setzt eine offene Bestellung auf bezahlt. true nur beim ersten Mal, damit Mails nicht doppelt rausgehen. */
 export async function markPaidOnce(id: number, message: string): Promise<boolean> {
-  const rows = await query(`UPDATE orders SET status = 'paid', paid_at = COALESCE(paid_at, now()) WHERE id = $1 AND status = 'open' RETURNING id`, [id]);
+  const rows = await query(`UPDATE orders SET status = 'paid', paid_at = COALESCE(paid_at, now()), pay_issue = '' WHERE id = $1 AND status = 'open' RETURNING id`, [id]);
+  if (!rows.length) return false;
+  await addLog(id, message);
+  return true;
+}
+
+/**
+ * Markiert eine offene Online-Bestellung als «Zahlung fehlgeschlagen/abgebrochen».
+ * true nur, wenn sich der Zustand geändert hat (damit Protokoll und Push nicht doppelt kommen).
+ */
+export async function setPayIssue(id: number, issue: Exclude<PayIssue, ''>, message: string): Promise<boolean> {
+  const rows = await query(
+    `UPDATE orders SET pay_issue = $1::text, pay_issue_at = now() WHERE id = $2 AND status = 'open' AND pay_issue IS DISTINCT FROM $1::text RETURNING id`,
+    [issue, id],
+  );
   if (!rows.length) return false;
   await addLog(id, message);
   return true;
@@ -219,6 +239,7 @@ export async function listOrders(status: string, search: string) {
   const where: string[] = [];
   const params: unknown[] = [];
   if (status === 'todo') where.push(`status IN ('open','paid')`);
+  else if (status === 'payfail') where.push(`status = 'open' AND pay_issue <> ''`);
   else if ((ORDER_STATUSES as readonly string[]).includes(status)) {
     params.push(status);
     where.push(`status = $${params.length}`);
@@ -240,7 +261,7 @@ export async function orderCounts() {
   const rows = await query<{ status: string; n: number; t: string | number }>(
     'SELECT status, COUNT(*)::int AS n, COALESCE(SUM(total),0)::bigint AS t FROM orders GROUP BY status',
   );
-  const c = { open: 0, paid: 0, shipped: 0, cancelled: 0, openSum: 0, revenue: 0, messages: 0 };
+  const c = { open: 0, paid: 0, shipped: 0, cancelled: 0, openSum: 0, revenue: 0, messages: 0, payfail: 0 };
   for (const r of rows) {
     c[r.status as OrderStatus] = r.n;
     if (r.status === 'open') c.openSum = Number(r.t);
@@ -248,6 +269,8 @@ export async function orderCounts() {
   }
   const m = await one<{ n: number }>(`SELECT COUNT(*)::int AS n FROM messages WHERE NOT done AND spam = '' AND deleted_at IS NULL AND read_at IS NULL`);
   c.messages = m?.n ?? 0;
+  const f = await one<{ n: number }>(`SELECT COUNT(*)::int AS n FROM orders WHERE status = 'open' AND pay_issue <> ''`);
+  c.payfail = f?.n ?? 0;
   return c;
 }
 
@@ -255,7 +278,7 @@ export async function orderCounts() {
 export async function setOrderStatus(id: number, status: OrderStatus, tracking = ''): Promise<{ before: Order; after: Order }> {
   const before = await getOrder(id);
   if (!before) throw new Error('Bestellung nicht gefunden');
-  const sets = ['status = $1'];
+  const sets = ['status = $1', "pay_issue = ''"];
   const params: unknown[] = [status];
   if (status === 'paid') sets.push('paid_at = COALESCE(paid_at, now())');
   if (status === 'shipped') {

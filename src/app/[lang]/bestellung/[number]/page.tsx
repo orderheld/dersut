@@ -5,7 +5,7 @@ import { CopyButton } from '@/components/CopyButton';
 import { Icon } from '@/components/Icon';
 import { payNowAction } from '@/app/[lang]/actions';
 import { config, onlinePayment } from '@/lib/config';
-import { syncOnlinePayment } from '@/lib/payment';
+import { recordPayIssue, syncOnlinePayment } from '@/lib/payment';
 import { chf, dateCh, ibanFormat, statusLabel, trackingUrl } from '@/lib/format';
 import { getOrderByNumberToken } from '@/lib/orders';
 import { dueDate, paymentMessage } from '@/lib/orders-shared';
@@ -36,6 +36,10 @@ export default async function Bestellung({ params, searchParams }: Props) {
   if (!found) notFound();
   // Zurück von Payrexx (oder später erneut geöffnet): Zahlungsstatus direkt bei Payrexx abfragen
   const o = await syncOnlinePayment(found);
+  // Kundschaft kommt von der Payrexx-Seite mit «fehlgeschlagen» oder «abgebrochen» zurück: im Admin rot markieren
+  if ((zahlung === 'fehler' || zahlung === 'abbruch') && o.status === 'open' && o.payment_method === 'online') {
+    await recordPayIssue(o, zahlung === 'fehler' ? 'failed' : 'cancelled', 'Rückkehr von der Payrexx-Zahlungsseite');
+  }
 
   const open = o.status === 'open';
   const online = o.payment_method === 'online';
