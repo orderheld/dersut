@@ -5,7 +5,7 @@ import { brand } from '@/lib/brand';
 import { config } from '@/lib/config';
 import { chf, dateCh, ibanFormat } from '@/lib/format';
 import { getOrder, type Order } from '@/lib/orders';
-import { dueDate, paymentMessage } from '@/lib/orders-shared';
+import { billingLines, deliveryLines, dueDate, paymentMessage } from '@/lib/orders-shared';
 import { swissQrSvg } from '@/lib/swissqr';
 import { PrintBar } from './PrintBar';
 
@@ -23,14 +23,13 @@ const host = () => config.siteUrl.replace(/^https?:\/\//, '').replace(/^www\./, 
 /** Swiss Standard: «CHE-123.456.789 MWST» */
 const vatLine = () => c.vatNo || (c.uid ? `UID ${c.uid}` : '');
 
-function recipientLines(o: Order): string[] {
-  return [o.company, `${o.salutation} ${o.first_name} ${o.last_name}`.replace(/\s+/g, ' ').trim(), o.street, `${o.zip} ${o.city}`].filter(Boolean);
-}
+/** Rechnung und QR-Zahlteil an den Käufer, Lieferschein und Etikett an die Lieferadresse (Geschenk) */
+const recipientLines = (o: Order) => billingLines(o, true);
 
 const Lines = ({ lines }: { lines: string[] }) => <>{lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l}</Fragment>)}</>;
 
 /** Briefkopf: Logo links, Absender klein über dem Adressfenster (rechts, passend für C5-Fenstercouverts). */
-function Letterhead({ o, title, meta }: { o: Order; title: string; meta: [string, string][] }) {
+function Letterhead({ o, title, meta, to }: { o: Order; title: string; meta: [string, string][]; to?: string[] }) {
   return (
     <>
       <header className="doc__head">
@@ -45,7 +44,7 @@ function Letterhead({ o, title, meta }: { o: Order; title: string; meta: [string
       </header>
       <div className="doc__window">
         <div className="doc__sender">{senderLines().join(' · ')}</div>
-        <div className="doc__recipient"><Lines lines={recipientLines(o)} /></div>
+        <div className="doc__recipient"><Lines lines={to ?? recipientLines(o)} /></div>
       </div>
       <h1 className="doc__title">{title}</h1>
       <dl className="doc__meta">
@@ -170,11 +169,12 @@ function DeliveryNote({ o }: { o: Order }) {
       <Letterhead
         o={o}
         title={`Lieferschein ${o.number}`}
+        to={deliveryLines(o, true)}
         meta={[
           ['Bestelldatum', dateCh(o.created_at)],
           ['Lieferdatum', dateCh(o.shipped_at ?? new Date())],
           ['Bestellnummer', o.number],
-          ...(o.phone ? [['Telefon', o.phone] as [string, string]] : []),
+          ...(o.phone && !o.ship_to ? [['Telefon', o.phone] as [string, string]] : []),
         ]}
       />
       <table className="doc__table">
@@ -186,9 +186,16 @@ function DeliveryNote({ o }: { o: Order }) {
           <tr className="total"><td></td><td colSpan={2}>Total Artikel</td><td className="num">{count}</td><td></td></tr>
         </tbody>
       </table>
-      {o.note && <div className="doc__note"><strong>Ihre Bemerkung</strong><br /><span style={{ whiteSpace: 'pre-line' }}>{o.note}</span></div>}
-      <p className="doc__text">Bitte prüfen Sie die Lieferung bei Erhalt. Fragen beantworten wir gerne unter {config.email.info}.</p>
-      <p className="doc__text">Herzlichen Dank für Ihre Bestellung und viel Genuss mit Dersut Caffè.</p>
+      {o.note && <div className="doc__note"><strong>{o.ship_to ? 'Bemerkung' : 'Ihre Bemerkung'}</strong><br /><span style={{ whiteSpace: 'pre-line' }}>{o.note}</span></div>}
+      {o.ship_to ? (
+        // Geschenk an eine andere Adresse: keine Preise, Gruss vom Schenkenden
+        <p className="doc__text">Ein Geschenk von <strong>{`${o.first_name} ${o.last_name}`.trim()}</strong>. Viel Genuss mit Dersut Caffè!</p>
+      ) : (
+        <>
+          <p className="doc__text">Bitte prüfen Sie die Lieferung bei Erhalt. Fragen beantworten wir gerne unter {config.email.info}.</p>
+          <p className="doc__text">Herzlichen Dank für Ihre Bestellung und viel Genuss mit Dersut Caffè.</p>
+        </>
+      )}
       <Footer />
     </section>
   );
@@ -207,10 +214,10 @@ function Label({ o }: { o: Order }) {
         <span>Barcode-Kleber der Post hier aufkleben</span>
       </div>
       {/* Schrift so wählen, dass auch lange Firmennamen auf eine Zeile passen */}
-      <div className="label__to" style={{ fontSize: `${Math.min(14, Math.max(9, 400 / Math.max(...recipientLines(o).map((l) => l.length))))}pt` }}>
+      <div className="label__to" style={{ fontSize: `${Math.min(14, Math.max(9, 400 / Math.max(...deliveryLines(o, true).map((l) => l.length))))}pt` }}>
         <span>Empfänger</span>
-        <div><Lines lines={recipientLines(o)} /></div>
-        {o.phone && <small>Tel. {o.phone}</small>}
+        <div><Lines lines={deliveryLines(o, true)} /></div>
+        {o.phone && !o.ship_to && <small>Tel. {o.phone}</small>}
       </div>
       <div className="label__foot">
         <span>Bestellung {o.number}</span>

@@ -12,3 +12,20 @@ export function dueDate(o: OrderLike): Date {
   d.setDate(d.getDate() + config.shop.paymentDays);
   return d;
 }
+
+/** Abweichende Lieferadresse, z. B. wenn Kaffee als Geschenk direkt an jemand anderen geht */
+export type ShipTo = { name: string; company: string; street: string; zip: string; city: string };
+
+type AddrOrder = { company: string; salutation?: string; first_name: string; last_name: string; street: string; zip: string; city: string; ship_to: ShipTo | null };
+
+/** Rechnungsadresse als Zeilen (Firma, Name, Strasse, PLZ Ort) */
+export function billingLines(o: AddrOrder, withSalutation = false): string[] {
+  const name = `${withSalutation ? (o.salutation ?? '') + ' ' : ''}${o.first_name} ${o.last_name}`.replace(/\s+/g, ' ').trim();
+  return [o.company, name, o.street, `${o.zip} ${o.city}`].filter(Boolean);
+}
+
+/** Adresse, an die das Paket geht: abweichende Lieferadresse oder sonst die Rechnungsadresse */
+export function deliveryLines(o: AddrOrder, withSalutation = false): string[] {
+  const s = o.ship_to;
+  return s ? [s.company, s.name, s.street, `${s.zip} ${s.city}`].filter(Boolean) : billingLines(o, withSalutation);
+}

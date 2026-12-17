@@ -578,3 +578,4 @@ details.card[open] > summary::before { content: "− "; }
   .srcbox h2 { padding: 14px 14px 0; }
   .srcbox__hint, .srcbox__empty { padding: 0 14px; }
 }
+.note--gift { background: #fbf3dc; border-left: 3px solid #b08a33; }

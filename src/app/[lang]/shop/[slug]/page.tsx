@@ -19,7 +19,9 @@ import { absImage, absolute, jsonLd, pageMeta, returnPolicyLd } from '@/lib/seo'
 import { ARTICLES, RATGEBER_PAGE } from '@/content/ratgeber';
 import { AWARD_TEXT, HOUSE_SLUGS, HOUSE_TEXT, awardsOf, latestMedal } from '@/content/awards';
 import { HouseSeal, Medal } from '@/components/Medal';
-import { GIFT_TEXT, seasonFor } from '@/content/season';
+import { GIFT_TEXT, cutoffEnd, seasonFor } from '@/content/season';
+import { perCup } from '@/content/cup';
+import { Countdown } from '@/components/Countdown';
 import { shipText } from '@/lib/shipping-text';
 
 const AROMA: Record<string, string> = { de: 'Aromen', fr: 'Arômes', it: 'Aromi', en: 'Aromas' };
@@ -70,6 +72,7 @@ export default async function ProductPage({ params }: Props) {
   const nextYear = `${new Date().getFullYear() + 1}-12-31`;
   const awards = awardsOf(p.slug);
   const medal = latestMedal(p.slug);
+  const cup = perCup(p.price, p.weight, lang);
   const at = AWARD_TEXT[lang];
   const season = seasonFor(lang, new Date(), online);
   const gift = season ? shipText(GIFT_TEXT[lang]) : null;
@@ -162,6 +165,7 @@ export default async function ProductPage({ params }: Props) {
               <div className="pd__price">
                 <span className="price">{chf(p.price)}</span>
                 <span>{t.common.inclVatRate(config.shop.vatRate)} · {t.common.plusShipping(chf(config.shop.shipping))}</span>
+                {cup && <span className="pd__cup"><Icon name="cup" /> {cup.long}</span>}
               </div>
               <div className="pd__desc">
                 {p.description.split(/\n+/).map((para, i) => <p key={i}>{para}</p>)}
@@ -187,6 +191,7 @@ export default async function ProductPage({ params }: Props) {
                 <div className="pd__gift">
                   <strong><Icon name="gift" /> {medal ? gift.tip : season.kicker}</strong>
                   <span>{[medal ? gift.perks[0] : gift.perks[1], gift.perks[2], season.deadline].filter(Boolean).join(' · ')}</span>
+                  {season.deadline && <Countdown until={cutoffEnd()} lang={lang} className="countdown--inline" />}
                 </div>
               )}
               <AddToCart productId={p.id} soldOut={soldOut} lang={lang} detailed name={p.name} price={chf(p.price)} />

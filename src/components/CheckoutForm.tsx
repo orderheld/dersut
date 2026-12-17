@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react';
 import { checkoutAction, type CheckoutState } from '@/app/[lang]/actions';
+import { DELIVERY } from '@/content/delivery';
 import { getDict } from '@/i18n';
 import { lp, type Locale } from '@/lib/i18n';
 import { Field } from './Field';
@@ -67,6 +68,20 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
       autoCity.current = list[0];
     }
   };
+  // Abweichende Lieferadresse (Geschenk): Ort ebenfalls aus der PLZ ergänzen
+  const D = DELIVERY[lang];
+  const [shipOther, setShipOther] = useState(!!v('ship_other'));
+  const shipCityRef = useRef<HTMLInputElement>(null);
+  const shipAutoCity = useRef('');
+  const onShipZip = async (zip: string) => {
+    if (!/^\d{4}$/.test(zip)) return;
+    const first = ((await loadPlz())[zip] ?? [])[0];
+    const city = shipCityRef.current;
+    if (city && first && (!city.value.trim() || city.value === shipAutoCity.current)) {
+      city.value = first;
+      shipAutoCity.current = first;
+    }
+  };
   // Nach einem Fehler zum ersten markierten Feld springen (wichtig auf dem Handy)
   useEffect(() => {
     if (!hasErrors) return;
@@ -115,6 +130,33 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
                 <input id="phone" type="tel" name="phone" defaultValue={v('phone')} autoComplete="tel" inputMode="tel" enterKeyHint="next" />
               </Field>
             </div>
+            <label className="check shipother">
+              <input type="checkbox" name="ship_other" value="1" checked={shipOther} onChange={(ev) => setShipOther(ev.target.checked)} />{' '}
+              <span><Icon name="gift" /> {D.toggle}</span>
+            </label>
+            {shipOther && (
+              <div className="shipto">
+                <h3>{D.title}</h3>
+                <p>{D.hint}</p>
+                <div className="fgrid">
+                  <Field name="ship_name" label={D.name} span={3} error={e.ship_name}>
+                    <input id="ship_name" name="ship_name" defaultValue={v('ship_name')} required autoComplete="shipping name" autoCapitalize="words" enterKeyHint="next" />
+                  </Field>
+                  <Field name="ship_company" label={D.company} optional={getDict(lang).common.optional} span={3} error={e.ship_company}>
+                    <input id="ship_company" name="ship_company" defaultValue={v('ship_company')} autoComplete="shipping organization" />
+                  </Field>
+                  <Field name="ship_street" label={t.street} error={e.ship_street}>
+                    <input id="ship_street" name="ship_street" defaultValue={v('ship_street')} required autoComplete="shipping address-line1" autoCapitalize="words" enterKeyHint="next" />
+                  </Field>
+                  <Field name="ship_zip" label={t.zip} span={2} error={e.ship_zip}>
+                    <input id="ship_zip" name="ship_zip" defaultValue={v('ship_zip')} required inputMode="numeric" maxLength={4} autoComplete="shipping postal-code" pattern="[0-9]*" enterKeyHint="next" onFocus={() => void loadPlz()} onChange={(ev) => void onShipZip(ev.target.value.trim())} />
+                  </Field>
+                  <Field name="ship_city" label={t.city} span={4} error={e.ship_city}>
+                    <input id="ship_city" name="ship_city" ref={shipCityRef} defaultValue={v('ship_city')} required autoComplete="shipping address-level2" autoCapitalize="words" enterKeyHint="next" />
+                  </Field>
+                </div>
+              </div>
+            )}
           </div>
           <div className="form-card">
             <h2>{t.payment}</h2>
