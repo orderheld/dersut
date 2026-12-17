@@ -12,6 +12,9 @@ export const SEASON = {
   cutoff: '2026-12-18',
 };
 
+/** Ende des Bestelltags (Mitternacht Zürich, im Dezember MEZ = UTC+1) */
+export const cutoffEnd = () => `${SEASON.cutoff}T23:59:59+01:00`;
+
 type SeasonText = { long: (d: string) => string; short: (d: string) => string; kicker: string };
 
 export const SEASON_TEXT: Record<Locale, SeasonText> = {
@@ -57,7 +60,7 @@ export function seasonFor(lang: Locale, now = new Date(), online = true) {
 }
 
 /** Geschenk-Texte für Startseite, Shop und Produktseiten. Nur echte Vorteile, keine Rabatte oder Streichpreise. */
-type GiftText = { eyebrow: string; title: string; lead: string; perks: [string, string, string]; ribbon: string; deadline: (d: string) => string; all: string; tip: string };
+type GiftText = { eyebrow: string; title: string; lead: string; perks: [string, string, string]; ribbon: string; cta: string; deadline: (d: string) => string; all: string; tip: string };
 
 export const GIFT_TEXT: Record<Locale, GiftText> = {
   de: {
@@ -66,6 +69,7 @@ export const GIFT_TEXT: Record<Locale, GiftText> = {
     lead: 'Preisgekrönter Espresso aus Conegliano: ein Geschenk, das jeden Morgen Freude macht.',
     perks: ['Gold Medal 2025', 'Original aus Italien', 'Gratisversand ab {free}'],
     ribbon: 'Geschenktipp',
+    cta: 'Geschenkideen',
     deadline: (d) => `Bis ${d} bestellen, rechtzeitig unter dem Baum.`,
     all: 'Alle Sorten ansehen',
     tip: 'Geschenktipp zu Weihnachten',
@@ -76,6 +80,7 @@ export const GIFT_TEXT: Record<Locale, GiftText> = {
     lead: 'Un espresso primé de Conegliano : un cadeau qui fait plaisir chaque matin.',
     perks: ['Gold Medal 2025', 'Original d’Italie', 'Livraison offerte dès {free}'],
     ribbon: 'Idée cadeau',
+    cta: 'Idées cadeaux',
     deadline: (d) => `Commandez d’ici le ${d}, livré à temps pour Noël.`,
     all: 'Voir tous les cafés',
     tip: 'Idée cadeau pour Noël',
@@ -86,6 +91,7 @@ export const GIFT_TEXT: Record<Locale, GiftText> = {
     lead: 'Espresso premiato da Conegliano: un regalo che fa piacere ogni mattina.',
     perks: ['Gold Medal 2025', 'Originale dall’Italia', 'Spedizione gratuita da {free}'],
     ribbon: 'Idea regalo',
+    cta: 'Idee regalo',
     deadline: (d) => `Ordinate entro il ${d}, arriva in tempo per Natale.`,
     all: 'Tutte le miscele',
     tip: 'Idea regalo per Natale',
@@ -96,6 +102,7 @@ export const GIFT_TEXT: Record<Locale, GiftText> = {
     lead: 'Award-winning espresso from Conegliano: a gift that brings joy every morning.',
     perks: ['Gold Medal 2025', 'Original from Italy', 'Free shipping from {free}'],
     ribbon: 'Gift tip',
+    cta: 'Gift ideas',
     deadline: (d) => `Order by ${d} to arrive in time for Christmas.`,
     all: 'See all blends',
     tip: 'Christmas gift tip',

@@ -10,7 +10,7 @@ import { chf, dateCh, ibanFormat, statusLabel, trackingUrl } from '@/lib/format'
 import { LOCALE_NAMES, lp } from '@/lib/i18n';
 import { getLogs, getOrder } from '@/lib/orders';
 import { channelLabel, classify, durationLabel, regionLabel, touchDetail, type Touch } from '@/lib/attribution-shared';
-import { dueDate, paymentMessage } from '@/lib/orders-shared';
+import { deliveryLines, dueDate, paymentMessage } from '@/lib/orders-shared';
 import { deleteOrderAction, noteAction, orderStatusAction, resendMailAction, trackingAction } from '../../actions';
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; mail?: string }> };
@@ -29,7 +29,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
   const logs = await getLogs(o.id);
   const msg = paymentMessage(o);
   const fail = o.status === 'open' && o.payment_method === 'online' ? o.pay_issue : '';
-  const addr = [o.company, `${o.first_name} ${o.last_name}`.trim(), o.street, `${o.zip} ${o.city}`].filter(Boolean).join('\n');
+  const addr = deliveryLines(o).join('\n');
 
   const StatusForm = ({ status, children }: { status: string; children: React.ReactNode }) => (
     <form action={orderStatusAction}>
@@ -166,7 +166,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
 
         <div>
           <section className="card">
-            <h2>Kunde &amp; Lieferadresse</h2>
+            <h2>{o.ship_to ? 'Kunde (Rechnung)' : 'Kunde & Lieferadresse'}</h2>
             <p className="address">
               {o.company && <><strong>{o.company}</strong><br /></>}
               {`${o.salutation} ${o.first_name} ${o.last_name}`.trim()}<br />
@@ -176,7 +176,13 @@ export default async function OrderDetail({ params, searchParams }: Props) {
               <a href={`mailto:${o.email}?subject=${encodeURIComponent('Ihre Bestellung ' + o.number)}`}>{o.email}</a>
               {o.phone && <><br /><a href={`tel:${o.phone}`}>{o.phone}</a></>}
             </p>
-            <CopyButton text={addr} className="btn btn--ghost btn--sm" label="Adresse kopieren" />
+            {o.ship_to && (
+              <div className="note note--gift">
+                <strong>Lieferung an andere Adresse (Geschenk)</strong><br />
+                {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}Schweiz
+              </div>
+            )}
+            <CopyButton text={addr} className="btn btn--ghost btn--sm" label={o.ship_to ? 'Lieferadresse kopieren' : 'Adresse kopieren'} />
             {o.note && <div className="note"><strong>Bemerkung des Kunden</strong><br /><span style={{ whiteSpace: 'pre-line' }}>{o.note}</span></div>}
           </section>
 

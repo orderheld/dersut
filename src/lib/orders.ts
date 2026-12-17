@@ -6,8 +6,10 @@ import type { Cart } from './cart';
 import { getProduct } from './products';
 import { statusLabel } from './format';
 import { getDict } from '@/i18n';
+import { DELIVERY } from '@/content/delivery';
 import type { Locale } from './i18n';
 import type { OrderAttribution } from './attribution-shared';
+import type { ShipTo } from './orders-shared';
 
 export const ORDER_STATUSES = ['open', 'paid', 'shipped', 'cancelled'] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -60,6 +62,8 @@ export type Order = {
   attribution: OrderAttribution;
   channel: string;
   channel_first: string;
+  /** Abweichende Lieferadresse (Geschenk), null = an die Rechnungsadresse */
+  ship_to: ShipTo | null;
   items: OrderItem[];
 };
 
@@ -78,6 +82,13 @@ export type CheckoutInput = {
   phone: string;
   note: string;
   agb: string;
+  /** '1' = an eine andere Adresse liefern */
+  ship_other?: string;
+  ship_name?: string;
+  ship_company?: string;
+  ship_street?: string;
+  ship_zip?: string;
+  ship_city?: string;
 };
 
 export function validateCheckout(input: CheckoutInput, lang: Locale = 'de'): Record<string, string> {
@@ -93,8 +104,15 @@ export function validateCheckout(input: CheckoutInput, lang: Locale = 'de'): Rec
   if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) errors.email = v.email;
   if (!errors.zip && !/^[1-9]\d{3}$/.test(input.zip)) errors.zip = v.zip;
   if (!input.agb) errors.agb = v.agb;
+  if (input.ship_other) {
+    const shipReq: Record<string, string> = { ship_name: DELIVERY[lang].name, ship_street: t.checkout.street, ship_zip: t.checkout.zip, ship_city: t.checkout.city };
+    for (const [k, label] of Object.entries(shipReq)) {
+      if (!String(input[k as keyof CheckoutInput] ?? '').trim()) errors[k] = v.missing(label);
+    }
+    if (!errors.ship_zip && !/^[1-9]\d{3}$/.test(String(input.ship_zip).trim())) errors.ship_zip = v.zip;
+  }
   for (const [k, val] of Object.entries(input)) {
-    if (val.length > (k === 'note' ? 1000 : 120)) errors[k] = v.tooLong;
+    if (String(val ?? '').length > (k === 'note' ? 1000 : 120)) errors[k] = v.tooLong;
   }
   return errors;
 }
@@ -117,7 +135,24 @@ function normalize(o: any): Order {
     attribution: (typeof o.attribution === 'string' ? JSON.parse(o.attribution) : o.attribution) ?? {},
     channel: o.channel ?? '',
     channel_first: o.channel_first ?? '',
+    ship_to: parseShipTo(o.ship_to),
     items: o.items ?? [],
+  };
+}
+
+function parseShipTo(raw: unknown): ShipTo | null {
+  const v = (typeof raw === 'string' ? JSON.parse(raw || '{}') : raw) as Partial<ShipTo> | null;
+  return v && v.name && v.street ? { name: v.name, company: v.company ?? '', street: v.street, zip: v.zip ?? '', city: v.city ?? '' } : null;
+}
+
+function shipToFrom(input: CheckoutInput): ShipTo | Record<string, never> {
+  if (!input.ship_other) return {};
+  return {
+    name: (input.ship_name ?? '').trim(),
+    company: (input.ship_company ?? '').trim(),
+    street: (input.ship_street ?? '').trim(),
+    zip: (input.ship_zip ?? '').trim(),
+    city: (input.ship_city ?? '').trim(),
   };
 }
 
@@ -143,13 +178,13 @@ export async function createOrder(
   const queries: Query[] = [
     {
       text: `INSERT INTO orders (number, token, salutation, first_name, last_name, company, street, zip, city, email, phone, note,
-               subtotal, shipping, total, vat_rate, vat_amount, lang, payment_method, discount, is_test, attribution, channel, channel_first)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24)`,
+               subtotal, shipping, total, vat_rate, vat_amount, lang, payment_method, discount, is_test, attribution, channel, channel_first, ship_to)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
       params: [
         number, token, input.salutation, input.first_name.trim(), input.last_name.trim(), input.company.trim(),
         input.street.trim(), input.zip.trim(), input.city.trim(), input.email.trim().toLowerCase(), input.phone.trim(), input.note.trim(),
         cart.subtotal, cart.shipping, cart.total, cart.vatRate, cart.vat, lang, method, cart.discount ?? 0, !!cart.isTest,
-        JSON.stringify(src.attribution), src.channel, src.channelFirst,
+        JSON.stringify(src.attribution), src.channel, src.channelFirst, JSON.stringify(shipToFrom(input)),
       ],
     },
   ];

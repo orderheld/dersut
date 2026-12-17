@@ -15,7 +15,7 @@ export async function GET() {
     FROM orders o ORDER BY o.id DESC`);
   const head = ['Bestellnummer', 'Datum', 'Status', 'Anrede', 'Vorname', 'Nachname', 'Firma', 'Strasse', 'PLZ', 'Ort', 'E-Mail', 'Telefon',
     'Artikel', 'Zwischensumme', 'Versand', 'Total', 'MWST', 'Bezahlt am', 'Versendet am', 'Sendungsnummer', 'Bemerkung',
-    'Quelle (letzte)', 'Quelle (erste)', 'utm_source', 'utm_medium', 'utm_campaign', 'Verweis', 'Einstiegsseite', 'Klick-ID', 'Besuche bis Bestellung', 'Erster Besuch', 'Gerät', 'Region'];
+    'Quelle (letzte)', 'Quelle (erste)', 'utm_source', 'utm_medium', 'utm_campaign', 'Verweis', 'Einstiegsseite', 'Klick-ID', 'Besuche bis Bestellung', 'Erster Besuch', 'Gerät', 'Region', 'Lieferadresse (Geschenk)'];
   const cell = (v: unknown) => {
     let s = String(v ?? '');
     if (/^[=+\-@]/.test(s)) s = "'" + s; // Formel-Injection in Excel verhindern
@@ -29,7 +29,8 @@ export async function GET() {
       o.email, o.phone, o.artikel, money(o.subtotal), money(o.shipping), money(o.total), money(o.vat_amount), fmtDate(o.paid_at),
       fmtDate(o.shipped_at), o.tracking, o.note,
       channelLabel(o.channel), channelLabel(o.channel_first), l.src, l.med, l.cmp, l.ref, l.land, l.click, a.visits, a.first ? fmtDate(new Date(a.first.t)) : '',
-      [a.device, a.os, a.browser].filter(Boolean).join(' / '), regionLabel(a.country, a.region, a.city)].map(cell).join(';');
+      [a.device, a.os, a.browser].filter(Boolean).join(' / '), regionLabel(a.country, a.region, a.city),
+      (() => { const t = (typeof o.ship_to === 'string' ? JSON.parse(o.ship_to || '{}') : o.ship_to) ?? {}; return t.name ? [t.company, t.name, t.street, `${t.zip} ${t.city}`].filter(Boolean).join(', ') : ''; })()].map(cell).join(';');
   });
   const csv = '﻿' + [head.join(';'), ...lines].join('\r\n');
   const date = new Date().toISOString().slice(0, 10);

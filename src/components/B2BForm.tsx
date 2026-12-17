@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { b2bAction, type B2BState } from '@/app/[lang]/actions';
 import { B2B_FORM, type B2BKind } from '@/content/b2b';
 import { getDict } from '@/i18n';
@@ -17,6 +17,12 @@ export function B2BForm({ kind, lang }: { kind: B2BKind; lang: Locale }) {
   const v = (k: string) => state.values[k] ?? '';
   const e = state.errors;
   const defaultType = kind === 'office' ? 'Büro / Firma' : 'Restaurant';
+  // Branche aus dem Link vorwählen (z. B. /firmen?typ=Detailhandel#anfrage von der Startseite)
+  useEffect(() => {
+    const typ = new URLSearchParams(window.location.search).get('typ');
+    const sel = document.getElementById('type') as HTMLSelectElement | null;
+    if (typ && sel && f.types.some(([value]) => value === typ)) sel.value = typ;
+  }, [f.types]);
 
   if (state.sent) return <div ref={scrollIntoView} className="alert alert--ok" role="status" dangerouslySetInnerHTML={{ __html: f.sent }} />;
 

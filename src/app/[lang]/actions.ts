@@ -74,6 +74,12 @@ export async function checkoutAction(_prev: CheckoutState, fd: FormData): Promis
     phone: str(fd, 'phone'),
     note: str(fd, 'note'),
     agb: str(fd, 'agb'),
+    ship_other: str(fd, 'ship_other') ? '1' : '',
+    ship_name: str(fd, 'ship_name'),
+    ship_company: str(fd, 'ship_company'),
+    ship_street: str(fd, 'ship_street'),
+    ship_zip: str(fd, 'ship_zip'),
+    ship_city: str(fd, 'ship_city'),
   };
   const errors = validateCheckout(input, lang);
   if (Object.keys(errors).length) return { errors, values: input };

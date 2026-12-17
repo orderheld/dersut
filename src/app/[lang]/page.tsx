@@ -9,11 +9,12 @@ import { Icon } from '@/components/Icon';
 import { Img } from '@/components/Img';
 import { ProductCard } from '@/components/ProductCard';
 import { RegionLinks } from '@/components/RegionLinks';
-import { getDict } from '@/i18n';
 import { brand, cutoutImage, productImage, type BrandKey } from '@/lib/brand';
 import { Medal } from '@/components/Medal';
 import { AWARD_TEXT, latestMedal } from '@/content/awards';
-import { seasonFor } from '@/content/season';
+import { GIFT_TEXT, seasonFor } from '@/content/season';
+import { Snowfall } from '@/components/Snowfall';
+import { segments } from '@/content/segments';
 import { GiftBand } from '@/components/GiftBand';
 
 /** Siegel im Startseiten-Header: zwei Goldmedaillen 2025 */
@@ -393,6 +394,7 @@ export default async function Home({ params }: Props) {
   const winners = products.filter((p) => latestMedal(p.slug));
   const at = AWARD_TEXT[lang];
   const season = seasonFor(lang, new Date(), online);
+  const seg = segments(lang);
   const siteLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -405,6 +407,7 @@ export default async function Home({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([siteLd, faqLd(faq.items)])} />
       <section className={`hero${season ? ' hero--season' : ''}`}>
         <div className="hero__media"><Img src={brand('hero_1')} alt={t.heroAlt} className="hero__img" eager /></div>
+        {season && <Snowfall />}
         <div className="wrap hero__inner">
           {winners.length > 0 && (
             <a className="hero-award" href="#gold-2025">
@@ -426,7 +429,11 @@ export default async function Home({ params }: Props) {
           <p className="hero__lead">{t.heroLead}</p>
           <div className="hero__cta">
             <Link className="btn btn--gold btn--lg" href={lp(lang, '/shop')}>{t.heroShop} <Icon name="arrow" /></Link>
-            <Link className="btn btn--outline-light btn--lg hero__story" href={lp(lang, '/geschichte')}>{t.heroStory}</Link>
+            {season && winners.length > 0 ? (
+              <a className="btn btn--outline-light btn--lg hero__gift" href="#gold-2025"><Icon name="gift" /> {GIFT_TEXT[lang].cta}</a>
+            ) : (
+              <Link className="btn btn--outline-light btn--lg hero__story" href={lp(lang, '/geschichte')}>{t.heroStory}</Link>
+            )}
           </div>
           <ul className="hero__proof">
             <li><Icon name="award" /> {t.proof[0]}</li>
@@ -578,16 +585,22 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      <section className="section section--tight">
-        <div className="wrap cta-box">
-          <div>
-            <p className="eyebrow">{t.ctaEyebrow}</p>
-            <h2 className="h3">{t.ctaTitle}</h2>
-            <p>{t.ctaText}</p>
-          </div>
-          <div className="cta-box__actions">
-            <Link className="btn btn--primary btn--lg" href={lp(lang, '/gastronomie')}>{getDict(lang).nav.gastro} <Icon name="arrow" /></Link>
-            <Link className="btn btn--outline btn--lg" href={lp(lang, '/firmen')}>{getDict(lang).nav.office} <Icon name="arrow" /></Link>
+      <section className="section section--tight segments" aria-labelledby="segments-title">
+        <div className="wrap">
+          <header className="section__head">
+            <p className="eyebrow">{seg.eyebrow}</p>
+            <h2 className="h2" id="segments-title">{seg.title}</h2>
+            <p className="lead">{seg.lead}</p>
+          </header>
+          <div className="segments__grid">
+            {seg.items.map((it) => (
+              <Link key={it.typ} className="segment" href={`${lp(lang, it.path)}?typ=${encodeURIComponent(it.typ)}#anfrage`}>
+                <span className="segment__icon"><Icon name={it.icon} /></span>
+                <strong>{it.title}</strong>
+                <span>{it.text}</span>
+                <em>{seg.cta} <Icon name="arrow" /></em>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
