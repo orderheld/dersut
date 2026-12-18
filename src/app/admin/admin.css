@@ -454,7 +454,7 @@ details.card[open] > summary::before { content: "− "; }
   .table--cards tr.st { box-shadow: inset 4px 0 0 var(--st, transparent); }
   .table--cards tr.st td:first-child { box-shadow: none; }
 
-  .table--orders tr { grid-template-columns: 26px 1fr auto; grid-template-areas: "chk no status" ". cust total" ". date act"; }
+  .table--orders tr { grid-template-columns: 26px minmax(0, 1fr) auto; grid-template-areas: "chk no status" ". cust total" ". date act"; }
   .table--orders .c-check { grid-area: chk; }
   .table--orders .c-no { grid-area: no; }
   .table--orders .c-status { grid-area: status; justify-self: end; }
@@ -465,10 +465,10 @@ details.card[open] > summary::before { content: "− "; }
   .table--orders .c-act { grid-area: act; justify-self: end; }
   .table--orders .c-act:empty { display: none; }
 
-  .table--products tr { grid-template-columns: 56px 1fr auto; grid-template-areas: "thumb name price" "thumb stock vis"; }
+  .table--products tr { grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "thumb name price" "thumb stock vis"; }
   .table--products .c-thumb { grid-area: thumb; width: auto; }
   .table--products .c-name { grid-area: name; }
-  .table--products .c-price { grid-area: price; text-align: right; }
+  .table--products .c-price { grid-area: price; text-align: right; white-space: nowrap; }
   .table--products .c-stock { grid-area: stock; font-size: 12.5px; }
   .table--products .c-vis { grid-area: vis; justify-self: end; }
   .table--products .c-sort { display: none; }
@@ -528,7 +528,7 @@ details.card[open] > summary::before { content: "− "; }
   .howto { display: none; }
   .stats { margin-bottom: 18px; }
   .table--products .c-thumb img { width: 44px; height: 44px; }
-  .table--products tr { grid-template-columns: 52px 1fr auto; }
+  .table--products tr { grid-template-columns: 52px minmax(0, 1fr) auto; }
 }
 
 /* Auswertung */
