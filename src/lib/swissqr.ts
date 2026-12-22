@@ -20,7 +20,7 @@ export async function swissQrSvg(o: Order): Promise<string | null> {
     'S', clean(config.bank.holder, 70), clean(c.street, 70), '', clean(c.zip, 16), clean(c.city, 35), 'CH',
     '', '', '', '', '', '', '',
     (o.total / 100).toFixed(2), 'CHF',
-    'S', debtor, clean(o.street, 70), '', clean(o.zip, 16), clean(o.city, 35), 'CH',
+    'S', debtor, clean(o.street, 70), '', clean(o.zip, 16), clean(o.city, 35), o.country || 'CH',
     'NON', '',
     clean(paymentMessage(o), 140),
     'EPD',

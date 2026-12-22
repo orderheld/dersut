@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { CartSync } from '@/components/CartSync';
 import { CheckoutForm } from '@/components/CheckoutForm';
 import { checkoutCart } from '@/lib/testcode';
-import { onlinePayment } from '@/lib/config';
+import { config, onlinePayment } from '@/lib/config';
+import { KasseTotals } from '@/components/KasseTotals';
 import { chf } from '@/lib/format';
 import { getDict } from '@/i18n';
 import { asLocale, lp } from '@/lib/i18n';
@@ -33,9 +34,16 @@ export default async function Kasse({ params }: Props) {
       </ul>
       <div className="summary__row"><span>{T.cart.subtotal}</span><span>{chf(cart.subtotal)}</span></div>
       {cart.discount ? <div className={`summary__row ${cart.isTest ? 'summary__row--test' : 'summary__row--save'}`}><span>{cart.isTest ? T.cart.discount : T.cart.qtyDiscount(cart.qtyPct ?? 0)}</span><span>– {chf(cart.discount)}</span></div> : null}
-      <div className="summary__row"><span>{T.cart.shipping}</span><span>{cart.shipping ? chf(cart.shipping) : T.cart.free}</span></div>
-      <div className="summary__row summary__row--total"><span>{T.cart.total}</span><span>{chf(cart.total)}</span></div>
-      <p className="summary__vat">{T.common.inclVatRate(cart.vatRate)} ({chf(cart.vat)})</p>
+      {cart.isTest ? (
+        <>
+          <div className="summary__row"><span>{T.cart.shipping}</span><span>{cart.shipping ? chf(cart.shipping) : T.cart.free}</span></div>
+          <div className="summary__row summary__row--total"><span>{T.cart.total}</span><span>{chf(cart.total)}</span></div>
+          <p className="summary__vat">{T.common.inclVatRate(cart.vatRate)} ({chf(cart.vat)})</p>
+        </>
+      ) : (
+        <KasseTotals base={cart.subtotal - (cart.discount ?? 0)} shipCh={cart.shipping} shipAbroad={config.shop.shippingAbroad} vatRate={cart.vatRate}
+          labels={{ shipping: T.cart.shipping, free: T.cart.free, total: T.cart.total, vat: T.common.inclVatRate(cart.vatRate) }} />
+      )}
     </>
   );
   return (
@@ -43,7 +51,7 @@ export default async function Kasse({ params }: Props) {
       <CartSync count={cart.items.reduce((a, i) => a + i.qty, 0)} />
       <div className="wrap">
         <h1>{T.checkout.title}</h1>
-        <CheckoutForm summary={summary} initial={{}} lang={lang} online={onlinePayment()} />
+        <CheckoutForm summary={summary} initial={{}} lang={lang} online={onlinePayment()} abroadShip={chf(config.shop.shippingAbroad)} />
       </div>
     </section>
   );

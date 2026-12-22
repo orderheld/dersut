@@ -12,6 +12,7 @@ import { matchPlace, placesFor } from './plz';
 import type { Locale } from './i18n';
 import type { OrderAttribution } from './attribution-shared';
 import type { ShipTo } from './orders-shared';
+import { asCountry, zipOk, type Country } from './countries';
 
 export const ORDER_STATUSES = ['open', 'paid', 'shipped', 'cancelled'] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -66,6 +67,8 @@ export type Order = {
   channel_first: string;
   /** Abweichende Lieferadresse (Geschenk), null = an die Rechnungsadresse */
   ship_to: ShipTo | null;
+  /** Land der Rechnungsadresse (CH, DE, AT) */
+  country: Country;
   items: OrderItem[];
 };
 
@@ -91,6 +94,9 @@ export type CheckoutInput = {
   ship_street?: string;
   ship_zip?: string;
   ship_city?: string;
+  /** CH, DE oder AT */
+  country?: string;
+  ship_country?: string;
 };
 
 /**
@@ -102,6 +108,12 @@ function checkPlace(input: CheckoutInput, prefix: '' | 'ship_', errors: Record<s
   const ck = `${prefix}city` as 'city' | 'ship_city';
   if (errors[zk]) return;
   const zip = String(input[zk] ?? '').trim();
+  const country = asCountry(input[`${prefix}country` as 'country' | 'ship_country']);
+  if (country !== 'CH') {
+    // Deutschland/Österreich: nur das Format der PLZ prüfen
+    if (!zipOk(country, zip)) errors[zk] = PLACE[lang].badZip;
+    return;
+  }
   const places = placesFor(zip);
   if (!/^\d{4}$/.test(zip) || !places.length) { errors[zk] = PLACE[lang].unknownZip; return; }
   if (errors[ck]) return;
@@ -155,13 +167,14 @@ function normalize(o: any): Order {
     channel: o.channel ?? '',
     channel_first: o.channel_first ?? '',
     ship_to: parseShipTo(o.ship_to),
+    country: asCountry(o.country),
     items: o.items ?? [],
   };
 }
 
 function parseShipTo(raw: unknown): ShipTo | null {
   const v = (typeof raw === 'string' ? JSON.parse(raw || '{}') : raw) as Partial<ShipTo> | null;
-  return v && v.name && v.street ? { name: v.name, company: v.company ?? '', street: v.street, zip: v.zip ?? '', city: v.city ?? '' } : null;
+  return v && v.name && v.street ? { name: v.name, company: v.company ?? '', street: v.street, zip: v.zip ?? '', city: v.city ?? '', country: asCountry(v.country) } : null;
 }
 
 function shipToFrom(input: CheckoutInput): ShipTo | Record<string, never> {
@@ -172,6 +185,7 @@ function shipToFrom(input: CheckoutInput): ShipTo | Record<string, never> {
     street: (input.ship_street ?? '').trim(),
     zip: (input.ship_zip ?? '').trim(),
     city: (input.ship_city ?? '').trim(),
+    country: asCountry(input.ship_country),
   };
 }
 
@@ -197,13 +211,13 @@ export async function createOrder(
   const queries: Query[] = [
     {
       text: `INSERT INTO orders (number, token, salutation, first_name, last_name, company, street, zip, city, email, phone, note,
-               subtotal, shipping, total, vat_rate, vat_amount, lang, payment_method, discount, is_test, attribution, channel, channel_first, ship_to)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
+               subtotal, shipping, total, vat_rate, vat_amount, lang, payment_method, discount, is_test, attribution, channel, channel_first, ship_to, country)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)`,
       params: [
         number, token, input.salutation, input.first_name.trim(), input.last_name.trim(), input.company.trim(),
         input.street.trim(), input.zip.trim(), input.city.trim(), input.email.trim().toLowerCase(), input.phone.trim(), input.note.trim(),
         cart.subtotal, cart.shipping, cart.total, cart.vatRate, cart.vat, lang, method, cart.discount ?? 0, !!cart.isTest,
-        JSON.stringify(src.attribution), src.channel, src.channelFirst, JSON.stringify(shipToFrom(input)),
+        JSON.stringify(src.attribution), src.channel, src.channelFirst, JSON.stringify(shipToFrom(input)), asCountry(input.country),
       ],
     },
   ];
@@ -364,4 +378,9 @@ export async function setOrderStatus(id: number, status: OrderStatus, tracking =
   queries.push({ text: 'INSERT INTO order_log (order_id, message) VALUES ($1, $2)', params: [id, msg] });
   await transaction(queries);
   return { before, after: (await getOrder(id))! };
+}
+
+/** Lieferland: abweichende Lieferadresse oder sonst Rechnungsadresse */
+export function deliveryCountry(input: Pick<CheckoutInput, 'ship_other' | 'country' | 'ship_country'>): Country {
+  return asCountry(input.ship_other ? input.ship_country : input.country);
 }

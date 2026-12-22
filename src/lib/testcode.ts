@@ -1,3 +1,4 @@
+import type { Country } from './countries';
 import 'server-only';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
@@ -68,7 +69,7 @@ export function applyTestDiscount(cart: Cart): Cart {
 }
 
 /** Warenkorb wie in der Kasse: mit Testrabatt, wenn der Testmodus in diesem Browser aktiv ist. */
-export async function checkoutCart(lang: Locale = 'de'): Promise<Cart> {
-  const cart = await cartSummary(lang);
+export async function checkoutCart(lang: Locale = 'de', country: Country = 'CH'): Promise<Cart> {
+  const cart = await cartSummary(lang, country);
   return (await testModeActive()) ? applyTestDiscount(cart) : cart;
 }

@@ -14,6 +14,7 @@ import { swissQrSvg } from '@/lib/swissqr';
 import { getDict } from '@/i18n';
 import { de } from '@/i18n/de';
 import { asLocale } from '@/lib/i18n';
+import { countryName } from '@/lib/countries';
 
 export const dynamic = 'force-dynamic';
 
@@ -135,13 +136,13 @@ export default async function Bestellung({ params, searchParams }: Props) {
             <p style={{ color: 'var(--text)', marginTop: 14 }}>
               {o.company && <>{o.company}<br /></>}
               {`${o.salutation === 'Divers' ? '' : T.checkout.salutations[de.checkout.salutations.indexOf(o.salutation)] ?? o.salutation} ${o.first_name} ${o.last_name}`.trim()}<br />
-              {o.street}<br />{o.zip} {o.city}<br />{T.common.country}
+              {o.street}<br />{o.zip} {o.city}<br />{countryName(o.country, lang)}
             </p>
             {o.ship_to && (
               <>
                 <h2>{DELIVERY[lang].shipTo}</h2>
                 <p style={{ color: 'var(--text)', marginTop: 14 }}>
-                  {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}{T.common.country}
+                  {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}{(o.ship_to?.country ?? 'CH') === 'CH' && T.common.country}
                 </p>
               </>
             )}

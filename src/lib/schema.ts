@@ -150,6 +150,8 @@ export const SCHEMA = [
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS channel_first TEXT NOT NULL DEFAULT ''`,
   // Abweichende Lieferadresse (z. B. Geschenk an jemand anderen): { name, company, street, zip, city }, leer = Rechnungsadresse
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS ship_to JSONB NOT NULL DEFAULT '{}'`,
+  // Lieferung nach Deutschland/Österreich (2026-12-22): Land der Rechnungsadresse (ISO), Lieferland steht in ship_to.country
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS country TEXT NOT NULL DEFAULT 'CH'`,
   `CREATE TABLE IF NOT EXISTS visits (
     id BIGSERIAL PRIMARY KEY,
     sid TEXT NOT NULL UNIQUE,

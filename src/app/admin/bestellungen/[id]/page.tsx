@@ -1,3 +1,4 @@
+import { countryName } from '@/lib/countries';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -170,7 +171,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
             <p className="address">
               {o.company && <><strong>{o.company}</strong><br /></>}
               {`${o.salutation} ${o.first_name} ${o.last_name}`.trim()}<br />
-              {o.street}<br />{o.zip} {o.city}<br />Schweiz
+              {o.street}<br />{o.zip} {o.city}<br />{o.country === 'CH' ? 'Schweiz' : <strong>{countryName(o.country, 'de')}</strong>}
             </p>
             <p>
               <a href={`mailto:${o.email}?subject=${encodeURIComponent('Ihre Bestellung ' + o.number)}`}>{o.email}</a>
@@ -179,7 +180,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
             {o.ship_to && (
               <div className="note note--gift">
                 <strong>Lieferung an andere Adresse (Geschenk)</strong><br />
-                {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}Schweiz
+                {deliveryLines(o).map((l, i) => <span key={i}>{l}<br /></span>)}{(o.ship_to?.country ?? 'CH') === 'CH' && 'Schweiz'}
               </div>
             )}
             <CopyButton text={addr} className="btn btn--ghost btn--sm" label={o.ship_to ? 'Lieferadresse kopieren' : 'Adresse kopieren'} />
