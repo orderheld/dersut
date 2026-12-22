@@ -40,8 +40,8 @@ export const config = {
     orderPrefix: 'DS',
     paymentDays: 10,
     maxQty: 50,
-    /** Mengenrabatt: ab `min` Packungen im Warenkorb `pct` Prozent auf den Warenwert. Leer = aus (im Admin änderbar). */
-    qtyTiers: [] as QtyTier[],
+    /** Mengenrabatt: ab `min` Packungen im Warenkorb `pct` Prozent auf den Warenwert. Standard laut Ferhat 2026-12-22: 5 % ab 3, 10 % ab 6 (im Admin änderbar). */
+    qtyTiers: [{ min: 3, pct: 5 }, { min: 6, pct: 10 }] as QtyTier[],
   },
 };
 
