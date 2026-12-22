@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { addToCart, clearCart, setQty } from '@/lib/cart';
+import { addToCart, clearCart, rememberLastOrder, setQty } from '@/lib/cart';
 import { checkoutCart } from '@/lib/testcode';
 import { addLog, createOrder, getOrder, getOrderByNumberToken, setPaymentMethod, validateCheckout, type CheckoutInput } from '@/lib/orders';
 import { announcePrepayOrder, onlinePayLink } from '@/lib/payment';
@@ -97,6 +97,7 @@ export async function checkoutAction(_prev: CheckoutState, fd: FormData): Promis
     return { errors: { _: e instanceof Error ? e.message : getDict(lang).checkout.saveFailed }, values: input };
   }
   await clearCart();
+  await rememberLastOrder(order.number, order.token);
   // Lagerbestand hat sich evtl. geändert: Shopseiten neu erzeugen
   if (cart.items.some((i) => i.product.stock !== null)) revalidatePath('/', 'layout');
   if (online) {

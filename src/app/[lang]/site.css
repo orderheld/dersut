@@ -441,6 +441,8 @@ img.is-broken { visibility: hidden; }
 .summary__free svg { flex: none; width: 18px; height: 18px; }
 .summary__free.is-done { color: #2f6b45; background: rgba(47,107,69,.08); }
 .summary__row--test { color: #a3142a; font-weight: 600; }
+.openorder { max-width: 520px; margin: 0 auto 32px; padding: 22px; border: 1px solid var(--line, #e6dfcf); border-radius: 10px; background: #fff; }
+.openorder p { color: var(--muted); }
 .summary__row--save { color: #2f6b45; font-weight: 600; }
 .summary__free--qty { color: #6b5a2e; background: rgba(130,117,79,.1); }
 .summary__vat { font-size: 12.5px; color: var(--muted); text-align: right; margin: 0 0 22px; }
