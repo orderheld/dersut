@@ -60,6 +60,7 @@ export function applyTestDiscount(cart: Cart): Cart {
     ...cart,
     shipping: 0,
     discount: cart.subtotal - TEST_TOTAL,
+    qtyPct: 0,
     total: TEST_TOTAL,
     vat: vatFromGross(TEST_TOTAL, config.shop.vatRate),
     isTest: true,

@@ -10,6 +10,7 @@ import { checkoutCart } from '@/lib/testcode';
 import { config, onlinePayment } from '@/lib/config';
 import { chf } from '@/lib/format';
 import { getDict } from '@/i18n';
+import { nextQtyTier } from '@/lib/qty-discount';
 import { asLocale, lp } from '@/lib/i18n';
 import { getProducts, isSoldOut } from '@/lib/products';
 import { addFromCartAction, removeFromCartAction, updateCartAction } from '../actions';
@@ -29,8 +30,9 @@ export default async function Warenkorb({ params }: Props) {
   const t = T.cart;
   const cart = await checkoutCart(lang);
   // Empfehlung: Sorten, die noch nicht im Warenkorb liegen, solange der Gratisversand nicht erreicht ist
+  const nextTier = nextQtyTier(cart.units ?? 0);
   const inCart = new Set(cart.items.map((i) => i.product.id));
-  const upsell = cart.shipping ? (await getProducts(true, lang)).filter((p) => !inCart.has(p.id) && !isSoldOut(p)) : [];
+  const upsell = cart.shipping || nextTier ? (await getProducts(true, lang)).filter((p) => !inCart.has(p.id) && !isSoldOut(p)) : [];
   return (
     <section className="shopflow">
       <CartSync count={cart.items.reduce((a, i) => a + i.qty, 0)} />
@@ -83,11 +85,15 @@ export default async function Warenkorb({ params }: Props) {
             <div className="summary">
               <h2>{t.summary}</h2>
               <div className="summary__row"><span>{t.subtotal}</span><span>{chf(cart.subtotal)}</span></div>
+              {cart.discount ? <div className={`summary__row ${cart.isTest ? 'summary__row--test' : 'summary__row--save'}`}><span>{cart.isTest ? t.discount : t.qtyDiscount(cart.qtyPct ?? 0)}</span><span>– {chf(cart.discount)}</span></div> : null}
               <div className="summary__row"><span>{t.shippingLong}</span><span>{cart.shipping ? chf(cart.shipping) : t.free}</span></div>
-              {cart.discount ? <div className="summary__row summary__row--test"><span>{T.cart.discount}</span><span>– {chf(cart.discount)}</span></div> : null}
               {!cart.isTest && <p className={`summary__free${cart.shipping ? '' : ' is-done'}`}>
                 <Icon name="truck" />
                 {cart.shipping ? t.freeHint(chf(config.shop.freeShippingFrom - cart.subtotal)) : t.freeReached}
+              </p>}
+              {!cart.isTest && nextTier && <p className="summary__free summary__free--qty">
+                <Icon name="gift" />
+                {t.qtyHint(nextTier.min - (cart.units ?? 0), nextTier.pct)}
               </p>}
               <div className="summary__row summary__row--total"><span>{t.total}</span><span>{chf(cart.total)}</span></div>
               <p className="summary__vat">{T.common.inclVatRate(cart.vatRate)} ({chf(cart.vat)})</p>

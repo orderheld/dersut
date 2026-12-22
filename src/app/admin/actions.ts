@@ -12,6 +12,7 @@ import {
   recordFailedAttempt, tooManyAttempts, verifyPassword, verifyResetToken,
 } from '@/lib/auth';
 import { config } from '@/lib/config';
+import { parseTiers } from '@/lib/qty-discount';
 import { one, query, reloadSettings } from '@/lib/db';
 import { SETTINGS_KEY, type Category, type SiteSettings } from '@/lib/settings-core';
 import { adminMailHtml, mailTypeForStatus, resetMailHtml, sendOrderMail, testMailHtml } from '@/lib/emails';
@@ -493,6 +494,8 @@ export async function saveSettingsAction(_prev: FormState, fd: FormData): Promis
   const freeShippingFrom = chfIn('freeShippingFrom');
   if (!(shipping >= 0 && shipping <= 100_00)) return { error: 'Die Versandpauschale muss zwischen CHF 0 und CHF 100 liegen.' };
   if (!(freeShippingFrom >= 0 && freeShippingFrom <= 10_000_00)) return { error: 'Der Betrag für Gratisversand muss zwischen CHF 0 und CHF 10’000 liegen.' };
+  const qtyTiers = parseTiers(str(fd, 'qtyTiers'));
+  if (!qtyTiers) return { error: 'Mengenrabatt bitte so eingeben: «3:5, 6:10» (ab 3 Packungen 5 %, ab 6 Packungen 10 %). Leer = kein Mengenrabatt.' };
 
   const categories: Category[] = [];
   const names = fd.getAll('cat_de').map(String);
@@ -517,6 +520,7 @@ export async function saveSettingsAction(_prev: FormState, fd: FormData): Promis
     paymentDays,
     shipping,
     freeShippingFrom,
+    qtyTiers,
     categories,
   };
   await query(

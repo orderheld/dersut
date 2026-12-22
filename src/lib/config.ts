@@ -40,6 +40,8 @@ export const config = {
     orderPrefix: 'DS',
     paymentDays: 10,
     maxQty: 50,
+    /** Mengenrabatt: ab `min` Packungen im Warenkorb `pct` Prozent auf den Warenwert. Leer = aus (im Admin änderbar). */
+    qtyTiers: [] as QtyTier[],
   },
 };
 
@@ -47,5 +49,7 @@ export const config = {
 export function onlinePayment(): boolean {
   return !!(process.env.PAYREXX_INSTANCE && process.env.PAYREXX_API_SECRET);
 }
+
+export type QtyTier = { min: number; pct: number };
 
 export type Company = typeof config.company;

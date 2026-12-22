@@ -2,7 +2,7 @@ import 'server-only';
 import { config } from './config';
 import { absUrl, chf, companyAddressLines, dateCh, ibanFormat, statusLabel, trackingUrl } from './format';
 import type { Order } from './orders';
-import { dueDate, paymentMessage } from './orders-shared';
+import { discountPct, dueDate, paymentMessage } from './orders-shared';
 import { deliverMail, sendMail, type MailResult } from './mail';
 import { getDict } from '@/i18n';
 import { DELIVERY } from '@/content/delivery';
@@ -100,7 +100,7 @@ function items(o: Order, lang: Locale): string {
     .join('');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:${FONT};font-size:14px;line-height:20px;margin:0 0 18px">${rows}
 <tr><td></td><td style="padding:10px 0;color:${MUTED}">${esc(m.shipping)}</td><td align="right" style="padding:10px 0;white-space:nowrap">${o.shipping ? chf(o.shipping) : esc(m.free)}</td></tr>
-${o.discount ? `<tr><td></td><td style="padding:10px 0;color:#a3142a">${esc(m.discount)}</td><td align="right" style="padding:10px 0;white-space:nowrap;color:#a3142a">– ${chf(o.discount)}</td></tr>` : ''}
+${o.discount ? `<tr><td></td><td style="padding:10px 0;color:${o.is_test ? '#a3142a' : '#2f6b45'}">${esc(o.is_test ? m.discount : `${m.qtyDiscount} ${discountPct(o)} %`)}</td><td align="right" style="padding:10px 0;white-space:nowrap;color:${o.is_test ? '#a3142a' : '#2f6b45'}">– ${chf(o.discount)}</td></tr>` : ''}
 <tr><td style="border-top:2px solid ${NAVY}"></td><td style="padding:12px 0 4px;border-top:2px solid ${NAVY};font-weight:bold;color:${INK}">Total</td><td align="right" style="padding:12px 0 4px;border-top:2px solid ${NAVY};font-weight:bold;font-size:17px;color:${NAVY};white-space:nowrap">${chf(o.total)}</td></tr>
 <tr><td></td><td colspan="2" align="right" style="font-size:12px;color:${MUTED}">${esc(m.inclVat(o.vat_rate, chf(o.vat_amount)))}</td></tr></table>`;
 }

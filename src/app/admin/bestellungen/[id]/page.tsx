@@ -10,7 +10,7 @@ import { chf, dateCh, ibanFormat, statusLabel, trackingUrl } from '@/lib/format'
 import { LOCALE_NAMES, lp } from '@/lib/i18n';
 import { getLogs, getOrder } from '@/lib/orders';
 import { channelLabel, classify, durationLabel, regionLabel, touchDetail, type Touch } from '@/lib/attribution-shared';
-import { deliveryLines, dueDate, paymentMessage } from '@/lib/orders-shared';
+import { deliveryLines, discountPct, dueDate, paymentMessage } from '@/lib/orders-shared';
 import { deleteOrderAction, noteAction, orderStatusAction, resendMailAction, trackingAction } from '../../actions';
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; mail?: string }> };
@@ -149,7 +149,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
                 ))}
                 <tr><td></td><td className="muted">Zwischensumme</td><td className="num">{chf(o.subtotal)}</td></tr>
                 <tr><td></td><td className="muted">Versand (Post)</td><td className="num">{o.shipping ? chf(o.shipping) : 'Gratis'}</td></tr>
-                {o.discount > 0 && <tr><td></td><td className="muted">Testrabatt</td><td className="num">– {chf(o.discount)}</td></tr>}
+                {o.discount > 0 && <tr><td></td><td className="muted">{o.is_test ? 'Testrabatt' : `Mengenrabatt ${discountPct(o)} %`}</td><td className="num">– {chf(o.discount)}</td></tr>}
                 <tr className="total"><td></td><td>Total</td><td className="num">{chf(o.total)}</td></tr>
                 <tr><td></td><td className="muted small">davon MWST {o.vat_rate} %</td><td className="num muted small">{chf(o.vat_amount)}</td></tr>
               </tbody>

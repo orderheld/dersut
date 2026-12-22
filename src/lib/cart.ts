@@ -6,6 +6,7 @@ import type { Locale } from './i18n';
 import { query } from './db';
 import { localizeProduct, type Product } from './products';
 import { CART_COUNT_COOKIE } from './cart-shared';
+import { qtyDiscount, qtyPct } from './qty-discount';
 
 const COOKIE = 'dersut_cart';
 
@@ -18,8 +19,12 @@ export type Cart = {
   total: number;
   vatRate: number;
   vat: number;
-  /** Rabatt in Rappen (nur mit dem Testcode aus dem Admin) */
+  /** Rabatt in Rappen: Mengenrabatt oder (mit dem Testcode aus dem Admin) Testrabatt */
   discount?: number;
+  /** Mengenrabatt in Prozent (0 = keiner) */
+  qtyPct?: number;
+  /** Anzahl Packungen */
+  units?: number;
   isTest?: boolean;
 };
 
@@ -83,7 +88,11 @@ export async function cartSummary(lang: Locale = 'de'): Promise<Cart> {
   const rows = ids.length ? await query<Product>('SELECT * FROM products WHERE id = ANY($1::int[]) AND active ORDER BY sort, id', [ids]) : [];
   const items: CartItem[] = rows.map((p) => ({ product: localizeProduct(p, lang), qty: raw[p.id], line: p.price * raw[p.id] }));
   const subtotal = items.reduce((a, i) => a + i.line, 0);
+  // Gratisversand richtet sich nach dem Warenwert vor Mengenrabatt
   const shipping = shippingFor(subtotal, items.length > 0);
-  const total = subtotal + shipping;
-  return { items, subtotal, shipping, total, vatRate: config.shop.vatRate, vat: vatFromGross(total, config.shop.vatRate) };
+  const units = items.reduce((a, i) => a + i.qty, 0);
+  const pct = qtyPct(units);
+  const discount = qtyDiscount(subtotal, pct);
+  const total = subtotal - discount + shipping;
+  return { items, subtotal, shipping, total, vatRate: config.shop.vatRate, vat: vatFromGross(total, config.shop.vatRate), discount, qtyPct: pct, units };
 }

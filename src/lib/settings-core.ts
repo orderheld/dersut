@@ -24,6 +24,8 @@ export type SiteSettings = {
   /** Versandpauschale und Gratisversand ab (Rappen) */
   shipping?: number;
   freeShippingFrom?: number;
+  /** Mengenrabatt-Stufen; undefined = Standard aus config.ts */
+  qtyTiers?: { min: number; pct: number }[];
   categories: Category[];
 };
 
@@ -47,7 +49,7 @@ function migrateAddress(c: SiteSettings['company']): SiteSettings['company'] {
 export function parseSettings(raw: string | null | undefined): SiteSettings {
   try {
     const s = raw ? (JSON.parse(raw) as Partial<SiteSettings>) : {};
-    return { company: migrateAddress(s.company ?? {}), email: s.email, bank: s.bank ?? {}, paymentDays: s.paymentDays, shipping: s.shipping, freeShippingFrom: s.freeShippingFrom, categories: Array.isArray(s.categories) ? s.categories : [] };
+    return { company: migrateAddress(s.company ?? {}), email: s.email, bank: s.bank ?? {}, paymentDays: s.paymentDays, shipping: s.shipping, freeShippingFrom: s.freeShippingFrom, qtyTiers: Array.isArray(s.qtyTiers) ? s.qtyTiers : undefined, categories: Array.isArray(s.categories) ? s.categories : [] };
   } catch {
     return { company: {}, bank: {}, categories: [] };
   }
@@ -78,6 +80,9 @@ export function applySettings(s: SiteSettings): void {
   const rappen = (v: unknown, max: number) => (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max ? v : null);
   config.shop.shipping = rappen(s.shipping, 100_00) ?? DEFAULTS.shop.shipping;
   config.shop.freeShippingFrom = rappen(s.freeShippingFrom, 10_000_00) ?? DEFAULTS.shop.freeShippingFrom;
+  config.shop.qtyTiers = s.qtyTiers
+    ? s.qtyTiers.filter((t) => Number.isInteger(t?.min) && typeof t?.pct === 'number').map((t) => ({ min: t.min, pct: t.pct }))
+    : structuredClone(DEFAULTS.shop.qtyTiers);
 }
 
 export function categoryName(slug: string, lang: string): string {

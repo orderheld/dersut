@@ -29,3 +29,8 @@ export function deliveryLines(o: AddrOrder, withSalutation = false): string[] {
   const s = o.ship_to;
   return s ? [s.company, s.name, s.street, `${s.zip} ${s.city}`].filter(Boolean) : billingLines(o, withSalutation);
 }
+
+/** Rabatt einer gespeicherten Bestellung in ganzen Prozent des Warenwerts (für die Bezeichnung «Mengenrabatt 5 %») */
+export function discountPct(o: { discount: number; subtotal: number }): number {
+  return o.subtotal > 0 ? Math.round((o.discount * 100) / o.subtotal) : 0;
+}
