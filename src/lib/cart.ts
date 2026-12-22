@@ -7,6 +7,7 @@ import { query } from './db';
 import { localizeProduct, type Product } from './products';
 import { CART_COUNT_COOKIE } from './cart-shared';
 import { qtyDiscount, qtyPct } from './qty-discount';
+import type { Country } from './countries';
 
 const COOKIE = 'dersut_cart';
 
@@ -76,12 +77,14 @@ export async function cartCount(): Promise<number> {
 }
 
 /** Versandkosten: pauschal, ab config.shop.freeShippingFrom Warenwert gratis. */
-export function shippingFor(subtotal: number, hasItems = true): number {
-  if (!hasItems || subtotal >= config.shop.freeShippingFrom) return 0;
+export function shippingFor(subtotal: number, hasItems = true, country: Country = 'CH'): number {
+  if (!hasItems) return 0;
+  if (country !== 'CH') return config.shop.shippingAbroad;
+  if (subtotal >= config.shop.freeShippingFrom) return 0;
   return config.shop.shipping;
 }
 
-export async function cartSummary(lang: Locale = 'de'): Promise<Cart> {
+export async function cartSummary(lang: Locale = 'de', country: Country = 'CH'): Promise<Cart> {
   const raw = await readCart();
   const ids = Object.keys(raw).map(Number);
   // Alle Produkte des Warenkorbs mit einer einzigen Abfrage laden
@@ -89,7 +92,7 @@ export async function cartSummary(lang: Locale = 'de'): Promise<Cart> {
   const items: CartItem[] = rows.map((p) => ({ product: localizeProduct(p, lang), qty: raw[p.id], line: p.price * raw[p.id] }));
   const subtotal = items.reduce((a, i) => a + i.line, 0);
   // Gratisversand richtet sich nach dem Warenwert vor Mengenrabatt
-  const shipping = shippingFor(subtotal, items.length > 0);
+  const shipping = shippingFor(subtotal, items.length > 0, country);
   const units = items.reduce((a, i) => a + i.qty, 0);
   const pct = qtyPct(units);
   const discount = qtyDiscount(subtotal, pct);

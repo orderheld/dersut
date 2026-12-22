@@ -11,6 +11,7 @@ import { jsonLd, pageMeta } from '@/lib/seo';
 type Props = { params: Promise<{ lang: string }> };
 
 const PATH = '/versand-zahlung';
+const abroad = `CHF ${(config.shop.shippingAbroad / 100).toFixed(2)}`;
 const days = config.shop.paymentDays;
 const vat = config.shop.vatRate;
 const example = `${config.shop.orderPrefix}-${String(new Date().getFullYear()).slice(2)}-1001`;
@@ -36,7 +37,7 @@ const de = {
     ['Wann wird meine Bestellung versendet?', 'Sobald Ihre Zahlung auf unserem Konto eingegangen ist, in der Regel innert 1 bis 2 Arbeitstagen. Eine Banküberweisung innerhalb der Schweiz dauert meist 1 Arbeitstag. Sie erhalten eine E-Mail, wenn Ihre Zahlung verbucht ist und wenn das Paket unterwegs ist.'],
     ['Was passiert, wenn ich nicht bezahle?', `Geht innert ${days} Tagen keine Zahlung ein, behalten wir uns vor, die Bestellung zu stornieren. Es entstehen Ihnen dadurch keine Kosten.`],
     ['Sind die Preise inklusive Mehrwertsteuer?', `Ja, alle Preise verstehen sich in Schweizer Franken inklusive der gesetzlichen Mehrwertsteuer von ${vat} %.`],
-    ['Kann ich auch ins Ausland bestellen?', 'Derzeit liefern wir ausschliesslich an Adressen in der Schweiz.'],
+    ['Kann ich auch ins Ausland bestellen?', `Ja, nach Deutschland und Österreich für pauschal ${abroad}. Bei der Einfuhr können Zoll, Einfuhrumsatzsteuer und in Deutschland Kaffeesteuer anfallen; diese bezahlt der Empfänger.`],
     ['Wie bewahre ich die Bohnen am besten auf?', 'Kühl, trocken und lichtgeschützt, die Packung nach dem Öffnen gut verschliessen. Für das beste Aroma die Bohnen erst kurz vor der Zubereitung mahlen.'],
   ],
 };
@@ -64,7 +65,7 @@ const T: Record<Locale, typeof de> = {
       ['Quand ma commande sera-t-elle expédiée ?', 'Dès que votre paiement est crédité sur notre compte, généralement dans un délai de 1 à 2 jours ouvrables. Un virement bancaire en Suisse prend le plus souvent 1 jour ouvrable. Vous recevez un e-mail lorsque votre paiement est enregistré et lorsque le colis est en route.'],
       ['Que se passe-t-il si je ne paie pas ?', `Si aucun paiement ne nous parvient dans les ${days} jours, nous nous réservons le droit d’annuler la commande. Cela n’entraîne aucun frais pour vous.`],
       ['Les prix incluent-ils la TVA ?', `Oui, tous les prix s’entendent en francs suisses, TVA légale de ${vat} % incluse.`],
-      ['Puis-je commander depuis l’étranger ?', 'Pour le moment, nous livrons exclusivement à des adresses en Suisse.'],
+      ['Puis-je commander depuis l’étranger ?', `Oui, en Allemagne et en Autriche pour un forfait de ${abroad}. À l’importation, des droits de douane, la TVA à l’importation et, en Allemagne, la taxe sur le café peuvent s’appliquer ; ils sont à la charge du destinataire.`],
       ['Comment conserver au mieux les grains ?', 'Au frais, au sec et à l’abri de la lumière, en refermant bien le paquet après ouverture. Pour un arôme optimal, moudre les grains juste avant la préparation.'],
     ],
   },
@@ -89,7 +90,7 @@ const T: Record<Locale, typeof de> = {
       ['Quando viene spedito il mio ordine?', 'Appena il pagamento è accreditato sul nostro conto, di regola entro 1–2 giorni lavorativi. Un bonifico all’interno della Svizzera richiede di solito 1 giorno lavorativo. Riceverete un’e-mail quando il pagamento è registrato e quando il pacco è in viaggio.'],
       ['Cosa succede se non pago?', `Se entro ${days} giorni non riceviamo alcun pagamento, ci riserviamo di annullare l’ordine. Per voi non ne derivano costi.`],
       ['I prezzi includono l’IVA?', `Sì, tutti i prezzi sono in franchi svizzeri, IVA legale del ${vat} % inclusa.`],
-      ['Posso ordinare anche dall’estero?', 'Al momento consegniamo esclusivamente a indirizzi in Svizzera.'],
+      ['Posso ordinare anche dall’estero?', `Sì, in Germania e Austria per un forfait di ${abroad}. All’importazione possono essere dovuti dazi, IVA all’importazione e, in Germania, l’imposta sul caffè, a carico del destinatario.`],
       ['Come conservare al meglio i chicchi?', 'In luogo fresco, asciutto e al riparo dalla luce, richiudendo bene la confezione dopo l’apertura. Per l’aroma migliore macinate i chicchi poco prima della preparazione.'],
     ],
   },
@@ -114,7 +115,7 @@ const T: Record<Locale, typeof de> = {
       ['When will my order be shipped?', 'As soon as your payment has reached our account, usually within 1 to 2 working days. A bank transfer within Switzerland usually takes 1 working day. You will receive an e-mail when your payment has been booked and when the parcel is on its way.'],
       ['What happens if I don’t pay?', `If no payment is received within ${days} days, we reserve the right to cancel the order. This will not cost you anything.`],
       ['Do prices include VAT?', `Yes, all prices are in Swiss francs and include the statutory VAT of ${vat} %.`],
-      ['Can I order from abroad?', 'At the moment we only deliver to addresses in Switzerland.'],
+      ['Can I order from abroad?', `Yes, to Germany and Austria for a flat ${abroad}. On import, customs duty, import VAT and, in Germany, coffee tax may apply; these are paid by the recipient.`],
       ['How should I store the beans?', 'Keep them cool, dry and away from light, and close the pack tightly after opening. For the best aroma, grind the beans just before brewing.'],
     ],
   },

@@ -1,10 +1,11 @@
 'use server';
 
+import { asCountry } from '@/lib/countries';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { addToCart, clearCart, rememberLastOrder, setQty } from '@/lib/cart';
 import { checkoutCart } from '@/lib/testcode';
-import { addLog, createOrder, getOrder, getOrderByNumberToken, setPaymentMethod, validateCheckout, type CheckoutInput } from '@/lib/orders';
+import { addLog, createOrder, deliveryCountry, getOrder, getOrderByNumberToken, setPaymentMethod, validateCheckout, type CheckoutInput } from '@/lib/orders';
 import { announcePrepayOrder, onlinePayLink } from '@/lib/payment';
 import { onlinePayment } from '@/lib/config';
 import { sendContactMail } from '@/lib/emails';
@@ -80,11 +81,13 @@ export async function checkoutAction(_prev: CheckoutState, fd: FormData): Promis
     ship_street: str(fd, 'ship_street'),
     ship_zip: str(fd, 'ship_zip'),
     ship_city: str(fd, 'ship_city'),
+    country: asCountry(str(fd, 'country')),
+    ship_country: asCountry(str(fd, 'ship_country')),
   };
   const errors = validateCheckout(input, lang);
   if (Object.keys(errors).length) return { errors, values: input };
 
-  const cart = await checkoutCart(lang);
+  const cart = await checkoutCart(lang, deliveryCountry(input));
   if (!cart.items.length) redirect(lp(lang, '/warenkorb'));
 
   const online = onlinePayment() && str(fd, 'payment') === 'online';

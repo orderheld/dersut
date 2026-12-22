@@ -7,7 +7,7 @@ import { getDict } from '@/i18n';
 import { lp, type Locale } from '@/lib/i18n';
 import { Field } from './Field';
 import { Icon } from './Icon';
-import { PlaceFields } from './PlaceFields';
+import { COUNTRY_EVENT, PlaceFields } from './PlaceFields';
 import { SourceField } from './SourceTracker';
 import './shop.css';
 
@@ -43,7 +43,7 @@ const PAY: Record<Locale, { recommended: string; onlineNow: string; prepayWarn: 
   },
 };
 
-export function CheckoutForm({ summary, initial, lang, online = false }: { summary: ReactNode; initial: Record<string, string>; lang: Locale; online?: boolean }) {
+export function CheckoutForm({ summary, initial, lang, online = false, abroadShip }: { summary: ReactNode; initial: Record<string, string>; lang: Locale; online?: boolean; abroadShip: string }) {
   const t = getDict(lang).checkout;
   const [state, action, pending] = useActionState<CheckoutState, FormData>(checkoutAction, { errors: {}, values: initial });
   const v = (k: string) => (state.values as Record<string, string>)[k] ?? '';
@@ -54,6 +54,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
   // Abweichende Lieferadresse (Geschenk): Ort ebenfalls aus der PLZ ergänzen
   const D = DELIVERY[lang];
   const [shipOther, setShipOther] = useState(!!v('ship_other'));
+  useEffect(() => { window.dispatchEvent(new CustomEvent(COUNTRY_EVENT, { detail: { other: shipOther } })); }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
   // Nach einem Fehler zum ersten markierten Feld springen (wichtig auf dem Handy)
   useEffect(() => {
     if (!hasErrors) return;
@@ -88,7 +89,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
               <Field name="street" label={t.street} error={e.street}>
                 <input id="street" name="street" defaultValue={v('street')} required autoComplete="address-line1" autoCapitalize="words" enterKeyHint="next" />
               </Field>
-              <PlaceFields lang={lang} zipLabel={t.zip} cityLabel={t.city} zip0={v('zip')} city0={v('city')} errZip={e.zip} errCity={e.city} />
+              <PlaceFields lang={lang} zipLabel={t.zip} cityLabel={t.city} zip0={v('zip')} city0={v('city')} country0={v('country')} abroadShip={abroadShip} errZip={e.zip} errCity={e.city} />
               <Field name="email" label={t.email} span={3} error={e.email}>
                 <input id="email" type="email" name="email" defaultValue={v('email')} required autoComplete="email" inputMode="email" autoCapitalize="off" spellCheck={false} enterKeyHint="next" />
               </Field>
@@ -97,7 +98,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
               </Field>
             </div>
             <label className="check shipother">
-              <input type="checkbox" name="ship_other" value="1" checked={shipOther} onChange={(ev) => setShipOther(ev.target.checked)} />{' '}
+              <input type="checkbox" name="ship_other" value="1" checked={shipOther} onChange={(ev) => { setShipOther(ev.target.checked); window.dispatchEvent(new CustomEvent(COUNTRY_EVENT, { detail: { other: ev.target.checked } })); }} />{' '}
               <span><Icon name="gift" /> {D.toggle}</span>
             </label>
             {shipOther && (
@@ -114,7 +115,7 @@ export function CheckoutForm({ summary, initial, lang, online = false }: { summa
                   <Field name="ship_street" label={t.street} error={e.ship_street}>
                     <input id="ship_street" name="ship_street" defaultValue={v('ship_street')} required autoComplete="shipping address-line1" autoCapitalize="words" enterKeyHint="next" />
                   </Field>
-                  <PlaceFields lang={lang} prefix="ship_" shipping zipLabel={t.zip} cityLabel={t.city} zip0={v('ship_zip')} city0={v('ship_city')} errZip={e.ship_zip} errCity={e.ship_city} />
+                  <PlaceFields lang={lang} prefix="ship_" shipping zipLabel={t.zip} cityLabel={t.city} zip0={v('ship_zip')} city0={v('ship_city')} country0={v('ship_country')} abroadShip={abroadShip} errZip={e.ship_zip} errCity={e.ship_city} />
                 </div>
               </div>
             )}
