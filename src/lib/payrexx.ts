@@ -18,7 +18,7 @@ function instance(): string {
     .replace(/\/.*$/, '');
 }
 
-async function api(method: 'GET' | 'POST', path: string, body?: URLSearchParams): Promise<Gateway> {
+async function call(method: 'GET' | 'POST', path: string, body?: URLSearchParams): Promise<any> {
   const secret = process.env.PAYREXX_API_SECRET?.trim();
   if (!instance() || !secret) throw new Error('Payrexx ist nicht eingerichtet (PAYREXX_INSTANCE / PAYREXX_API_SECRET fehlen).');
   const base = (process.env.PAYREXX_API_BASE || 'https://api.payrexx.com/v1.0').replace(/\/$/, '');
@@ -33,7 +33,11 @@ async function api(method: 'GET' | 'POST', path: string, body?: URLSearchParams)
   if (!res.ok || json?.status !== 'success' || !json.data?.[0]) {
     throw new Error(`Payrexx: ${json?.message || `HTTP ${res.status}`}`);
   }
-  const g = json.data[0];
+  return json.data[0];
+}
+
+async function api(method: 'GET' | 'POST', path: string, body?: URLSearchParams): Promise<Gateway> {
+  const g = await call(method, path, body);
   return { id: Number(g.id), status: String(g.status), link: String(g.link ?? ''), amount: Number(g.amount), currency: String(g.currency ?? ''), referenceId: g.referenceId };
 }
 
@@ -64,4 +68,20 @@ export async function getGateway(id: number): Promise<Gateway> {
 /** Gilt als bezahlt, wenn Payrexx die Zahlung bestätigt und Betrag und Bestellnummer stimmen. */
 export function isPaid(g: Gateway, o: Order): boolean {
   return g.status === 'confirmed' && g.amount === o.total && g.currency.toUpperCase() === 'CHF' && (!g.referenceId || g.referenceId === o.number);
+}
+
+export type Transaction = { id: number; status: string; referenceId: string };
+
+/** Einzelne Zahlung (Transaktion) direkt bei Payrexx abfragen. */
+export async function getTransaction(id: number): Promise<Transaction> {
+  const t = await call('GET', `Transaction/${id}/`);
+  return { id: Number(t.id), status: String(t.status ?? ''), referenceId: String(t.referenceId ?? t.invoice?.referenceId ?? '') };
+}
+
+/** Payrexx-Status einer gescheiterten Zahlung → 'failed' oder 'cancelled', sonst null. */
+export function failureKind(status: string): 'failed' | 'cancelled' | null {
+  const s = status.toLowerCase();
+  if (s === 'cancelled' || s === 'expired') return 'cancelled';
+  if (s === 'declined' || s === 'error' || s === 'insecure' || s === 'chargeback') return 'failed';
+  return null;
 }
