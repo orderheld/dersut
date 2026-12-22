@@ -96,3 +96,17 @@ export async function cartSummary(lang: Locale = 'de'): Promise<Cart> {
   const total = subtotal - discount + shipping;
   return { items, subtotal, shipping, total, vatRate: config.shop.vatRate, vat: vatFromGross(total, config.shop.vatRate), discount, qtyPct: pct, units };
 }
+
+/**
+ * Letzte Bestellung dieses Browsers (Nummer + Token), 3 Tage. Wer von der Zahlungsseite zurückkommt,
+ * findet im leeren Warenkorb einen Link zur offenen Bestellung, statt ein zweites Mal zu bestellen.
+ */
+const LAST_ORDER = 'dersut_last_order';
+export async function rememberLastOrder(number: string, token: string): Promise<void> {
+  (await cookies()).set(LAST_ORDER, `${number}:${token}`, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 3 });
+}
+export async function lastOrderRef(): Promise<{ number: string; token: string } | null> {
+  const v = (await cookies()).get(LAST_ORDER)?.value ?? '';
+  const m = v.match(/^([A-Z]+-\d{2}-\d{4,}):([A-Za-z0-9]+)$/);
+  return m ? { number: m[1], token: m[2] } : null;
+}

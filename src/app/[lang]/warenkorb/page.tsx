@@ -7,6 +7,8 @@ import { Icon } from '@/components/Icon';
 import { Img } from '@/components/Img';
 import { cutoutImage, productImage } from '@/lib/brand';
 import { checkoutCart } from '@/lib/testcode';
+import { lastOrderRef } from '@/lib/cart';
+import { getOrderByNumberToken } from '@/lib/orders';
 import { config, onlinePayment } from '@/lib/config';
 import { chf } from '@/lib/format';
 import { getDict } from '@/i18n';
@@ -30,6 +32,10 @@ export default async function Warenkorb({ params }: Props) {
   const t = T.cart;
   const cart = await checkoutCart(lang);
   // Empfehlung: Sorten, die noch nicht im Warenkorb liegen, solange der Gratisversand nicht erreicht ist
+  // Leerer Warenkorb nach einer Bestellung (z. B. zurück von der Zahlungsseite): offene Bestellung anbieten
+  const ref = !cart.items.length ? await lastOrderRef() : null;
+  const last = ref ? await getOrderByNumberToken(ref.number, ref.token) : null;
+  const openOrder = last && last.status === 'open' ? last : null;
   const nextTier = nextQtyTier(cart.units ?? 0);
   const inCart = new Set(cart.items.map((i) => i.product.id));
   const upsell = cart.shipping || nextTier ? (await getProducts(true, lang)).filter((p) => !inCart.has(p.id) && !isSoldOut(p)) : [];
@@ -40,6 +46,13 @@ export default async function Warenkorb({ params }: Props) {
         <h1>{t.title}</h1>
         {!cart.items.length ? (
           <div className="empty">
+            {openOrder && (
+              <div className="openorder" role="status">
+                <h2 className="h3">{t.openOrderTitle(openOrder.number)}</h2>
+                <p>{t.openOrderText}</p>
+                <Link className="btn btn--primary" href={lp(lang, `/bestellung/${openOrder.number}?t=${openOrder.token}`)}><Icon name="lock" /> {t.openOrderBtn}</Link>
+              </div>
+            )}
             <Icon name="bag" />
             <h2 className="h3">{t.emptyTitle}</h2>
             <p style={{ color: 'var(--muted)' }}>{t.emptyText}</p>
