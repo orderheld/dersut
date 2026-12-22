@@ -1,3 +1,4 @@
+import { formatTiers } from '@/lib/qty-discount';
 import type { Metadata } from 'next';
 import { ActionForm } from '@/components/admin/ActionForm';
 import { CategoryEditor } from '@/components/admin/CategoryEditor';
@@ -73,6 +74,8 @@ export default async function ShopSettings() {
               <label>Gratisversand ab Warenwert (CHF)<input name="freeShippingFrom" inputMode="decimal" required defaultValue={(config.shop.freeShippingFrom / 100).toFixed(2)} /></label>
             </div>
             <p className="muted small" style={{ marginTop: -8 }}>Gilt sofort für Warenkorb, Kasse, Google-Shopping-Feed und alle Texte der Webseite in vier Sprachen (z. B. «Gratis Versand ab {chf(config.shop.freeShippingFrom)}»). Gratisversand ab 0 = immer gratis. Testbestellungen bleiben immer versandkostenfrei. MWST {config.shop.vatRate} %.</p>
+            <label>Mengenrabatt (Packungen:Prozent)<input name="qtyTiers" placeholder="z. B. 3:5, 6:10" defaultValue={formatTiers(config.shop.qtyTiers)} /></label>
+            <p className="muted small" style={{ marginTop: -8 }}>«3:5, 6:10» heisst: ab 3 Packungen 5 %, ab 6 Packungen 10 % auf den Warenwert. Wird automatisch im Warenkorb abgezogen und auf Produktseiten angezeigt. Leer = kein Mengenrabatt.</p>
           </section>
           <div className="savebar"><button className="btn btn--primary btn--lg btn--block" type="submit">Speichern</button></div>
         </div>

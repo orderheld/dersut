@@ -23,6 +23,7 @@ import { GIFT_TEXT, cutoffEnd, seasonFor } from '@/content/season';
 import { perCup } from '@/content/cup';
 import { Countdown } from '@/components/Countdown';
 import { shipText } from '@/lib/shipping-text';
+import { qtyTiers } from '@/lib/qty-discount';
 
 const AROMA: Record<string, string> = { de: 'Aromen', fr: 'Arômes', it: 'Aromi', en: 'Aromas' };
 const AWARDS_LINK: Record<string, string> = { de: 'Alle Zertifizierungen & Auszeichnungen', fr: 'Toutes les certifications & distinctions', it: 'Tutte le certificazioni e i premi', en: 'All certifications & awards' };
@@ -197,6 +198,9 @@ export default async function ProductPage({ params }: Props) {
               <AddToCart productId={p.id} soldOut={soldOut} lang={lang} detailed name={p.name} price={chf(p.price)} />
               {!soldOut && p.price < config.shop.freeShippingFrom && (
                 <p className="pd__freetip"><Icon name="truck" /> {tp.freeTip(Math.ceil(config.shop.freeShippingFrom / p.price))}</p>
+              )}
+              {!soldOut && qtyTiers().length > 0 && (
+                <p className="pd__freetip pd__qtytip"><Icon name="gift" /> {tp.qtyTip(qtyTiers().map((x) => tp.qtyTier(x.min, x.pct)).join(', '))}</p>
               )}
               <ul className="pd__assure">
                 {assure.map(([icon, text]) => <li key={icon}><Icon name={icon} /> {text}</li>)}

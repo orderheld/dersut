@@ -32,8 +32,8 @@ export default async function Kasse({ params }: Props) {
         ))}
       </ul>
       <div className="summary__row"><span>{T.cart.subtotal}</span><span>{chf(cart.subtotal)}</span></div>
+      {cart.discount ? <div className={`summary__row ${cart.isTest ? 'summary__row--test' : 'summary__row--save'}`}><span>{cart.isTest ? T.cart.discount : T.cart.qtyDiscount(cart.qtyPct ?? 0)}</span><span>– {chf(cart.discount)}</span></div> : null}
       <div className="summary__row"><span>{T.cart.shipping}</span><span>{cart.shipping ? chf(cart.shipping) : T.cart.free}</span></div>
-      {cart.discount ? <div className="summary__row summary__row--test"><span>{T.cart.discount}</span><span>– {chf(cart.discount)}</span></div> : null}
       <div className="summary__row summary__row--total"><span>{T.cart.total}</span><span>{chf(cart.total)}</span></div>
       <p className="summary__vat">{T.common.inclVatRate(cart.vatRate)} ({chf(cart.vat)})</p>
     </>
