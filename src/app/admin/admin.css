@@ -597,3 +597,5 @@ a.payfail-alert:hover { background: #f7e3e3; }
 
 /* Versteckte Felder (z. B. Benutzername für Passwort-Manager) nie anzeigen */
 input[hidden] { display: none !important; }
+
+.mitem__err { display: block; margin-top: 4px; font-size: 12px; color: #a3142a; }

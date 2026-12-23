@@ -279,7 +279,7 @@ ${quote(nl2br(msg.message))}
 ${signoff(lang)}`, { lang, label: m.labelContact, preheader: m.contactText });
 
   const [r] = await Promise.all([
-    sendMail({ to: config.email.contact, subject: `${topic}: ${msg.name}${msg.company ? `, ${msg.company}` : ''}`, replyTo: msg.email, html: internal }),
+    deliverMail({ to: config.email.contact, subject: `${topic}: ${msg.name}${msg.company ? `, ${msg.company}` : ''}`, replyTo: msg.email, html: internal }),
     sendMail({ to: msg.email, subject: m.contactSubject, replyTo: config.email.contact, html: confirm }),
   ]);
   return r;

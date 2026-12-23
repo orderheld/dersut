@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'Nachrichten' };
 
 type Msg = {
   id: number; name: string; email: string; phone: string; company: string; topic: string; message: string;
-  done: boolean; spam: string; created_at: Date; read_at: Date | null; deleted_at: Date | null;
+  done: boolean; spam: string; mail_error?: string; created_at: Date; read_at: Date | null; deleted_at: Date | null;
 };
 type Out = { id: number; message_id: number | null; to_email: string; subject: string; body: string; ok: boolean; error: string; sent_by: string; created_at: Date };
 
@@ -171,6 +171,7 @@ export default async function Messages({ searchParams }: Props) {
                     <span className="mitem__top"><strong>{m.name}</strong><time>{dateCh(m.created_at)}</time></span>
                     <span className="mitem__subj">{m.topic || 'Allgemeine Anfrage'}{m.company ? ` · ${m.company}` : ''}</span>
                     <span className="mitem__prev">{folder === 'spam' ? m.spam : m.message.slice(0, 90)}</span>
+                    {m.mail_error && <span className="mitem__err">E-Mail an info@ nicht zugestellt: {m.mail_error}</span>}
                   </Link>
                 </div>
               ))}
