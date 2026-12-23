@@ -75,7 +75,6 @@ export function CheckoutForm({ summary, initial, lang, online = false, abroadShi
         <div>
           <div className="form-card">
             <h2>{t.address}</h2>
-            <p>{t.addressNote}</p>
             <div className="fgrid">
               <Field name="first_name" label={t.firstName} span={3} error={e.first_name}>
                 <input id="first_name" name="first_name" defaultValue={v('first_name')} required autoComplete="given-name" autoCapitalize="words" enterKeyHint="next" />

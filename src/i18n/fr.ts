@@ -173,7 +173,7 @@ export const fr: Dict = {
     update: 'Mettre à jour le panier',
     summary: 'Récapitulatif',
     subtotal: 'Sous-total',
-    shippingLong: 'Livraison (La Poste, toute la Suisse)',
+    shippingLong: 'Livraison en Suisse (La Poste)',
     shipping: 'Livraison (La Poste)',
     free: 'Offerte',
     discount: 'Remise test',
@@ -190,7 +190,6 @@ export const fr: Dict = {
   checkout: {
     title: 'Caisse',
     address: 'Adresse de livraison',
-    addressNote: 'Nous livrons à des adresses dans toute la Suisse.',
     salutation: 'Civilité',
     salutations: ['Madame', 'Monsieur', 'Autre'],
     company: 'Entreprise',
