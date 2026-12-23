@@ -172,7 +172,7 @@ export const it: Dict = {
     update: 'Aggiorna il carrello',
     summary: 'Riepilogo',
     subtotal: 'Subtotale',
-    shippingLong: 'Spedizione (Posta, tutta la Svizzera)',
+    shippingLong: 'Spedizione Svizzera (Posta)',
     shipping: 'Spedizione (Posta)',
     free: 'Gratuita',
     discount: 'Sconto test',
@@ -189,7 +189,6 @@ export const it: Dict = {
   checkout: {
     title: 'Cassa',
     address: 'Indirizzo di consegna',
-    addressNote: 'Consegniamo a indirizzi in tutta la Svizzera.',
     salutation: 'Appellativo',
     salutations: ['Signora', 'Signor', 'Altro'],
     company: 'Azienda',

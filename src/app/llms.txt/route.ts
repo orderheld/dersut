@@ -50,7 +50,7 @@ export async function GET() {
 
 - Webseite und Onlineshop: ${url('/')} (Sprachen: Deutsch, Französisch /fr, Italienisch /it, Englisch /en)
 - Angebot: ganze Espressobohnen von Dersut Caffè, 1-kg-Packungen, Originalware direkt aus der Rösterei in Conegliano
-- Lieferung: per Post in die ganze Schweiz, Versand ${chf(s.shipping)}, gratis ab ${chf(s.freeShippingFrom)} Bestellwert
+- Lieferung: per Post in die ganze Schweiz, Versand ${chf(s.shipping)}, gratis ab ${chf(s.freeShippingFrom)} Bestellwert; nach Deutschland und Österreich pauschal ${chf(s.shippingAbroad)} (Einfuhrabgaben zulasten Empfänger)
 - Zahlung: ${onlinePayment() ? 'online auf einer sicheren Schweizer Zahlungsseite (Payrexx) oder ' : ''}per Vorauskasse (Banküberweisung / QR-Rechnung)
 - Preise in CHF inklusive ${s.vatRate} % MWST, Rechnung von einer Schweizer Firma (${c.vatNo})
 - Geschenke: Lieferung an eine andere Adresse möglich (Rechnung an den Käufer, Paket an die beschenkte Person)

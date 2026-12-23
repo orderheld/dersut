@@ -170,7 +170,7 @@ export const de = {
     update: 'Warenkorb aktualisieren',
     summary: 'Zusammenfassung',
     subtotal: 'Zwischensumme',
-    shippingLong: 'Versand (Post, ganze Schweiz)',
+    shippingLong: 'Versand Schweiz (Post)',
     shipping: 'Versand (Post)',
     free: 'Gratis',
     discount: 'Testrabatt',
@@ -187,7 +187,6 @@ export const de = {
   checkout: {
     title: 'Kasse',
     address: 'Lieferadresse',
-    addressNote: 'Wir liefern an Adressen in der ganzen Schweiz.',
     salutation: 'Anrede',
     salutations: ['Frau', 'Herr', 'Divers'],
     company: 'Firma',

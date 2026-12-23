@@ -172,7 +172,7 @@ export const en: Dict = {
     update: 'Update basket',
     summary: 'Summary',
     subtotal: 'Subtotal',
-    shippingLong: 'Shipping (Swiss Post, all of Switzerland)',
+    shippingLong: 'Shipping within Switzerland (Swiss Post)',
     shipping: 'Shipping (Swiss Post)',
     free: 'Free',
     discount: 'Test discount',
@@ -189,7 +189,6 @@ export const en: Dict = {
   checkout: {
     title: 'Checkout',
     address: 'Delivery address',
-    addressNote: 'We deliver to addresses throughout Switzerland.',
     salutation: 'Title',
     salutations: ['Ms', 'Mr', 'Other'],
     company: 'Company',
