@@ -122,6 +122,8 @@ export const SCHEMA = [
   // Postfach im Admin: gelesen, Papierkorb und gesendete Antworten
   `ALTER TABLE messages ADD COLUMN IF NOT EXISTS read_at TIMESTAMPTZ`,
   `ALTER TABLE messages ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ`,
+  // Zustellung der Benachrichtigung an info@ (leer = ok bzw. noch nicht versucht)
+  `ALTER TABLE messages ADD COLUMN IF NOT EXISTS mail_error TEXT NOT NULL DEFAULT ''`,
   `CREATE TABLE IF NOT EXISTS mail_out (
     id SERIAL PRIMARY KEY,
     message_id INTEGER REFERENCES messages(id) ON DELETE SET NULL,

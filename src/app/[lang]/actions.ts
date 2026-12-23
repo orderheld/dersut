@@ -10,7 +10,7 @@ import { announcePrepayOrder, onlinePayLink } from '@/lib/payment';
 import { onlinePayment } from '@/lib/config';
 import { sendContactMail } from '@/lib/emails';
 import { getProduct } from '@/lib/products';
-import { query } from '@/lib/db';
+import { one, query } from '@/lib/db';
 import { notifyAdmins } from '@/lib/push';
 import { clientIp } from '@/lib/auth';
 import { headers } from 'next/headers';
@@ -160,12 +160,12 @@ export async function contactAction(_prev: ContactState, fd: FormData): Promise<
 
   const ip = await clientIp();
   const spam = await spamReason({ ...v, startedAt: str(fd, 'started'), ip });
-  await query('INSERT INTO messages (name, email, phone, company, topic, message, ip, spam) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [
+  const row = await one<{ id: number }>('INSERT INTO messages (name, email, phone, company, topic, message, ip, spam) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id', [
     v.name, v.email, v.phone, v.company, v.topic, v.message, ip, spam,
   ]);
   if (spam) return { sent: true, errors: {}, values: {} }; // still ablegen, keine Mail, kein Push
   await Promise.all([
-    sendContactMail(v, asLocale(fd.get('lang'))),
+    sendContactMail(v, asLocale(fd.get('lang'))).then((r) => noteMailResult(row?.id, r)),
     notifyAdmins({ title: `Neue Nachricht von ${v.name}`, body: (v.topic ? `${v.topic}: ` : '') + v.message.slice(0, 140), url: '/admin/nachrichten', tag: 'message' }),
   ]);
   return { sent: true, errors: {}, values: {} };
@@ -215,13 +215,20 @@ export async function b2bAction(_prev: B2BState, fd: FormData): Promise<B2BState
   ].join('\n');
   const ip = await clientIp();
   const spam = await spamReason({ ...v, startedAt: str(fd, 'started'), ip });
-  await query('INSERT INTO messages (name, email, phone, company, topic, message, ip, spam) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [
+  const row = await one<{ id: number }>('INSERT INTO messages (name, email, phone, company, topic, message, ip, spam) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id', [
     v.name, v.email, v.phone, v.company, topic, message, ip, spam,
   ]);
   if (spam) return { sent: true, errors: {}, values: {} };
   await Promise.all([
-    sendContactMail({ name: v.name, email: v.email, phone: v.phone, company: v.company, topic, message }, lang),
+    sendContactMail({ name: v.name, email: v.email, phone: v.phone, company: v.company, topic, message }, lang).then((r) => noteMailResult(row?.id, r)),
     notifyAdmins({ title: `${topic}: ${v.company}`, body: `${v.name}${v.place ? `, ${v.place}` : ''}${v.volume ? ` · ${v.volume}` : ''}`, url: '/admin/nachrichten', tag: 'message' }),
   ]);
   return { sent: true, errors: {}, values: {} };
+}
+
+/** Zustellung der Benachrichtigung an info@ beim Eintrag festhalten, damit der Admin Fehler sieht */
+async function noteMailResult(id: number | undefined, r: { ok: boolean; error?: string }): Promise<void> {
+  if (!id || r.ok) return;
+  console.error(`Kontakt-Benachrichtigung ${id} nicht zugestellt:`, r.error);
+  await query('UPDATE messages SET mail_error = $1 WHERE id = $2', [String(r.error ?? 'unbekannter Fehler').slice(0, 300), id]);
 }
