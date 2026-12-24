@@ -150,6 +150,7 @@ label.inline { display: flex !important; align-items: center; gap: 8px; font-wei
   .has-side .main { margin-left: 0; padding: 20px 16px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .grid2, .row2, .row3 { grid-template-columns: 1fr; }
+  .form .row2, .form .row3 { row-gap: 0; } /* Labels haben schon margin-bottom, sonst doppelter Abstand */
   .search input { width: 100%; }
 }
 .thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
