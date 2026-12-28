@@ -1132,7 +1132,7 @@ export const MORE_ARTICLES: Article[] = [
           {
             h: 'Damit das Geschenk frisch ankommt',
             p: [
-              'Kaffeebohnen sind in der verschlossenen Originalpackung lange haltbar. Bewahren Sie die Packungen bis zur Übergabe kühl, trocken und dunkel auf, nicht neben Gewürzen oder anderen stark riechenden Lebensmitteln. Ist die Packung geöffnet, sollte sie innert weniger Wochen verbraucht werden.',
+              'Kaffeebohnen sind in der verschlossenen Originalpackung lange haltbar. Bewahren Sie die Packungen bis zur Übergabe kühl, trocken und dunkel auf, nicht neben Gewürzen oder anderen stark riechenden Lebensmitteln. Ist die Packung geöffnet, sollte sie innert weniger Wochen verbraucht werden. Mehr dazu im Ratgeber [Kaffeebohnen richtig lagern](/ratgeber/kaffeebohnen-lagern).',
               'Wir versenden in der ganzen Schweiz mit der Post, ab {free} gratis, sonst für {ship}.',
             ],
           },
@@ -1189,7 +1189,7 @@ export const MORE_ARTICLES: Article[] = [
           {
             h: 'Pour que le cadeau arrive frais',
             p: [
-              'Les grains de café se conservent longtemps dans leur paquet d’origine fermé. Jusqu’à la remise, gardez les paquets au frais, au sec et à l’abri de la lumière, loin des épices et des aliments odorants. Une fois ouvert, le paquet se consomme de préférence en quelques semaines.',
+              'Les grains de café se conservent longtemps dans leur paquet d’origine fermé. Jusqu’à la remise, gardez les paquets au frais, au sec et à l’abri de la lumière, loin des épices et des aliments odorants. Une fois ouvert, le paquet se consomme de préférence en quelques semaines. Plus de détails dans notre guide [Bien conserver le café en grains](/ratgeber/kaffeebohnen-lagern).',
               'Nous livrons dans toute la Suisse par la poste, gratuitement dès {free}, sinon pour {ship}.',
             ],
           },
@@ -1246,7 +1246,7 @@ export const MORE_ARTICLES: Article[] = [
           {
             h: 'Perché il regalo arrivi fresco',
             p: [
-              'Il caffè in grani si conserva a lungo nella confezione originale chiusa. Fino alla consegna tenete le confezioni in un luogo fresco, asciutto e buio, lontano da spezie e alimenti dall’odore forte. Una volta aperta, la confezione va consumata preferibilmente entro poche settimane.',
+              'Il caffè in grani si conserva a lungo nella confezione originale chiusa. Fino alla consegna tenete le confezioni in un luogo fresco, asciutto e buio, lontano da spezie e alimenti dall’odore forte. Una volta aperta, la confezione va consumata preferibilmente entro poche settimane. Maggiori dettagli nella guida [Conservare il caffè in grani](/ratgeber/kaffeebohnen-lagern).',
               'Spediamo in tutta la Svizzera con la posta, gratis da {free}, altrimenti per {ship}.',
             ],
           },
@@ -1303,7 +1303,7 @@ export const MORE_ARTICLES: Article[] = [
           {
             h: 'Making sure the gift arrives fresh',
             p: [
-              'Coffee beans keep for a long time in their sealed original pack. Until you hand them over, store the packs somewhere cool, dry and dark, away from spices and strong-smelling food. Once opened, a pack is best used within a few weeks.',
+              'Coffee beans keep for a long time in their sealed original pack. Until you hand them over, store the packs somewhere cool, dry and dark, away from spices and strong-smelling food. Once opened, a pack is best used within a few weeks. More in our guide [How to store coffee beans](/ratgeber/kaffeebohnen-lagern).',
               'We ship throughout Switzerland by post, free from {free}, otherwise for {ship}.',
             ],
           },
@@ -1315,6 +1315,253 @@ export const MORE_ARTICLES: Article[] = [
           ['How long do coffee beans keep?', 'A long time in the sealed original pack. Once opened, ideally within a few weeks.'],
         ],
         cta: 'Award-winning espresso to give:',
+      },
+    },
+  },
+  /* ------------------------------------------------------------------ */
+  /* Kaffeebohnen richtig lagern                                        */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'kaffeebohnen-lagern',
+    image: 'img_1',
+    products: [OPTIMUM, ORO, NPU, DOMUS],
+    published: '2026-12-28',
+    text: {
+      de: {
+        title: 'Kaffeebohnen richtig lagern: so bleibt Ihr Espresso frisch',
+        metaTitle: 'Kaffeebohnen lagern: Tipps für frischen Espresso',
+        metaDescription:
+          'Kühlschrank, Tiefkühler oder Dose? So lagern Sie Kaffeebohnen richtig, wie lange eine 1-kg-Packung hält und wie Ihr Espresso bis zur letzten Bohne gut schmeckt.',
+        teaser:
+          'Luft, Licht, Wärme und Feuchtigkeit sind die Feinde des Aromas. Mit vier einfachen Regeln schmeckt die letzte Tasse wie die erste.',
+        lead:
+          'Ein guter Espresso beginnt bei der Bohne und endet nicht beim Kauf. Wie Sie Ihren Kaffee zu Hause oder im Büro aufbewahren, entscheidet, ob die Aromen erhalten bleiben. Die gute Nachricht: Ganze Bohnen sind robust, wenn Sie ein paar einfache Regeln beachten. Hier erfahren Sie, wo Kaffee am besten lagert, was Sie vermeiden sollten und wie lange eine 1-kg-Packung reicht.',
+        sections: [
+          {
+            h: 'Die vier Feinde des Aromas',
+            p: [
+              'Geröstete Kaffeebohnen enthalten feine Aromastoffe und Öle. Vier Dinge setzen ihnen zu: Sauerstoff, Licht, Wärme und Feuchtigkeit. Dazu kommt, dass Kaffee Gerüche aus der Umgebung annimmt.',
+            ],
+            list: [
+              'Luftdicht: Packung nach jedem Öffnen gut verschliessen oder die Bohnen in eine luftdichte Dose umfüllen',
+              'Dunkel: undurchsichtiger Behälter, nicht auf dem Fenstersims',
+              'Kühl: Zimmertemperatur ist gut, nicht neben Herd, Backofen oder Kaffeemaschine',
+              'Trocken und geruchsneutral: weg von Spüle, Gewürzen und stark riechenden Lebensmitteln',
+            ],
+          },
+          {
+            h: 'Ganze Bohnen statt gemahlen',
+            p: [
+              'Gemahlener Kaffee hat eine viel grössere Oberfläche und verliert seine Aromen in kurzer Zeit. Ganze Bohnen schützen die Aromen deutlich länger. Mahlen Sie deshalb erst unmittelbar vor der Zubereitung, egal ob mit Vollautomat, Siebträger oder Moka-Kanne.',
+              'Mehr zur Zubereitung lesen Sie in unseren Ratgebern [Espresso zubereiten](/ratgeber/espresso-zubereiten) und [Kaffeebohnen für den Vollautomaten](/ratgeber/kaffeebohnen-vollautomat).',
+            ],
+          },
+          {
+            h: 'Kühlschrank oder Tiefkühler?',
+            p: [
+              'Der Kühlschrank ist für Kaffee kein guter Ort. Beim Herausnehmen bildet sich Kondenswasser auf den kalten Bohnen, und Kaffee nimmt die Gerüche anderer Lebensmittel an.',
+              'Der Tiefkühler kann sinnvoll sein, wenn Sie einen grösseren Vorrat für längere Zeit aufbewahren möchten. Frieren Sie dann nur verschlossene Packungen oder gut verpackte Portionen ein, tauen Sie jede Portion nur einmal auf und lassen Sie sie verschlossen Zimmertemperatur annehmen, bevor Sie sie öffnen. Für den täglichen Bedarf genügt ein dunkler, kühler Schrank.',
+            ],
+          },
+          {
+            h: 'Wie lange reicht eine 1-kg-Packung?',
+            p: [
+              'Für einen Espresso rechnet man rund 7 g Kaffee. Eine 1-kg-Packung ergibt damit etwa 140 Espressi. Bei zwei Tassen pro Tag reicht sie gut zwei Monate, im Büro mit zehn Tassen pro Tag rund zwei Wochen.',
+              'In der verschlossenen Originalpackung sind die Bohnen lange haltbar, beachten Sie das Mindesthaltbarkeitsdatum auf der Packung. Ist die Packung geöffnet, verbrauchen Sie den Kaffee am besten innert weniger Wochen. Wer viel trinkt, legt sich bequem einen Vorrat an verschlossenen Packungen an und öffnet immer nur eine.',
+            ],
+          },
+          {
+            h: 'Tipps für Vollautomat und Büro',
+            p: [
+              'Füllen Sie den Bohnenbehälter des Vollautomaten nur mit der Menge, die Sie in einigen Tagen verbrauchen, und lassen Sie den Rest in der verschlossenen Packung. Der Behälter steht oft warm neben der Maschine und ist nicht ganz luftdicht.',
+              'Im Büro lohnt es sich, eine Person zu bestimmen, die den Vorrat im Blick hat. Wer mehrere Packungen auf einmal bestellt, spart Zeit, profitiert vom Mengenrabatt im Shop und erhält ab {free} versandkostenfrei. Für regelmässige grössere Mengen finden Sie auf der Seite [Firmen & Büro](/firmen) ein Angebot.',
+            ],
+          },
+        ],
+        faq: [
+          ['Wie lagert man Kaffeebohnen am besten?', 'Luftdicht, dunkel, kühl und trocken, zum Beispiel in der gut verschlossenen Packung oder einer luftdichten Dose im Küchenschrank.'],
+          ['Gehören Kaffeebohnen in den Kühlschrank?', 'Nein. Dort bildet sich Kondenswasser und der Kaffee nimmt Gerüche an. Ein dunkler Schrank bei Zimmertemperatur ist besser.'],
+          ['Kann man Kaffeebohnen einfrieren?', 'Ja, für einen grösseren Vorrat: nur verschlossene Packungen oder Portionen einfrieren, jede Portion nur einmal auftauen und vor dem Öffnen Zimmertemperatur annehmen lassen.'],
+          ['Wie lange sind geöffnete Kaffeebohnen gut?', 'Am besten verbrauchen Sie eine geöffnete Packung innert weniger Wochen. Gemahlener Kaffee verliert seine Aromen viel schneller.'],
+        ],
+        cta: 'Frische Espressobohnen aus Conegliano:',
+      },
+      fr: {
+        title: 'Bien conserver le café en grains : un espresso frais jusqu’au bout',
+        metaTitle: 'Conserver le café en grains : conseils de fraîcheur',
+        metaDescription:
+          'Frigo, congélateur ou boîte ? Comment bien conserver le café en grains, combien de temps dure un paquet de 1 kg et comment garder un espresso frais.',
+        teaser:
+          'L’air, la lumière, la chaleur et l’humidité sont les ennemis de l’arôme. Avec quatre règles simples, la dernière tasse est aussi bonne que la première.',
+        lead:
+          'Un bon espresso commence par le grain et ne s’arrête pas à l’achat. La façon de conserver votre café à la maison ou au bureau décide si ses arômes restent intacts. Bonne nouvelle : les grains entiers sont robustes si vous suivez quelques règles simples. Voici où conserver le café, ce qu’il faut éviter et combien de temps dure un paquet de 1 kg.',
+        sections: [
+          {
+            h: 'Les quatre ennemis de l’arôme',
+            p: [
+              'Les grains de café torréfiés contiennent des arômes et des huiles délicats. Quatre facteurs les altèrent : l’oxygène, la lumière, la chaleur et l’humidité. De plus, le café absorbe les odeurs ambiantes.',
+            ],
+            list: [
+              'Hermétique : bien refermer le paquet après chaque ouverture ou verser les grains dans une boîte hermétique',
+              'À l’abri de la lumière : récipient opaque, pas sur le rebord de la fenêtre',
+              'Au frais : la température ambiante convient, pas à côté de la cuisinière, du four ou de la machine à café',
+              'Au sec et sans odeurs : loin de l’évier, des épices et des aliments odorants',
+            ],
+          },
+          {
+            h: 'Des grains entiers plutôt que du café moulu',
+            p: [
+              'Le café moulu a une surface beaucoup plus grande et perd ses arômes en peu de temps. Les grains entiers protègent les arômes bien plus longtemps. Moulez donc juste avant la préparation, que ce soit avec une machine automatique, un porte-filtre ou une moka.',
+              'Pour en savoir plus sur la préparation, lisez nos guides [Préparer un espresso](/ratgeber/espresso-zubereiten) et [Café en grains pour machine automatique](/ratgeber/kaffeebohnen-vollautomat).',
+            ],
+          },
+          {
+            h: 'Réfrigérateur ou congélateur ?',
+            p: [
+              'Le réfrigérateur n’est pas un bon endroit pour le café. À la sortie, de la condensation se forme sur les grains froids, et le café prend l’odeur des autres aliments.',
+              'Le congélateur peut être utile pour conserver une plus grande réserve sur une longue durée. Ne congelez alors que des paquets fermés ou des portions bien emballées, décongelez chaque portion une seule fois et laissez-la revenir à température ambiante avant de l’ouvrir. Pour l’usage quotidien, une armoire sombre et fraîche suffit.',
+            ],
+          },
+          {
+            h: 'Combien de temps dure un paquet de 1 kg ?',
+            p: [
+              'On compte environ 7 g de café par espresso. Un paquet de 1 kg donne donc environ 140 espressos. À deux tasses par jour, il dure un peu plus de deux mois, au bureau avec dix tasses par jour environ deux semaines.',
+              'Dans le paquet d’origine fermé, les grains se conservent longtemps ; respectez la date de durabilité minimale indiquée. Une fois ouvert, consommez le café de préférence en quelques semaines. Si vous en buvez beaucoup, constituez une réserve de paquets fermés et n’en ouvrez qu’un à la fois.',
+            ],
+          },
+          {
+            h: 'Conseils pour la machine automatique et le bureau',
+            p: [
+              'Ne remplissez le réservoir à grains de la machine automatique qu’avec la quantité consommée en quelques jours et laissez le reste dans le paquet fermé. Le réservoir est souvent chaud à côté de la machine et n’est pas entièrement hermétique.',
+              'Au bureau, il vaut la peine de désigner une personne qui surveille la réserve. En commandant plusieurs paquets à la fois, vous gagnez du temps, profitez du rabais de quantité de la boutique et êtes livré gratuitement dès {free}. Pour des quantités régulières plus importantes, consultez notre offre sur la page [Entreprises & bureau](/firmen).',
+            ],
+          },
+        ],
+        faq: [
+          ['Comment conserver au mieux le café en grains ?', 'Hermétique, à l’abri de la lumière, au frais et au sec, par exemple dans le paquet bien fermé ou une boîte hermétique dans une armoire.'],
+          ['Faut-il mettre le café en grains au réfrigérateur ?', 'Non. Il s’y forme de la condensation et le café prend les odeurs. Une armoire sombre à température ambiante est préférable.'],
+          ['Peut-on congeler le café en grains ?', 'Oui, pour une grande réserve : ne congeler que des paquets fermés ou des portions, décongeler chaque portion une seule fois et la laisser revenir à température ambiante avant de l’ouvrir.'],
+          ['Combien de temps le café en grains ouvert reste-t-il bon ?', 'Consommez de préférence un paquet ouvert en quelques semaines. Le café moulu perd ses arômes beaucoup plus vite.'],
+        ],
+        cta: 'Des grains d’espresso frais de Conegliano :',
+      },
+      it: {
+        title: 'Conservare il caffè in grani: un espresso fresco fino all’ultimo chicco',
+        metaTitle: 'Conservare il caffè in grani: consigli per la freschezza',
+        metaDescription:
+          'Frigorifero, congelatore o barattolo? Come conservare il caffè in grani, quanto dura una confezione da 1 kg e come avere un espresso sempre fresco.',
+        teaser:
+          'Aria, luce, calore e umidità sono i nemici dell’aroma. Con quattro semplici regole l’ultima tazza è buona come la prima.',
+        lead:
+          'Un buon espresso comincia dal chicco e non finisce con l’acquisto. Il modo in cui conservate il caffè a casa o in ufficio decide se gli aromi restano intatti. La buona notizia: i chicchi interi sono robusti, se seguite alcune semplici regole. Ecco dove conservare il caffè, cosa evitare e quanto dura una confezione da 1 kg.',
+        sections: [
+          {
+            h: 'I quattro nemici dell’aroma',
+            p: [
+              'I chicchi di caffè tostati contengono aromi e oli delicati. Quattro fattori li danneggiano: ossigeno, luce, calore e umidità. Inoltre il caffè assorbe gli odori dell’ambiente.',
+            ],
+            list: [
+              'Ermetico: richiudere bene la confezione dopo ogni apertura o travasare i chicchi in un barattolo ermetico',
+              'Al buio: contenitore non trasparente, non sul davanzale',
+              'Al fresco: la temperatura ambiente va bene, non vicino a fornelli, forno o macchina del caffè',
+              'All’asciutto e senza odori: lontano dal lavello, dalle spezie e dagli alimenti dall’odore forte',
+            ],
+          },
+          {
+            h: 'Chicchi interi invece del macinato',
+            p: [
+              'Il caffè macinato ha una superficie molto più grande e perde i suoi aromi in poco tempo. I chicchi interi proteggono gli aromi molto più a lungo. Macinate quindi solo poco prima della preparazione, con macchina automatica, portafiltro o moka.',
+              'Per saperne di più sulla preparazione leggete le nostre guide [Preparare l’espresso](/ratgeber/espresso-zubereiten) e [Caffè in grani per macchina automatica](/ratgeber/kaffeebohnen-vollautomat).',
+            ],
+          },
+          {
+            h: 'Frigorifero o congelatore?',
+            p: [
+              'Il frigorifero non è un buon posto per il caffè. Quando lo si estrae, sui chicchi freddi si forma condensa, e il caffè prende l’odore degli altri alimenti.',
+              'Il congelatore può essere utile se volete conservare una scorta più grande a lungo. Congelate allora solo confezioni chiuse o porzioni ben imballate, scongelate ogni porzione una sola volta e lasciatela tornare a temperatura ambiente prima di aprirla. Per l’uso quotidiano basta un armadio buio e fresco.',
+            ],
+          },
+          {
+            h: 'Quanto dura una confezione da 1 kg?',
+            p: [
+              'Per un espresso si calcolano circa 7 g di caffè. Una confezione da 1 kg dà quindi circa 140 espressi. Con due tazze al giorno dura poco più di due mesi, in ufficio con dieci tazze al giorno circa due settimane.',
+              'Nella confezione originale chiusa i chicchi si conservano a lungo; rispettate il termine minimo di conservazione indicato. Una volta aperta, consumate il caffè preferibilmente entro poche settimane. Chi ne beve molto può tenere una scorta di confezioni chiuse e aprirne sempre solo una.',
+            ],
+          },
+          {
+            h: 'Consigli per macchina automatica e ufficio',
+            p: [
+              'Riempite il contenitore dei chicchi della macchina automatica solo con la quantità che consumate in pochi giorni e lasciate il resto nella confezione chiusa. Il contenitore è spesso caldo accanto alla macchina e non è del tutto ermetico.',
+              'In ufficio conviene incaricare una persona di tenere d’occhio la scorta. Ordinando più confezioni alla volta risparmiate tempo, approfittate dello sconto quantità del negozio e ricevete la spedizione gratuita da {free}. Per quantità regolari più grandi trovate un’offerta nella pagina [Aziende & ufficio](/firmen).',
+            ],
+          },
+        ],
+        faq: [
+          ['Come si conserva al meglio il caffè in grani?', 'Ermetico, al buio, al fresco e all’asciutto, per esempio nella confezione ben chiusa o in un barattolo ermetico nell’armadio.'],
+          ['Il caffè in grani va in frigorifero?', 'No. Lì si forma condensa e il caffè prende gli odori. Meglio un armadio buio a temperatura ambiente.'],
+          ['Si può congelare il caffè in grani?', 'Sì, per una scorta più grande: congelare solo confezioni chiuse o porzioni, scongelare ogni porzione una sola volta e lasciarla tornare a temperatura ambiente prima di aprirla.'],
+          ['Quanto dura il caffè in grani aperto?', 'Una confezione aperta va consumata preferibilmente entro poche settimane. Il macinato perde gli aromi molto più in fretta.'],
+        ],
+        cta: 'Caffè in grani fresco da Conegliano:',
+      },
+      en: {
+        title: 'How to store coffee beans: keep your espresso fresh',
+        metaTitle: 'How to store coffee beans: tips for fresh espresso',
+        metaDescription:
+          'Fridge, freezer or canister? How to store coffee beans properly, how long a 1 kg pack lasts and how to keep your espresso tasting great to the last bean.',
+        teaser:
+          'Air, light, heat and moisture are the enemies of aroma. With four simple rules, the last cup tastes as good as the first.',
+        lead:
+          'Great espresso starts with the bean and does not end at the checkout. How you store your coffee at home or in the office decides whether its aromas survive. The good news: whole beans are robust if you follow a few simple rules. Here is where coffee keeps best, what to avoid and how long a 1 kg pack lasts.',
+        sections: [
+          {
+            h: 'The four enemies of aroma',
+            p: [
+              'Roasted coffee beans contain delicate aromas and oils. Four things harm them: oxygen, light, heat and moisture. On top of that, coffee absorbs smells from its surroundings.',
+            ],
+            list: [
+              'Airtight: close the pack tightly after every use or move the beans to an airtight canister',
+              'Dark: an opaque container, not on the windowsill',
+              'Cool: room temperature is fine, but not next to the stove, oven or coffee machine',
+              'Dry and odour-free: away from the sink, spices and strong-smelling food',
+            ],
+          },
+          {
+            h: 'Whole beans instead of ground coffee',
+            p: [
+              'Ground coffee has a much larger surface and loses its aromas quickly. Whole beans protect the aromas for much longer. So grind just before brewing, whether you use a bean-to-cup machine, a portafilter or a moka pot.',
+              'Read more about brewing in our guides [How to make espresso](/ratgeber/espresso-zubereiten) and [Coffee beans for bean-to-cup machines](/ratgeber/kaffeebohnen-vollautomat).',
+            ],
+          },
+          {
+            h: 'Fridge or freezer?',
+            p: [
+              'The fridge is not a good place for coffee. When you take it out, condensation forms on the cold beans, and coffee picks up the smells of other food.',
+              'The freezer can make sense if you want to keep a larger supply for a long time. Freeze only sealed packs or well-wrapped portions, thaw each portion only once and let it reach room temperature while still closed before opening it. For daily use, a dark, cool cupboard is enough.',
+            ],
+          },
+          {
+            h: 'How long does a 1 kg pack last?',
+            p: [
+              'One espresso takes about 7 g of coffee, so a 1 kg pack makes around 140 espressos. At two cups a day it lasts just over two months; in an office with ten cups a day about two weeks.',
+              'In the sealed original pack the beans keep for a long time; check the best-before date on the pack. Once opened, use the coffee within a few weeks. If you drink a lot, keep a supply of sealed packs and open only one at a time.',
+            ],
+          },
+          {
+            h: 'Tips for bean-to-cup machines and offices',
+            p: [
+              'Fill the bean hopper of your machine only with what you will use in a few days and keep the rest in the sealed pack. The hopper often sits warm next to the machine and is not fully airtight.',
+              'In the office, it helps to put one person in charge of the supply. Ordering several packs at once saves time, gets you the shop’s volume discount and free shipping from {free}. For larger regular quantities, see our offer on the [companies & office](/firmen) page.',
+            ],
+          },
+        ],
+        faq: [
+          ['What is the best way to store coffee beans?', 'Airtight, dark, cool and dry, for example in the tightly closed pack or an airtight canister in a cupboard.'],
+          ['Should coffee beans go in the fridge?', 'No. Condensation forms there and the coffee absorbs smells. A dark cupboard at room temperature is better.'],
+          ['Can you freeze coffee beans?', 'Yes, for a larger supply: freeze only sealed packs or portions, thaw each portion only once and let it reach room temperature before opening.'],
+          ['How long do opened coffee beans stay good?', 'Ideally use an opened pack within a few weeks. Ground coffee loses its aromas much faster.'],
+        ],
+        cta: 'Fresh espresso beans from Conegliano:',
       },
     },
   },
