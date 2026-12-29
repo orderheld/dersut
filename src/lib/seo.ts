@@ -79,8 +79,10 @@ export function metaDescription(text: string, tail = '', max = 158): string {
     if ((tail ? `${next} ${tail}` : next).length > max) break;
     out = next;
   }
+  // Nur ein kurzer erster Satz passt (z. B. eine Frage): lieber am Wortende kürzen als zu kurz bleiben
+  if (out.length < 90 && text.length > max) out = '';
   if (!out && sentences[0]) {
-    const cut = sentences[0].slice(0, max - 1);
+    const cut = (sentences.length > 1 ? text : sentences[0]).slice(0, max - 1);
     out = `${cut.slice(0, cut.lastIndexOf(' '))}…`;
   }
   const full = tail ? `${out} ${tail}`.trim() : out;

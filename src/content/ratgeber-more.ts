@@ -1578,7 +1578,7 @@ export const MORE_ARTICLES: Article[] = [
         title: 'Kaffeebohnen für den Siebträger: welche Bohnen und wie einstellen',
         metaTitle: 'Kaffeebohnen für Siebträger: die richtige Wahl',
         metaDescription:
-          'Welche Kaffeebohnen passen zum Siebträger? Röstung, Mischung und Mahlgrad erklärt, dazu eine einfache Anleitung zum Einstellen und Tipps gegen sauren oder bitteren Espresso.',
+          'Welche Kaffeebohnen passen zum Siebträger? Röstung, Mischung und Mahlgrad einfach erklärt, mit Anleitung zum Einstellen und Tipps gegen sauren Espresso.',
         teaser:
           'Röstung, Mischung, Mahlgrad: so finden Sie die passenden Bohnen für Ihre Siebträgermaschine und stellen sie in wenigen Bezügen richtig ein.',
         lead:
@@ -1640,7 +1640,7 @@ export const MORE_ARTICLES: Article[] = [
         title: 'Café en grains pour machine à porte-filtre : choix et réglage',
         metaTitle: 'Café en grains pour porte-filtre : bien choisir',
         metaDescription:
-          'Quels grains pour une machine à porte-filtre ? Torréfaction, mélange et mouture expliqués, avec un réglage simple et des conseils contre l’espresso acide ou amer.',
+          'Quels grains pour une machine à porte-filtre ? Torréfaction, mélange et mouture expliqués, avec un réglage simple et des conseils contre l’espresso acide.',
         teaser:
           'Torréfaction, mélange, mouture : trouvez les bons grains pour votre machine à porte-filtre et réglez-la en quelques extractions.',
         lead:
@@ -1702,7 +1702,7 @@ export const MORE_ARTICLES: Article[] = [
         title: 'Caffè in grani per macchina con portafiltro: scelta e regolazione',
         metaTitle: 'Caffè in grani per portafiltro: la scelta giusta',
         metaDescription:
-          'Quali chicchi per la macchina con portafiltro? Tostatura, miscela e macinatura spiegate, con una regolazione semplice e consigli contro l’espresso acido o amaro.',
+          'Quali chicchi per la macchina con portafiltro? Tostatura, miscela e macinatura spiegate, con una regolazione semplice e consigli contro l’espresso acido.',
         teaser:
           'Tostatura, miscela, macinatura: trovate i chicchi giusti per la vostra macchina con portafiltro e regolatela in poche estrazioni.',
         lead:
