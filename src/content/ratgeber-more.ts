@@ -843,7 +843,7 @@ export const MORE_ARTICLES: Article[] = [
     text: {
       de: {
         title: 'Arabica oder Robusta? Die Unterschiede einfach erklärt',
-        metaTitle: 'Arabica oder Robusta: Unterschiede einfach erklärt',
+        metaTitle: 'Arabica vs. Robusta: Unterschiede in Geschmack und Koffein',
         metaDescription:
           'Arabica oder Robusta: Geschmack, Koffein, Crema und Anbau im Vergleich. Warum italienische Espressomischungen beide kombinieren und was zu Ihnen passt.',
         teaser:
@@ -1562,6 +1562,265 @@ export const MORE_ARTICLES: Article[] = [
           ['How long do opened coffee beans stay good?', 'Ideally use an opened pack within a few weeks. Ground coffee loses its aromas much faster.'],
         ],
         cta: 'Fresh espresso beans from Conegliano:',
+      },
+    },
+  },
+  /* ------------------------------------------------------------------ */
+  /* Kaffeebohnen für den Siebträger                                    */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'kaffeebohnen-siebtraeger',
+    image: 'caffe',
+    products: [NPU, ORO, OPTIMUM, DOMUS],
+    published: '2026-12-29',
+    text: {
+      de: {
+        title: 'Kaffeebohnen für den Siebträger: welche Bohnen und wie einstellen',
+        metaTitle: 'Kaffeebohnen für Siebträger: die richtige Wahl',
+        metaDescription:
+          'Welche Kaffeebohnen passen zum Siebträger? Röstung, Mischung und Mahlgrad erklärt, dazu eine einfache Anleitung zum Einstellen und Tipps gegen sauren oder bitteren Espresso.',
+        teaser:
+          'Röstung, Mischung, Mahlgrad: so finden Sie die passenden Bohnen für Ihre Siebträgermaschine und stellen sie in wenigen Bezügen richtig ein.',
+        lead:
+          'Mit einer Siebträgermaschine haben Sie den Espresso selbst in der Hand. Das ist schön, verlangt aber auch die richtigen Bohnen. Eine Mischung, die im Vollautomaten gut schmeckt, kann im Siebträger zu sauer oder zu bitter werden. Hier erfahren Sie, worauf es bei Kaffeebohnen für den Siebträger ankommt, wie Sie eine neue Packung einstellen und welche Dersut-Mischung zu welchem Geschmack passt.',
+        sections: [
+          {
+            h: 'Worauf es bei Bohnen für den Siebträger ankommt',
+            p: ['Der Siebträger extrahiert unter hohem Druck in kurzer Zeit. Deshalb zeigen sich Stärken und Schwächen einer Bohne hier besonders deutlich. Achten Sie auf drei Punkte:'],
+            list: [
+              'Espressoröstung: Bohnen, die für Espresso geröstet sind, geben in 20 bis 30 Sekunden ein rundes, ausgewogenes Ergebnis',
+              'Ganze Bohnen: erst kurz vor dem Bezug mahlen, denn gemahlener Kaffee verliert sein Aroma schnell',
+              'Eine Mischung, die zu Ihrem Getränk passt: pur als Espresso oder mit Milch als Cappuccino',
+            ],
+          },
+          {
+            h: 'Welche Dersut-Mischung passt zu Ihnen?',
+            p: ['Alle vier Mischungen werden in Conegliano bei Venedig für Espresso geröstet und passen zum Siebträger. Der Unterschied liegt im Geschmack:'],
+            list: [
+              'Für Espresso pur mit feinen Aromen: [Non Plus Ultra](/shop/dersut-non-plus-ultra-1kg), 100 % Arabica, florale Noten, Zitrus und Kakao, Gold Medal 2025',
+              'Für einen runden, milden Espresso, pur oder mit Milch: [Plus Oro](/shop/dersut-plus-oro-1kg), ebenfalls Gold Medal 2025',
+              'Für Cappuccino und Latte macchiato: [Optimum Rosso](/shop/dersut-optimum-rosso-1kg), Kakaonoten und dichte Crema, die sich gut mit Milch verbindet',
+              'Für kräftigen Espresso wie in der italienischen Bar: [Domus Marrone](/shop/dersut-domus-marrone-1kg), Intensität 5 von 5',
+            ],
+          },
+          {
+            h: 'Neue Bohnen einstellen in vier Schritten',
+            p: ['Jede neue Packung braucht ein, zwei Bezüge, bis alles stimmt. Ändern Sie immer nur eine Grösse auf einmal:'],
+            list: [
+              'Menge abwiegen: rund 14 g für einen doppelten Espresso im Doppelsieb',
+              'Gleichmässig verteilen und mit festem, geradem Druck tampern',
+              'Bezug messen: Ziel sind 20 bis 30 Sekunden für etwa 50 bis 60 ml im Doppelsieb',
+              'Mahlgrad anpassen: läuft der Espresso zu schnell, feiner mahlen; läuft er zu langsam, gröber mahlen',
+            ],
+          },
+          {
+            h: 'Sauer oder bitter? So korrigieren Sie den Geschmack',
+            p: [
+              'Schmeckt der Espresso sauer und dünn, ist er meist zu wenig extrahiert. Mahlen Sie etwas feiner oder erhöhen Sie die Kaffeemenge leicht. Schmeckt er bitter und trocken, ist er überextrahiert. Dann hilft ein etwas gröberer Mahlgrad.',
+              'Auch die Maschine spielt mit: Lassen Sie den Siebträger gut vorheizen, spülen Sie die Brühgruppe kurz vor dem Bezug und reinigen Sie Sieb und Dichtung regelmässig. Mehr Richtwerte zu Temperatur und Menge finden Sie im Ratgeber [Espresso zubereiten](/ratgeber/espresso-zubereiten).',
+            ],
+          },
+          {
+            h: 'Frisch bleiben bis zur letzten Bohne',
+            p: [
+              'Eine 1-kg-Packung reicht für rund 140 einfache Espressi. Damit die letzte Tasse so gut schmeckt wie die erste, bewahren Sie die Bohnen verschlossen, kühl, trocken und dunkel auf und füllen Sie den Mühlenbehälter nur für wenige Tage. Mehr dazu im Ratgeber [Kaffeebohnen richtig lagern](/ratgeber/kaffeebohnen-lagern).',
+              'Wir liefern mit der Post, ab {free} gratis, sonst für {ship}. Wer mehrere Packungen bestellt, profitiert zusätzlich vom Mengenrabatt.',
+            ],
+          },
+        ],
+        faq: [
+          ['Welche Kaffeebohnen sind die besten für den Siebträger?', 'Ganze Bohnen mit Espressoröstung, frisch gemahlen. Für Espresso pur eignet sich Non Plus Ultra, für Cappuccino Optimum Rosso, für kräftigen Espresso Domus Marrone.'],
+          ['Wie fein muss ich für den Siebträger mahlen?', 'Fein, etwa wie Puderzucker mit leichter Körnung. Entscheidend ist die Bezugszeit: 20 bis 30 Sekunden für einen doppelten Espresso.'],
+          ['Warum schmeckt mein Espresso sauer?', 'Meist läuft er zu schnell durch. Mahlen Sie etwas feiner oder nehmen Sie etwas mehr Kaffee.'],
+          ['Kann ich Vollautomaten-Bohnen im Siebträger verwenden?', 'Ja, wenn es Espressobohnen sind. Alle Dersut-Mischungen passen zu Siebträger und Vollautomat.'],
+        ],
+        cta: 'Espressobohnen für Ihren Siebträger:',
+      },
+      fr: {
+        title: 'Café en grains pour machine à porte-filtre : choix et réglage',
+        metaTitle: 'Café en grains pour porte-filtre : bien choisir',
+        metaDescription:
+          'Quels grains pour une machine à porte-filtre ? Torréfaction, mélange et mouture expliqués, avec un réglage simple et des conseils contre l’espresso acide ou amer.',
+        teaser:
+          'Torréfaction, mélange, mouture : trouvez les bons grains pour votre machine à porte-filtre et réglez-la en quelques extractions.',
+        lead:
+          'Avec une machine à porte-filtre, l’espresso est entre vos mains. C’est un plaisir, mais il faut aussi les bons grains. Un mélange qui réussit en machine automatique peut devenir trop acide ou trop amer au porte-filtre. Voici ce qui compte pour choisir vos grains, comment régler un nouveau paquet et quel mélange Dersut correspond à quel goût.',
+        sections: [
+          {
+            h: 'Ce qui compte pour des grains au porte-filtre',
+            p: ['Le porte-filtre extrait sous forte pression en peu de temps. Les qualités et les défauts d’un grain y ressortent donc nettement. Retenez trois points :'],
+            list: [
+              'Une torréfaction espresso : des grains torréfiés pour l’espresso donnent un résultat rond et équilibré en 20 à 30 secondes',
+              'Des grains entiers : moudre juste avant l’extraction, car le café moulu perd vite son arôme',
+              'Un mélange adapté à votre boisson : espresso nature ou cappuccino avec du lait',
+            ],
+          },
+          {
+            h: 'Quel mélange Dersut vous convient ?',
+            p: ['Les quatre mélanges sont torréfiés pour l’espresso à Conegliano, près de Venise, et conviennent au porte-filtre. La différence est dans le goût :'],
+            list: [
+              'Pour un espresso nature aux arômes fins : [Non Plus Ultra](/shop/dersut-non-plus-ultra-1kg), 100 % Arabica, notes florales, agrumes et cacao, Gold Medal 2025',
+              'Pour un espresso rond et doux, nature ou avec du lait : [Plus Oro](/shop/dersut-plus-oro-1kg), lui aussi Gold Medal 2025',
+              'Pour le cappuccino et le latte macchiato : [Optimum Rosso](/shop/dersut-optimum-rosso-1kg), notes de cacao et crème dense qui se marie bien au lait',
+              'Pour un espresso corsé comme au bar italien : [Domus Marrone](/shop/dersut-domus-marrone-1kg), intensité 5 sur 5',
+            ],
+          },
+          {
+            h: 'Régler de nouveaux grains en quatre étapes',
+            p: ['Chaque nouveau paquet demande une ou deux extractions avant que tout soit juste. Ne changez qu’un paramètre à la fois :'],
+            list: [
+              'Peser la dose : environ 14 g pour un double espresso dans le filtre double',
+              'Répartir uniformément et tasser avec une pression ferme et droite',
+              'Mesurer l’extraction : visez 20 à 30 secondes pour environ 50 à 60 ml dans le filtre double',
+              'Ajuster la mouture : si l’espresso coule trop vite, moudre plus fin ; s’il coule trop lentement, moudre plus gros',
+            ],
+          },
+          {
+            h: 'Acide ou amer ? Corriger le goût',
+            p: [
+              'Un espresso acide et léger est le plus souvent sous-extrait. Moulez un peu plus fin ou augmentez légèrement la dose. Un espresso amer et sec est sur-extrait : une mouture un peu plus grosse aide.',
+              'La machine compte aussi : laissez bien chauffer le porte-filtre, rincez brièvement le groupe avant l’extraction et nettoyez régulièrement filtre et joint. Plus de repères sur la température et la dose dans notre guide [Préparer un espresso](/ratgeber/espresso-zubereiten).',
+            ],
+          },
+          {
+            h: 'Frais jusqu’au dernier grain',
+            p: [
+              'Un paquet de 1 kg donne environ 140 espressos simples. Pour que la dernière tasse soit aussi bonne que la première, conservez les grains fermés, au frais, au sec et à l’abri de la lumière, et ne remplissez le réservoir du moulin que pour quelques jours. Plus de détails dans le guide [Bien conserver le café en grains](/ratgeber/kaffeebohnen-lagern).',
+              'Nous livrons par la poste, gratuitement dès {free}, sinon pour {ship}. En commandant plusieurs paquets, vous profitez en plus du rabais de quantité.',
+            ],
+          },
+        ],
+        faq: [
+          ['Quels grains de café pour un porte-filtre ?', 'Des grains entiers à torréfaction espresso, moulus frais. Non Plus Ultra pour l’espresso nature, Optimum Rosso pour le cappuccino, Domus Marrone pour un espresso corsé.'],
+          ['Quelle finesse de mouture pour le porte-filtre ?', 'Fine, proche du sucre glace avec un léger grain. Le temps d’extraction décide : 20 à 30 secondes pour un double espresso.'],
+          ['Pourquoi mon espresso est-il acide ?', 'Il coule le plus souvent trop vite. Moulez un peu plus fin ou prenez un peu plus de café.'],
+          ['Puis-je utiliser des grains pour machine automatique ?', 'Oui, s’il s’agit de grains pour espresso. Tous les mélanges Dersut conviennent au porte-filtre et aux machines automatiques.'],
+        ],
+        cta: 'Des grains d’espresso pour votre porte-filtre :',
+      },
+      it: {
+        title: 'Caffè in grani per macchina con portafiltro: scelta e regolazione',
+        metaTitle: 'Caffè in grani per portafiltro: la scelta giusta',
+        metaDescription:
+          'Quali chicchi per la macchina con portafiltro? Tostatura, miscela e macinatura spiegate, con una regolazione semplice e consigli contro l’espresso acido o amaro.',
+        teaser:
+          'Tostatura, miscela, macinatura: trovate i chicchi giusti per la vostra macchina con portafiltro e regolatela in poche estrazioni.',
+        lead:
+          'Con una macchina a portafiltro l’espresso è nelle vostre mani. È bello, ma servono anche i chicchi giusti. Una miscela che va bene nella macchina automatica può risultare troppo acida o troppo amara nel portafiltro. Ecco cosa conta nella scelta, come regolare una nuova confezione e quale miscela Dersut si adatta a quale gusto.',
+        sections: [
+          {
+            h: 'Cosa conta nei chicchi per il portafiltro',
+            p: ['Il portafiltro estrae ad alta pressione in poco tempo. Pregi e difetti di un chicco si notano quindi chiaramente. Tenete presenti tre punti:'],
+            list: [
+              'Tostatura per espresso: chicchi tostati per espresso danno un risultato rotondo ed equilibrato in 20-30 secondi',
+              'Chicchi interi: macinare poco prima dell’estrazione, perché il caffè macinato perde presto l’aroma',
+              'Una miscela adatta alla vostra bevanda: espresso liscio o cappuccino con latte',
+            ],
+          },
+          {
+            h: 'Quale miscela Dersut fa per voi?',
+            p: ['Tutte e quattro le miscele sono tostate per espresso a Conegliano, vicino a Venezia, e sono adatte al portafiltro. La differenza è nel gusto:'],
+            list: [
+              'Per un espresso liscio dagli aromi fini: [Non Plus Ultra](/shop/dersut-non-plus-ultra-1kg), 100 % Arabica, note floreali, agrumi e cacao, Gold Medal 2025',
+              'Per un espresso rotondo e morbido, liscio o con latte: [Plus Oro](/shop/dersut-plus-oro-1kg), anch’esso Gold Medal 2025',
+              'Per cappuccino e latte macchiato: [Optimum Rosso](/shop/dersut-optimum-rosso-1kg), note di cacao e crema densa che si sposa bene con il latte',
+              'Per un espresso intenso come al bar: [Domus Marrone](/shop/dersut-domus-marrone-1kg), intensità 5 su 5',
+            ],
+          },
+          {
+            h: 'Regolare nuovi chicchi in quattro passi',
+            p: ['Ogni nuova confezione richiede una o due estrazioni prima che tutto sia a posto. Cambiate un solo parametro alla volta:'],
+            list: [
+              'Pesare la dose: circa 14 g per un espresso doppio nel filtro doppio',
+              'Distribuire in modo uniforme e pressare con forza decisa e dritta',
+              'Misurare l’estrazione: puntate a 20-30 secondi per circa 50-60 ml nel filtro doppio',
+              'Correggere la macinatura: se l’espresso scende troppo veloce, macinare più fine; se scende troppo lento, più grosso',
+            ],
+          },
+          {
+            h: 'Acido o amaro? Come correggere il gusto',
+            p: [
+              'Un espresso acido e leggero è di solito sottoestratto. Macinate un po’ più fine o aumentate leggermente la dose. Un espresso amaro e secco è sovraestratto: aiuta una macinatura un po’ più grossa.',
+              'Conta anche la macchina: lasciate scaldare bene il portafiltro, sciacquate brevemente il gruppo prima dell’estrazione e pulite regolarmente filtro e guarnizione. Altri valori su temperatura e dose nella guida [Preparare l’espresso](/ratgeber/espresso-zubereiten).',
+            ],
+          },
+          {
+            h: 'Freschi fino all’ultimo chicco',
+            p: [
+              'Una confezione da 1 kg basta per circa 140 espressi singoli. Perché l’ultima tazza sia buona come la prima, conservate i chicchi chiusi, al fresco, all’asciutto e al buio, e riempite il contenitore del macinino solo per pochi giorni. Maggiori dettagli nella guida [Conservare bene il caffè in grani](/ratgeber/kaffeebohnen-lagern).',
+              'Spediamo con la posta, gratis da {free}, altrimenti per {ship}. Ordinando più confezioni approfittate anche dello sconto quantità.',
+            ],
+          },
+        ],
+        faq: [
+          ['Quali chicchi sono i migliori per il portafiltro?', 'Chicchi interi con tostatura per espresso, macinati al momento. Non Plus Ultra per l’espresso liscio, Optimum Rosso per il cappuccino, Domus Marrone per un espresso intenso.'],
+          ['Quanto fine devo macinare per il portafiltro?', 'Fine, simile allo zucchero a velo con una leggera granulosità. Decide il tempo di estrazione: 20-30 secondi per un espresso doppio.'],
+          ['Perché il mio espresso è acido?', 'Di solito scende troppo veloce. Macinate un po’ più fine o usate un po’ più di caffè.'],
+          ['Posso usare i chicchi per macchina automatica?', 'Sì, se sono chicchi per espresso. Tutte le miscele Dersut sono adatte a portafiltro e macchina automatica.'],
+        ],
+        cta: 'Chicchi per espresso per il vostro portafiltro:',
+      },
+      en: {
+        title: 'Coffee beans for espresso machines with portafilter: choosing and dialling in',
+        metaTitle: 'Coffee beans for portafilter machines: how to choose',
+        metaDescription:
+          'Which beans suit a portafilter espresso machine? Roast, blend and grind explained, plus a simple way to dial in and tips against sour or bitter espresso.',
+        teaser:
+          'Roast, blend, grind: find the right beans for your portafilter machine and dial them in within a few shots.',
+        lead:
+          'With a portafilter machine, the espresso is in your hands. That is the fun of it, but it also needs the right beans. A blend that tastes good in a bean-to-cup machine can turn sour or bitter in a portafilter. Here is what matters when choosing beans, how to dial in a new bag and which Dersut blend suits which taste.',
+        sections: [
+          {
+            h: 'What matters in beans for a portafilter',
+            p: ['A portafilter extracts under high pressure in a short time, so the strengths and weaknesses of a bean show clearly. Keep three points in mind:'],
+            list: [
+              'Espresso roast: beans roasted for espresso give a round, balanced shot in 20 to 30 seconds',
+              'Whole beans: grind just before brewing, because ground coffee loses its aroma quickly',
+              'A blend that suits your drink: straight espresso or cappuccino with milk',
+            ],
+          },
+          {
+            h: 'Which Dersut blend suits you?',
+            p: ['All four blends are roasted for espresso in Conegliano near Venice and suit a portafilter. The difference is in the taste:'],
+            list: [
+              'For straight espresso with fine aromas: [Non Plus Ultra](/shop/dersut-non-plus-ultra-1kg), 100 % Arabica, floral notes, citrus and cocoa, Gold Medal 2025',
+              'For a round, mild espresso, straight or with milk: [Plus Oro](/shop/dersut-plus-oro-1kg), also Gold Medal 2025',
+              'For cappuccino and latte macchiato: [Optimum Rosso](/shop/dersut-optimum-rosso-1kg), cocoa notes and a dense crema that pairs well with milk',
+              'For strong espresso like in an Italian bar: [Domus Marrone](/shop/dersut-domus-marrone-1kg), intensity 5 of 5',
+            ],
+          },
+          {
+            h: 'Dial in new beans in four steps',
+            p: ['Every new bag needs one or two shots before everything is right. Change only one thing at a time:'],
+            list: [
+              'Weigh the dose: about 14 g for a double espresso in the double basket',
+              'Distribute evenly and tamp with firm, level pressure',
+              'Time the shot: aim for 20 to 30 seconds for about 50 to 60 ml in the double basket',
+              'Adjust the grind: if the shot runs too fast, grind finer; if it runs too slow, grind coarser',
+            ],
+          },
+          {
+            h: 'Sour or bitter? How to fix the taste',
+            p: [
+              'A sour, thin espresso is usually under-extracted. Grind a little finer or increase the dose slightly. A bitter, dry espresso is over-extracted, and a slightly coarser grind helps.',
+              'The machine matters too: let the portafilter heat up fully, flush the group briefly before each shot and clean the basket and gasket regularly. More guidance on temperature and dose in our guide [How to make espresso](/ratgeber/espresso-zubereiten).',
+            ],
+          },
+          {
+            h: 'Fresh to the last bean',
+            p: [
+              'A 1 kg bag makes about 140 single espressos. To keep the last cup as good as the first, store the beans sealed, cool, dry and dark, and fill the grinder hopper for a few days only. More in our guide [How to store coffee beans](/ratgeber/kaffeebohnen-lagern).',
+              'We ship by post, free from {free}, otherwise for {ship}. Order several bags and you also get the quantity discount.',
+            ],
+          },
+        ],
+        faq: [
+          ['Which coffee beans are best for a portafilter?', 'Whole beans with an espresso roast, freshly ground. Non Plus Ultra for straight espresso, Optimum Rosso for cappuccino, Domus Marrone for strong espresso.'],
+          ['How fine should I grind for a portafilter?', 'Fine, close to icing sugar with a slight grit. The shot time decides: 20 to 30 seconds for a double espresso.'],
+          ['Why does my espresso taste sour?', 'Usually it runs too fast. Grind a little finer or use a little more coffee.'],
+          ['Can I use bean-to-cup beans in a portafilter?', 'Yes, if they are espresso beans. All Dersut blends suit both portafilter and bean-to-cup machines.'],
+        ],
+        cta: 'Espresso beans for your portafilter:',
       },
     },
   },
