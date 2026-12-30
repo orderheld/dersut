@@ -72,7 +72,8 @@ export function pageMeta(
  * solange sie zusammen mit `tail` (z. B. Versandhinweis) Platz haben. Nie mitten im Satz abbrechen.
  */
 export function metaDescription(text: string, tail = '', max = 158): string {
-  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [];
+  // Satzende nur bei Punkt/Frage-/Ausrufezeichen mit Leerzeichen danach (Preise wie «CHF 100.–» bleiben ganz)
+  const sentences = text.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
   let out = '';
   for (const s of sentences) {
     const next = out ? `${out} ${s}` : s;
@@ -80,7 +81,7 @@ export function metaDescription(text: string, tail = '', max = 158): string {
     out = next;
   }
   // Nur ein kurzer erster Satz passt (z. B. eine Frage): lieber am Wortende kürzen als zu kurz bleiben
-  if (out.length < 90 && text.length > max) out = '';
+  if (out.length < 90) out = text.length <= max ? text : '';
   if (!out && sentences[0]) {
     const cut = (sentences.length > 1 ? text : sentences[0]).slice(0, max - 1);
     out = `${cut.slice(0, cut.lastIndexOf(' '))}…`;
