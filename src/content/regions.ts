@@ -670,7 +670,7 @@ export const REGIONS: Region[] = [
       de: {
         name: 'Aargau & Solothurn',
         metaTitle: 'Kaffeebohnen Aargau & Solothurn: Dersut Espresso',
-        metaDescription: 'Dersut Kaffeebohnen kaufen im Aargau und in Solothurn: original italienischer Espresso vom offiziellen Vertrieb in Aesch (BL), per Post nach Aarau, Baden und Olten.',
+        metaDescription: 'Dersut Kaffeebohnen kaufen im Aargau und in Solothurn: italienischer Espresso vom offiziellen Vertrieb in Aesch (BL), per Post nach Aarau, Baden und Olten.',
         title: ['Dersut Kaffee', 'für Aargau & Solothurn'],
         lead: 'Von Aarau bis Baden, von Solothurn bis Olten: Wir liefern original italienischen Espresso von Dersut direkt vom offiziellen Schweizer Vertrieb in Aesch (BL), gleich nebenan.',
         introTitle: 'Italienischer Espresso aus der Nachbarschaft',
@@ -691,7 +691,7 @@ export const REGIONS: Region[] = [
       fr: {
         name: 'Argovie & Soleure',
         metaTitle: 'Café en grains Argovie & Soleure : Dersut',
-        metaDescription: 'Acheter les grains Dersut en Argovie et à Soleure : espresso italien original chez le distributeur officiel à Aesch (BL), livré par la poste à Aarau, Baden et Olten.',
+        metaDescription: 'Grains Dersut en Argovie et à Soleure : espresso italien original du distributeur officiel à Aesch (BL), livré par la poste à Aarau, Baden et Olten.',
         title: ['Le café Dersut', 'pour l’Argovie et Soleure'],
         lead: 'D’Aarau à Baden, de Soleure à Olten : nous livrons l’espresso italien original de Dersut directement depuis le distributeur officiel suisse à Aesch (BL), tout près.',
         introTitle: 'L’espresso italien, tout près de chez vous',
@@ -733,7 +733,7 @@ export const REGIONS: Region[] = [
       en: {
         name: 'Aargau & Solothurn',
         metaTitle: 'Coffee beans in Aargau & Solothurn: Dersut',
-        metaDescription: 'Buy Dersut coffee beans in Aargau and Solothurn: genuine Italian espresso from the official distributor in Aesch (BL), delivered by post to Aarau, Baden and Olten.',
+        metaDescription: 'Buy Dersut coffee beans in Aargau and Solothurn: Italian espresso from the official distributor in Aesch (BL), delivered by post to Aarau, Baden and Olten.',
         title: ['Dersut coffee', 'for Aargau & Solothurn'],
         lead: 'From Aarau to Baden, from Solothurn to Olten: we deliver genuine Italian espresso from Dersut straight from the official Swiss distributor in Aesch (BL), right next door.',
         introTitle: 'Italian espresso from just around the corner',
