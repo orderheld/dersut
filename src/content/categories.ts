@@ -17,9 +17,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
 const INTRO: Record<string, Record<Locale, string>> = {
   kaffeebohnen: {
     de: 'Ganze Espressobohnen von Dersut Caffè aus Conegliano, ideal für Vollautomaten und Siebträger. Frisch gemahlen entfalten sie Crema und Aroma am besten.',
-    fr: 'Grains d’espresso entiers de Dersut Caffè, torréfiés à Conegliano. Parfaits pour les machines automatiques et à porte-filtre : moulus à la minute, ils offrent le meilleur arôme et une belle crema.',
+    fr: 'Grains d’espresso entiers Dersut, torréfiés à Conegliano. Pour machines automatiques et à porte-filtre : moulus à la minute, arôme intense et belle crema.',
     it: 'Caffè in grani Dersut Caffè, tostato a Conegliano. Ideale per macchine automatiche e a leva: macinato al momento offre il massimo di aroma e crema.',
-    en: 'Whole espresso beans from Dersut Caffè, roasted in Conegliano. Ideal for bean-to-cup and portafilter machines: freshly ground, they give the best aroma and crema.',
+    en: 'Whole espresso beans from Dersut Caffè, roasted in Conegliano. Ideal for bean-to-cup and portafilter machines: freshly ground for the best aroma and crema.',
   },
   'gemahlener-kaffee': {
     de: 'Gemahlener Dersut Kaffee für Siebträger, Bialetti und Filter: sofort bereit, ohne Mühle.',
