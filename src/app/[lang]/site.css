@@ -495,7 +495,7 @@ img.is-broken { visibility: hidden; }
 .ordno { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border: 1px dashed var(--gold); background: #fff; font-size: 15px; margin-top: 8px; }
 .ordno strong { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; color: var(--navy); }
 
-.payonline { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold, #82754F); padding: 40px; margin-bottom: 30px; border-radius: var(--radius-card); }
+.payonline { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 40px; margin-bottom: 30px; border-radius: var(--radius-card); }
 .payonline h2 { margin-top: 4px; }
 .payonline form { margin-top: 18px; }
 .payinfo { display: grid; grid-template-columns: 1fr auto; gap: 40px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 40px; margin-bottom: 30px; }
@@ -922,7 +922,9 @@ a.ccard:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); color: 
 /* Shop: Ratgeber-Block unter den Produkten */
 .shop-guide { display: grid; gap: 40px; grid-template-columns: 1.2fr 1fr; align-items: start; }
 .shop-guide__compare { display: grid; gap: 16px; margin: 22px 0 26px; }
-.shop-guide__compare div { padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.shop-guide__compare div { position: relative; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.shop-guide__compare a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.shop-guide__compare div:hover { border-color: var(--gold); }
 .shop-guide__compare strong { display: block; color: var(--ink); margin-bottom: 4px; }
 .shop-guide__links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 @media (max-width: 860px) { .shop-guide { grid-template-columns: 1fr; gap: 26px; } }
